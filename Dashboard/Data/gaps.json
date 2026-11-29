@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "dimension": "Education",
+   "comparison": "secondary or more vs primary or less",
+   "gap_all": 18.8,
+   "gap_low": 23.8,
+   "economies": 141
+  },
+  {
+   "dimension": "Employment",
+   "comparison": "in labour force vs out of it",
+   "gap_all": 14.7,
+   "gap_low": 16.5,
+   "economies": 140
+  },
+  {
+   "dimension": "Income",
+   "comparison": "richest 60% vs poorest 40%",
+   "gap_all": 11.1,
+   "gap_low": 15.3,
+   "economies": 140
+  },
+  {
+   "dimension": "Age",
+   "comparison": "25 and over vs 15 to 24",
+   "gap_all": 6.1,
+   "gap_low": 8.4,
+   "economies": 141
+  },
+  {
+   "dimension": "Gender",
+   "comparison": "men vs women",
+   "gap_all": 4.6,
+   "gap_low": 7.5,
+   "economies": 141
+  },
+  {
+   "dimension": "Rural or urban",
+   "comparison": "urban vs rural",
+   "gap_all": 4.3,
+   "gap_low": 10.6,
+   "economies": 138
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Measure",
+   "value": "Median across economies of (account ownership of the first group minus the second), in percentage points. 'Low' means low and lower-middle income economies."
+  }
+ ]
+}

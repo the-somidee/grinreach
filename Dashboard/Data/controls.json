@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "model": "Pressure score only",
+   "effect": -3.35,
+   "low": -4.93,
+   "high": -1.8,
+   "unit": "points of account ownership per +10 on the pressure score",
+   "countries": 141,
+   "clear": "Yes"
+  },
+  {
+   "model": "Pressure score, controlling for income per person and internet use",
+   "effect": -1.0,
+   "low": -2.16,
+   "high": 0.21,
+   "unit": "points of account ownership per +10 on the pressure score",
+   "countries": 141,
+   "clear": "No clear effect"
+  },
+  {
+   "model": "Change 2017 to 2024: CO2 per person growth only",
+   "effect": 1.73,
+   "low": 0.92,
+   "high": 2.41,
+   "unit": "points of account growth per +10% CO2 per person",
+   "countries": 136,
+   "clear": "Yes"
+  },
+  {
+   "model": "Change 2017 to 2024: CO2 per person growth, controlling for income and internet growth",
+   "effect": 1.15,
+   "low": 0.39,
+   "high": 1.99,
+   "unit": "points of account growth per +10% CO2 per person",
+   "countries": 136,
+   "clear": "Yes"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Method",
+   "value": "Ordinary least squares with a 95% bootstrap range over countries. Country-level and correlational."
+  }
+ ]
+}

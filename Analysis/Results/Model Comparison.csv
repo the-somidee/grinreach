@@ -1,0 +1,7 @@
+model,error_2024,ci_low,ci_high,r2_2024,error_unseen,r2_unseen
+Linear model,12.71,11.71,13.81,0.546,12.54,0.659
+Random forest,9.86,8.92,10.96,0.664,12.33,0.632
+Extra trees,8.81,7.95,9.68,0.723,11.72,0.672
+Gradient boosting,8.84,8.04,9.72,0.737,11.44,0.683
+Gradient boosting (tuned),9.02,8.14,10.09,0.73,11.54,0.676
+Ensemble,8.85,7.91,9.88,0.729,11.49,0.678

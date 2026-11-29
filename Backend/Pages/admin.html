@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a09">
+<title>Operations | GrinReach</title>
+<link rel="icon" href="/grinreach/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/grinreach/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/grinreach/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/grinreach/favicon-192.png">
+<link rel="apple-touch-icon" href="/grinreach/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<style>
+/*RF_CSS*/
+.tabs { display:flex; gap:4px; padding:5px; border-radius:999px; }
+.tabs button { border:0; background:transparent; padding:9px 16px; border-radius:999px; font-weight:600; font-size:16px; color:var(--ink2); white-space:nowrap; }
+.tabs button[aria-current=page] { background:var(--glass2); color:var(--ink); box-shadow:inset 0 1px 0 var(--edge); }
+.who { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.gate { max-width:640px; margin:6vh auto; padding:clamp(22px,4vw,40px); display:flex; flex-direction:column; gap:18px; }
+.gate h1 { font-size:clamp(32px, 5vw, 48px); line-height:1.05; letter-spacing:-.03em; font-weight: 700; }
+.field { display:flex; flex-direction:column; gap:6px; }
+.field label { font-weight:700; }
+.field input, .field select, .field textarea { width:100%; background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:12px; padding:11px 14px; min-height:44px; font-size:16px; }
+.field select option { background:#1b1910; color:var(--ink); }
+.err { color:var(--danger); font-weight:600; font-size:14px; }
+.err:empty { display:none; }
+.page { display:flex; flex-direction:column; gap:20px; padding-bottom:80px; }
+.page > h1 { font-size:clamp(24px, 3.6vw, 32px); letter-spacing:-.025em; line-height:1.1; font-weight: 700; margin-top:6px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr)); gap:14px; }
+@media (max-width:600px) { .tiles { grid-template-columns:1fr 1fr; gap:10px; } .tile { padding:14px; } }
+.tile { padding:18px 18px 16px; display:flex; flex-direction:column; gap:4px; border-radius:20px; }
+.tile .k { color:var(--ink2); font-size:14px; font-weight:600; }
+.tile .v { font-family:var(--head); font-weight: 700; font-size:clamp(32px, 4.4vw, 48px); line-height:1; letter-spacing:-.03em; }
+.tile .v.y { color:var(--a1); }
+.tile .u { color:var(--ink3); font-size:14px; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:16px; }
+.card { padding:clamp(16px,2.6vw,26px); display:flex; flex-direction:column; gap:14px; }
+.card h2 { font-size:24px; letter-spacing:-.01em; }
+.brow { display:grid; grid-template-columns:minmax(90px,38%) 1fr 48px; gap:12px; align-items:center; font-size:14px; }
+.brow .l { color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.brow .n { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+.pipe { display:flex; gap:6px; flex-wrap:wrap; }
+.pipe .st { flex:1 1 120px; padding:12px 14px; border-radius:16px; border:1px solid var(--line); background:var(--glass); }
+.pipe .st b { display:block; font-family:var(--head); font-size:24px; }
+.pipe .st span { font-size:14px; color:var(--ink2); font-weight:600; }
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.toolbar .field { flex:1 1 160px; min-width:140px; }
+.toolbar .field.grow { flex:2 1 240px; }
+.list { display:flex; flex-direction:column; gap:8px; }
+.rowitem { display:grid; grid-template-columns:minmax(160px,2.2fr) minmax(90px,1fr) 120px minmax(120px,2fr) 112px 92px; gap:12px; align-items:center; text-align:left; padding:12px 16px; border-radius:16px; border:1px solid var(--line); background:var(--glass); width:100%; }
+.rowitem:hover { background:var(--glass2); }
+.rowitem .nm { font-weight:700; overflow:hidden; text-overflow:ellipsis; }
+.rowitem small { display:block; color:var(--ink3); font-weight:500; }
+.rowitem .of { color:var(--ink2); font-size:14px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.listhead { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); font-weight:700; }
+.listhead.rowitem { background:transparent; border-color:transparent; padding-top:0; padding-bottom:0; cursor:default; }
+.empty { padding:40px 16px; text-align:center; color:var(--ink2); }
+.drawer { position:fixed; inset:0; z-index:50; display:flex; justify-content:flex-end; background:rgba(0,0,0,.55); }
+.drawer[hidden] { display:none; }
+.sheet { width:min(640px,100%); height:100%; overflow-y:auto; background:#14120b; border-left:1px solid var(--line); padding:clamp(18px,3vw,30px); display:flex; flex-direction:column; gap:20px; }
+.sheet h2 { font-size:24px; letter-spacing:-.02em; }
+.sheet h3 { font-size:16px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); margin-bottom:8px; }
+.meters { display:grid; grid-template-columns:auto 1fr; gap:12px 16px; align-items:center; }
+.meters .big { font-size:64px; font-weight: 700; line-height:1; color:var(--a1); }
+.meter { display:grid; grid-template-columns:90px 1fr 40px; gap:10px; align-items:center; font-size:14px; }
+.crit { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.crit .pt { font-weight: 700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.crit .pt.hit { color:var(--a1); }
+.crit small { grid-column:1/-1; color:var(--ink3); }
+dl { display:grid; grid-template-columns:minmax(120px,40%) 1fr; gap:8px 14px; margin:0; font-size:14px; }
+dt { color:var(--ink3); } dd { margin:0; overflow-wrap:anywhere; }
+.acts { display:flex; gap:8px; flex-wrap:wrap; }
+.tl { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.tl li { border-left:2px solid var(--line); padding-left:14px; font-size:14px; }
+.tl small { color:var(--ink3); display:block; }
+.flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; counter-reset:s; }
+.flow .st { padding:18px; border-radius:18px; border:1px solid var(--line); background:var(--glass); display:flex; flex-direction:column; gap:6px; counter-increment:s; }
+.flow .st::before { content:counter(s); width:32px; height:32px; border-radius:50%; background:var(--a1); color:var(--onaccent); font-weight: 700; display:grid; place-items:center; }
+.flow .st b { font-family:var(--head); font-size:18px; }
+.flow .st p { color:var(--ink2); font-size:16px; }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--ink3); font-size:12px; letter-spacing:.05em; text-transform:uppercase; }
+td.n, th.n { text-align:right; }
+.twrap { overflow-x:auto; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:80; background:#222016; border:1px solid var(--a1); border-radius:14px; padding:12px 18px; font-weight:600; max-width:90vw; }
+.toast[hidden] { display:none; }
+@media (max-width:860px) {
+  .listhead { display:none; }
+  .rowitem { grid-template-columns:1fr auto; }
+  .rowitem .c2, .rowitem .c4 { display:none; }
+  .rowitem .c3 { grid-column:1; } .rowitem .c5, .rowitem .c6 { grid-column:auto; }
+  .tabs { width:100%; overflow-x:auto; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/grinreach/"><span class="logo"></span>GrinReach <span class="chip y" style="font-family:var(--font);font-size:12px">Operations</span></a>
+  <nav class="tabs glass" id="tabs" aria-label="Sections" hidden></nav>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="gate glass" id="gate" hidden>
+    <p class="eyebrow">Operations desk</p>
+    <h1>Where businesses arrive, and what happens to them.</h1>
+    <p class="lead">Review businesses that registered, see why each was scored the way it was, move them through the stages, and export the data. Sign in with an admin account, or explore the demo with made-up businesses.</p>
+    <form id="login" class="glass inner" style="padding:18px;display:flex;flex-direction:column;gap:12px" novalidate>
+      <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <p class="err" id="login-err" role="alert"></p>
+      <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+    </form>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn" href="?demo=1">Explore the demo</a><span class="muted">No sign-in. Synthetic data. Nothing leaves your browser.</span></div>
+  </section>
+  <div id="app" hidden></div>
+</main>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dr-title"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/*RF_CORE*/
+</script>
+<script>
+(function () {
+  var CFG = /*RF_CONFIG*/ {}
+  var params = new URLSearchParams(location.search)
+  var $ = function (s, r) { return (r || document).querySelector(s) }
+  // Safe DOM builder: text only ever goes in as text, never as markup
+  function h(tag, attrs) {
+    var e = document.createElement(tag)
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'class') e.className = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] !== false && attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]) })
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c === null || c === undefined || c === false) continue; e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c) }
+    return e
+  }
+  var nf = new Intl.NumberFormat('en')
+  var n0 = function (v) { return nf.format(Math.round(v)) }
+  var date = function (iso) { try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) } catch (e) { return '' } }
+  var dtime = function (iso) { try { return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) } catch (e) { return '' } }
+  var CSHORT = {}; COUNTRIES.forEach(function (c) { CSHORT[c.iso3] = c.short })
+  var STATUS_CHIP = { screened: 'chip', in_review: 'chip w', contacted: 'chip w', offer_made: 'chip o', funded: 'chip y', declined: 'chip', closed: 'chip' }
+  var TIER_LABEL = { priority: 'Priority', standard: 'Standard', low: 'Low' }
+  var TIER_CHIP = { priority: 'chip y', standard: 'chip w', low: 'chip' }
+  var statusChip = function (s) { return h('span', { class: STATUS_CHIP[s] || 'chip', text: STATUSES[s] || s }) }
+  var tierChip = function (t) { return h('span', { class: TIER_CHIP[t] || 'chip', text: TIER_LABEL[t] || t }) }
+
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true }, 3200) }
+
+  /* ---------------- data layers: the live server, and the in-browser demo ---------------- */
+  var API = null, MODE = null, USER = null
+  function rulesInfo() { return { version: RULES_VERSION, weights: WEIGHTS, tiers: TIERS, thresholds: THRESHOLDS, min_completeness: MIN_COMPLETENESS, rules: RULES } }
+
+  var Live = {
+    token: null,
+    call: function (path, opt) {
+      opt = opt || {}
+      var init = { method: opt.method || 'GET', headers: { authorization: 'Bearer ' + Live.token } }
+      if (opt.body) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(opt.body) }
+      return fetch(path, init).then(function (res) {
+        if (res.status === 401) { signOut('Your session ended. Please sign in again.'); throw new Error('signed out') }
+        if (opt.raw) return res
+        return res.json().catch(function () { return {} }).then(function (j) { if (!res.ok) { var e = new Error(j.error || 'Something went wrong'); e.setup = j.setup_needed; e.errors = j.errors; throw e } return j })
+      })
+    },
+    overview: function () { return Live.call('/api/rf/admin/overview') },
+    list: function () { return Live.call('/api/rf/admin/businesses') },
+    detail: function (id) { return Live.call('/api/rf/admin/business?id=' + encodeURIComponent(id)) },
+    status: function (id, status, note) { return Live.call('/api/rf/admin/status', { method: 'POST', body: { id: id, status: status, note: note } }) },
+    followup: function (id, f) { return Live.call('/api/rf/admin/followup', { method: 'POST', body: Object.assign({ id: id }, f) }) },
+    note: function (id, note) { return Live.call('/api/rf/admin/note', { method: 'POST', body: { id: id, note: note } }) },
+    rescreen: function (id) { return Live.call('/api/rf/admin/rescreen', { method: 'POST', body: id ? { id: id } : {} }) },
+    remove: function (id, reason) { return Live.call('/api/rf/admin/delete', { method: 'POST', body: { id: id, reason: reason } }) },
+    demo: function (action) { return Live.call('/api/rf/admin/demo', { method: 'POST', body: { action: action } }) },
+    exportCsv: function () { return Live.call('/api/rf/admin/export', { raw: true }).then(function (r) { return r.text() }) },
+  }
+
+  var Demo = (function () {
+    var KEY = 'rf-demo-state', ADDED = 'rf-demo-added'
+    var seedStatus = ['screened', 'screened', 'in_review', 'contacted', 'offer_made', 'funded', 'declined', 'screened', 'in_review', 'closed']
+    var path = { in_review: ['in_review'], contacted: ['in_review', 'contacted'], offer_made: ['in_review', 'contacted', 'offer_made'], funded: ['in_review', 'contacted', 'offer_made', 'funded'], declined: ['in_review', 'declined'], closed: ['closed'], screened: [] }
+    var rows = [], events = {}, saved = { status: {}, notes: {}, deleted: [], followups: {} }
+    function load() { var raw = null; try { raw = JSON.parse(localStorage.getItem(KEY)) } catch (e) {} saved = raw || { status: {}, notes: {}, deleted: [], followups: {} }; saved.followups = saved.followups || {}; saved.status = saved.status || {}; saved.notes = saved.notes || {}; saved.deleted = saved.deleted || [] }
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch (e) {} }
+    function mk(input, i, ref, source, when) {
+      var r = process(input, COUNTRIES); if (!r.ok) return null
+      var row = Object.assign({}, r.record, { id: ref.toLowerCase(), reference: ref, created_at: when, updated_at: when, is_demo: true, source: source, status: 'screened', consent_at: when, consent_version: CONSENT_VERSION })
+      return row
+    }
+    function build() {
+      rows = []; events = {}; load()
+      var base = Date.parse('2026-11-02T08:00:00Z')
+      demoInputs(40).forEach(function (inp, i) {
+        var when = new Date(base + i * 17 * 3600 * 1000).toISOString()
+        var row = mk(inp, i, 'RF-D' + String(1000 + i), 'demo', when); if (!row) return
+        var st = seedStatus[i % seedStatus.length]
+        var ev = [{ kind: 'registered', actor: 'registration form', created_at: when }, { kind: 'screened', actor: 'pipeline', to_status: 'screened', created_at: when, note: 'Rules ' + RULES_VERSION + ': priority ' + row.priority_score + ', ' + row.tier }]
+        var prev = 'screened'
+        path[st].forEach(function (s, k) { ev.push({ kind: 'status', actor: 'demo admin', from_status: prev, to_status: s, created_at: new Date(Date.parse(when) + (k + 1) * 26 * 3600 * 1000).toISOString() }); prev = s })
+        row.status = st; rows.push(row); events[row.id] = ev
+      })
+      var added = []; try { added = JSON.parse(localStorage.getItem(ADDED) || '[]') } catch (e) {}
+      added.forEach(function (a, i) {
+        var row = mk(a.input, i, 'RF-T' + String(1000 + i), 'form', a.at); if (!row) return
+        row.is_demo = true; rows.push(row)
+        events[row.id] = [{ kind: 'registered', actor: 'demo form (this browser)', created_at: a.at }, { kind: 'screened', actor: 'pipeline', to_status: 'screened', created_at: a.at, note: 'Rules ' + RULES_VERSION + ': priority ' + row.priority_score + ', ' + row.tier }]
+      })
+      rows = rows.filter(function (r) { return saved.deleted.indexOf(r.id) < 0 })
+      rows.forEach(function (r) {
+        if (saved.status[r.id]) { var s = saved.status[r.id]; s.forEach(function (m) { events[r.id].push(m) }); r.status = s.length ? s[s.length - 1].to_status : r.status }
+        ;(saved.notes[r.id] || []).forEach(function (m) { events[r.id].push(m) })
+        events[r.id].sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1 })
+      })
+      rows.sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1 })
+    }
+    function light(r) { var o = Object.assign({}, r); delete o.screening; return o }
+    function find(id) { return rows.filter(function (r) { return r.id === id })[0] }
+    build()
+    return {
+      overview: function () { var all = []; rows.forEach(function (r) { (saved.followups[r.id] || []).forEach(function (f) { all.push(f) }) }); return Promise.resolve({ summary: summarise(rows), pilot: summarisePilot(rows, all), rules: rulesInfo() }) },
+      list: function () { return Promise.resolve({ rows: rows.map(light), countries: COUNTRIES.map(function (c) { return { iso3: c.iso3, short: c.short } }) }) },
+      detail: function (id) { var r = find(id); if (!r) return Promise.reject(new Error('Not found')); return Promise.resolve({ business: r, events: events[id], followups: (saved.followups[id] || []).map(function (f) { return Object.assign({}, f, { result: followupResult(r, f) }) }), country: COUNTRIES.filter(function (c) { return c.iso3 === r.country_iso3 })[0] || null, next: nextStates(r.status) }) },
+      status: function (id, status, note) {
+        var r = find(id); if (!r) return Promise.reject(new Error('Not found'))
+        if (nextStates(r.status).indexOf(status) < 0) return Promise.reject(new Error('A business that is "' + STATUSES[r.status] + '" cannot move to "' + STATUSES[status] + '".'))
+        var m = { kind: 'status', actor: 'you (demo)', from_status: r.status, to_status: status, note: (note || '').trim().slice(0, 2000) || null, created_at: new Date().toISOString() }
+        saved.status[id] = (saved.status[id] || []).concat([m]); persist(); build(); return Promise.resolve({ ok: true })
+      },
+      followup: function (id, f) {
+        var r = find(id); if (!r) return Promise.reject(new Error('Not found'))
+        var v = validateFollowup(f); if (!v.ok) { var e = new Error('Check the highlighted answers.'); e.errors = v.errors; return Promise.reject(e) }
+        var rec = { id: 'f' + Date.now(), business_id: id, created_at: new Date().toISOString(), created_by: 'you (demo)', months_after: v.value.months, monthly_fuel_litres: v.value.monthly_fuel_litres, monthly_energy_spend: v.value.monthly_energy_spend, outage_hours_week: v.value.outage_hours_week, adopted_offer: v.value.adopted_offer, verified: v.value.verified, note: v.value.note }
+        saved.followups[id] = (saved.followups[id] || []).concat([rec])
+        var res = followupResult(r, rec)
+        saved.notes[id] = (saved.notes[id] || []).concat([{ kind: 'followup', actor: 'you (demo)', note: 'After ' + rec.months_after + ' month' + (rec.months_after === 1 ? '' : 's') + ': ' + rec.monthly_fuel_litres + ' litres of fuel a month (' + res.basis.toLowerCase() + ')', created_at: rec.created_at }])
+        persist(); build(); return Promise.resolve({ ok: true, followup: Object.assign({}, rec, { result: res }) })
+      },
+      note: function (id, note) { note = (note || '').trim().slice(0, 2000); if (!note) return Promise.reject(new Error('Write a note first.')); saved.notes[id] = (saved.notes[id] || []).concat([{ kind: 'note', actor: 'you (demo)', note: note, created_at: new Date().toISOString() }]); persist(); build(); return Promise.resolve({ ok: true }) },
+      rescreen: function () { return Promise.resolve({ ok: true, rescreened: rows.length }) },
+      remove: function (id) { saved.deleted.push(id); persist(); build(); return Promise.resolve({ ok: true }) },
+      reset: function () { try { localStorage.removeItem(KEY); localStorage.removeItem(ADDED) } catch (e) {} build() },
+      exportCsv: function () { return Promise.resolve(toCsv(rows)) },
+    }
+  })()
+
+  /* ---------------- sign-in and mode ---------------- */
+  function findSession() {
+    try {
+      var t = sessionStorage.getItem('rf-admin-token'), exp = Number(sessionStorage.getItem('rf-admin-exp') || 0)
+      if (t && exp > Date.now() / 1000 + 30) return { token: t, email: sessionStorage.getItem('rf-admin-email') || 'admin' }
+      // reuse the sign-in from thesomidee.com/admin if it is still valid
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i)
+        if (/^sb-.+-auth-token$/.test(k)) { var s = JSON.parse(localStorage.getItem(k)); if (s && s.access_token && s.expires_at > Date.now() / 1000 + 30) return { token: s.access_token, email: (s.user && s.user.email) || 'admin' } }
+      }
+    } catch (e) {}
+    return null
+  }
+  function signOut(msg) {
+    try { sessionStorage.removeItem('rf-admin-token'); sessionStorage.removeItem('rf-admin-exp'); sessionStorage.removeItem('rf-admin-email') } catch (e) {}
+    Live.token = null; showGate(msg)
+  }
+  $('#login').addEventListener('submit', function (e) {
+    e.preventDefault()
+    var email = $('#email').value.trim(), pw = $('#pw').value, err = $('#login-err'), btn = $('#login-btn')
+    err.textContent = ''
+    if (!CFG.url || !CFG.key) { err.textContent = 'Sign-in is not set up on this copy of the page.'; return }
+    if (!email || !pw) { err.textContent = 'Enter your email and password.'; return }
+    btn.disabled = true; btn.textContent = 'Signing in...'
+    fetch(CFG.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: CFG.key, 'content-type': 'application/json' }, body: JSON.stringify({ email: email, password: pw }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+      .then(function (r) {
+        btn.disabled = false; btn.textContent = 'Sign in'
+        if (!r.ok || !r.j.access_token) { err.textContent = 'That email and password did not work.'; return }
+        try { sessionStorage.setItem('rf-admin-token', r.j.access_token); sessionStorage.setItem('rf-admin-exp', String(Math.floor(Date.now() / 1000) + (r.j.expires_in || 3600))); sessionStorage.setItem('rf-admin-email', email) } catch (e) {}
+        $('#pw').value = ''; Live.token = r.j.access_token; start('live', email)
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Sign in'; err.textContent = 'Could not reach the sign-in service.' })
+  })
+  function showGate(msg) {
+    $('#gate').hidden = false; $('#app').hidden = true; $('#tabs').hidden = true; $('#who').textContent = ''
+    $('#login-err').textContent = msg || ''
+    document.title = 'Operations | GrinReach'
+  }
+
+  /* ---------------- shell ---------------- */
+  var VIEWS = [['overview', 'Overview'], ['businesses', 'Businesses'], ['how', 'How it works'], ['rules', 'Scoring rules']]
+  var view = 'overview', filters = { q: '', status: '', tier: '', country: '', needs: false, sort: 'new' }
+  function start(mode, email) {
+    MODE = mode; API = mode === 'demo' ? Demo : Live; USER = email
+    $('#gate').hidden = true; $('#app').hidden = false
+    var tabs = $('#tabs'); tabs.hidden = false; tabs.textContent = ''
+    VIEWS.forEach(function (v) { tabs.appendChild(h('button', { type: 'button', 'data-v': v[0], onclick: function () { go(v[0]) }, text: v[1] })) })
+    var who = $('#who'); who.textContent = ''
+    if (mode === 'demo') { who.appendChild(h('span', { class: 'chip y', text: 'Demo data' })); who.appendChild(h('a', { class: 'link', href: location.pathname, text: 'Sign in' })) }
+    else { who.appendChild(h('span', { class: 'chip', text: 'Live' })); who.appendChild(h('span', { class: 'muted', text: email })); who.appendChild(h('button', { class: 'link', type: 'button', text: 'Sign out', onclick: function () { signOut() } })) }
+    var v = (location.hash || '').replace('#', ''); go(VIEWS.some(function (x) { return x[0] === v }) ? v : 'overview')
+  }
+  function go(v) {
+    view = v; try { history.replaceState(null, '', (MODE === 'demo' ? '?demo=1' : location.pathname) + '#' + v) } catch (e) {}
+    Array.prototype.forEach.call($('#tabs').children, function (b) { if (b.getAttribute('data-v') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current') })
+    var app = $('#app'); app.textContent = ''
+    var page = h('div', { class: 'page' }); app.appendChild(page)
+    var render = { overview: vOverview, businesses: vBusinesses, how: vHow, rules: vRules }[v]
+    document.title = VIEWS.filter(function (x) { return x[0] === v })[0][1] + ' | Operations | GrinReach'
+    render(page)
+    window.scrollTo(0, 0)
+  }
+  function fail(page, e) {
+    page.textContent = ''
+    var box = h('div', { class: 'glass card' }, h('h2', { text: e.setup ? 'The database is not set up yet' : 'Something went wrong' }), h('p', { class: 'lead', text: e.message || 'Please try again.' }))
+    if (e.setup) box.appendChild(h('p', { class: 'muted', text: 'Run Backend/Source/supabase-grinreach.sql in the Supabase SQL editor, then reload this page. Until then the demo shows how everything works.' }))
+    box.appendChild(h('a', { class: 'btn', href: '?demo=1', text: 'Open the demo' }))
+    page.appendChild(box)
+  }
+
+  /* ---------------- views ---------------- */
+  function bars(entries, label) {
+    var max = Math.max.apply(null, entries.map(function (e) { return e[1] }).concat([1]))
+    var host = h('div', { style: 'display:flex;flex-direction:column;gap:10px' })
+    if (!entries.length) host.appendChild(h('p', { class: 'muted', text: 'Nothing yet.' }))
+    entries.forEach(function (e, i) { var b = h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.max(3, e[1] / max * 100) + '%;animation-delay:' + (i * 60) + 'ms' })); host.appendChild(h('div', { class: 'brow' }, h('span', { class: 'l', title: label ? label(e[0]) : e[0], text: label ? label(e[0]) : e[0] }), b, h('span', { class: 'n', text: e[1] }))) })
+    return host
+  }
+  var sorted = function (obj) { return Object.keys(obj).map(function (k) { return [k, obj[k]] }).sort(function (a, b) { return b[1] - a[1] }) }
+
+  function vOverview(page) {
+    page.appendChild(h('h1', { text: 'Overview' }))
+    if (MODE === 'demo') page.appendChild(h('div', { class: 'banner' }, h('b', { text: 'Demo. ' }), 'These businesses are made up. Register one yourself on the ', h('a', { href: '/grinreach/register/?demo=1', text: 'demo form' }), ' and it appears here, scored by the same code the server runs.'))
+    API.overview().then(function (o) {
+      var s = o.summary
+      if (MODE === 'live' && o.demo_count) page.appendChild(h('p', { class: 'muted', text: 'Totals leave out ' + o.demo_count + ' demo record' + (o.demo_count === 1 ? '' : 's') + '. They still show in the Businesses list with a Demo label.' }))
+      var tile = function (k, v, u, y) { return h('div', { class: 'tile glass' }, h('span', { class: 'k', text: k }), h('span', { class: 'v' + (y ? ' y' : ''), text: v }), u ? h('span', { class: 'u', text: u }) : null) }
+      page.appendChild(h('div', { class: 'tiles' },
+        tile('Registered', n0(s.total), 'businesses', true),
+        tile('Priority tier', n0(s.priority), s.total ? Math.round(s.priority / s.total * 100) + ' in 100' : ''),
+        tile('Run generators', n0(s.with_generator), s.total ? Math.round(s.with_generator / s.total * 100) + ' in 100' : ''),
+        tile('No account', n0(s.no_account), 'at a bank or on a phone'),
+        tile('Fuel baseline', n0(s.baseline_monthly_litres), 'litres a month, from ' + s.baseline_reporting + ' reporting'),
+        tile('Need more info', n0(s.needs_info), 'answers missing')))
+      var order = ['screened', 'in_review', 'contacted', 'offer_made', 'funded']
+      var pipe = h('div', { class: 'pipe' })
+      order.forEach(function (k) { pipe.appendChild(h('div', { class: 'st' }, h('b', { text: s.by_status[k] || 0 }), h('span', { text: STATUSES[k] }))) })
+      pipe.appendChild(h('div', { class: 'st' }, h('b', { text: (s.by_status.declined || 0) + (s.by_status.closed || 0) }), h('span', { text: 'Declined or closed' })))
+      page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: 'Where businesses are in the process' }), pipe))
+      var pl = o.pilot || { followed_up: 0 }
+      var pcard = h('div', { class: 'card glass' }, h('h2', { text: 'Pilot results so far' }))
+      if (!pl.followed_up) pcard.appendChild(h('p', { class: 'muted', text: 'No follow-ups recorded yet. Open a business and use "Pilot follow-up" to record its fuel use some months after an offer was taken up. It is compared with the baseline it gave at registration.' }))
+      else {
+        pcard.appendChild(h('div', { class: 'pipe' },
+          h('div', { class: 'st' }, h('b', { text: n0(pl.followed_up) }), h('span', { text: 'businesses followed up' })),
+          h('div', { class: 'st' }, h('b', { text: n0(pl.litres_saved_month) }), h('span', { text: 'litres saved a month' })),
+          h('div', { class: 'st' }, h('b', { text: n0(pl.co2_kg_year) }), h('span', { text: 'kg CO2 a year, estimated' })),
+          h('div', { class: 'st' }, h('b', { text: n0(pl.checked) }), h('span', { text: 'checked against a bill or meter' }))))
+        pcard.appendChild(h('p', { class: 'muted', text: 'Only ' + n0(pl.litres_saved_month_checked) + ' of the litres saved were checked against a bill or meter. The rest are reported by the business. Carbon assumes diesel at about ' + EMISSION_KG_PER_LITRE + ' kg of CO2 per litre; cite and confirm that factor before reporting it.' }))
+      }
+      page.appendChild(pcard)
+      page.appendChild(h('div', { class: 'grid2' },
+        h('div', { class: 'card glass' }, h('h2', { text: 'Recommended offers' }), bars(sorted(s.by_offer))),
+        h('div', { class: 'card glass' }, h('h2', { text: 'By tier' }), bars(['priority', 'standard', 'low'].map(function (t) { return [t, s.by_tier[t] || 0] }), function (t) { return TIER_LABEL[t] }), h('p', { class: 'muted', text: 'Average priority score ' + s.avg_priority + ' out of 100. Average completeness ' + s.avg_completeness + ' out of 100.' })),
+        h('div', { class: 'card glass' }, h('h2', { text: 'Top countries' }), bars(sorted(s.by_country).slice(0, 8), function (k) { return CSHORT[k] || k })),
+        h('div', { class: 'card glass' }, h('h2', { text: 'Sectors' }), bars(sorted(s.by_sector), function (k) { return SECTORS[k] || k }))))
+      page.appendChild(h('p', { class: 'muted', text: 'These counts are the baseline a pilot needs: businesses reached, green offers matched, and fuel use before any change. Scores are screening aids, not credit decisions.' }))
+    }).catch(function (e) { fail(page, e) })
+  }
+
+  var cache = []
+  function vBusinesses(page) {
+    page.appendChild(h('h1', { text: 'Businesses' }))
+    var list = h('div', { class: 'list', id: 'blist' })
+    var count = h('p', { class: 'muted', id: 'bcount', 'aria-live': 'polite' })
+    var sel = function (id, label, opts, key) {
+      var s = h('select', { id: id }); opts.forEach(function (o) { s.appendChild(h('option', { value: o[0], text: o[1] })) }); s.value = filters[key]
+      s.addEventListener('change', function () { filters[key] = s.value; draw() })
+      return h('div', { class: 'field' }, h('label', { for: id, text: label }), s)
+    }
+    var q = h('input', { id: 'bq', type: 'search', placeholder: 'Name, reference or email', value: filters.q }); q.addEventListener('input', function () { filters.q = q.value; draw() })
+    var tools = h('div', { class: 'toolbar' },
+      h('div', { class: 'field grow' }, h('label', { for: 'bq', text: 'Search' }), q),
+      sel('fs', 'Status', [['', 'Any status']].concat(Object.keys(STATUSES).map(function (k) { return [k, STATUSES[k]] })), 'status'),
+      sel('ft', 'Tier', [['', 'Any tier'], ['priority', 'Priority'], ['standard', 'Standard'], ['low', 'Low']], 'tier'),
+      sel('fc', 'Country', [['', 'Any country']].concat(COUNTRIES.map(function (c) { return [c.iso3, c.short] }).sort(function (a, b) { return a[1].localeCompare(b[1]) })), 'country'),
+      sel('fo', 'Sort by', [['new', 'Newest first'], ['priority', 'Highest priority'], ['name', 'Name']], 'sort'))
+    var needs = h('label', { class: 'muted', style: 'display:flex;gap:8px;align-items:center' }, h('input', { type: 'checkbox', id: 'fn', onchange: function (e) { filters.needs = e.target.checked; draw() } }), 'Only show records that need more info')
+    needs.querySelector('input').checked = filters.needs
+    var actions = h('div', { class: 'acts' })
+    actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Export CSV', onclick: exportCsv }))
+    if (MODE === 'live') {
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Re-screen all', onclick: function () { if (confirm('Run today\'s scoring rules again over every record?')) rescreenAll().then(function (n) { toast('Re-screened ' + n + ' records'); load() }).catch(function (e) { toast(e.message) }) } }))
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Load demo data', onclick: function () { API.demo('load').then(function (r) { toast('Added ' + r.added + ' demo businesses'); load() }).catch(function (e) { toast(e.message) }) } }))
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Clear demo data', onclick: function () { if (confirm('Remove all demo businesses? Real ones are not touched.')) API.demo('clear').then(function (r) { toast('Removed ' + r.removed + ' demo businesses'); load() }).catch(function (e) { toast(e.message) }) } }))
+    } else {
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Reset the demo', onclick: function () { if (confirm('Forget your changes and your test businesses?')) { Demo.reset(); load() } } }))
+      actions.appendChild(h('a', { class: 'btn small', href: '/grinreach/register/?demo=1', text: 'Register a test business' }))
+    }
+    page.appendChild(h('div', { class: 'card glass' }, tools, h('div', { style: 'display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center' }, needs, actions)))
+    page.appendChild(count)
+    page.appendChild(h('div', { class: 'rowitem listhead', 'aria-hidden': 'true' }, h('span', { text: 'Business' }), h('span', { class: 'c2', text: 'Country' }), h('span', { class: 'c3', text: 'Tier and score' }), h('span', { class: 'c4', text: 'Recommended offer' }), h('span', { class: 'c5', text: 'Status' }), h('span', { class: 'c6', text: 'Registered' })))
+    page.appendChild(list)
+    function load() { API.list().then(function (r) { cache = r.rows; draw() }).catch(function (e) { fail(page, e) }) }
+    function draw() {
+      var rows = cache.filter(function (r) {
+        if (filters.status && r.status !== filters.status) return false
+        if (filters.tier && r.tier !== filters.tier) return false
+        if (filters.country && r.country_iso3 !== filters.country) return false
+        if (filters.needs && !r.needs_info) return false
+        var q = filters.q.trim().toLowerCase()
+        return !q || [r.business_name, r.reference, r.email, r.contact_name].some(function (x) { return String(x || '').toLowerCase().indexOf(q) >= 0 })
+      })
+      rows.sort(function (a, b) { return filters.sort === 'priority' ? b.priority_score - a.priority_score : filters.sort === 'name' ? a.business_name.localeCompare(b.business_name) : a.created_at < b.created_at ? 1 : -1 })
+      count.textContent = rows.length + ' of ' + cache.length + ' businesses'
+      list.textContent = ''
+      if (!rows.length) { list.appendChild(h('div', { class: 'empty glass', text: cache.length ? 'No business matches those filters.' : (MODE === 'live' ? 'No businesses yet. When someone registers, they appear here. You can also load demo data.' : 'No businesses.') })); return }
+      rows.slice(0, 300).forEach(function (r) {
+        var b = h('button', { type: 'button', class: 'rowitem', onclick: function () { openDrawer(r.id, b) }, 'aria-label': r.business_name + ', ' + (TIER_LABEL[r.tier] || '') + ' tier, ' + STATUSES[r.status] },
+          h('span', { class: 'nm' }, r.business_name, r.is_demo && MODE === 'live' ? h('small', { class: 'chip', text: 'Demo' }) : null, h('small', { text: r.reference + ' · ' + (SECTORS[r.sector] || '') })),
+          h('span', { class: 'c2', text: CSHORT[r.country_iso3] || r.country_iso3 }),
+          h('span', { class: 'c3' }, tierChip(r.tier), ' ', h('b', { text: r.priority_score }), r.needs_info ? h('small', { text: 'Needs info' }) : null),
+          h('span', { class: 'of c4', text: r.offer || '' }),
+          h('span', { class: 'c5' }, statusChip(r.status)),
+          h('span', { class: 'muted c6', text: date(r.created_at) }))
+        list.appendChild(b)
+      })
+      if (rows.length > 300) list.appendChild(h('p', { class: 'muted', text: 'Showing the first 300. Use the filters to narrow the list.' }))
+    }
+    load()
+    page._reload = load; vBusinesses.reload = load
+  }
+  // Re-screen all: the server does a batch at a time and says where to carry on
+  function rescreenAll() {
+    var total = 0
+    function step(after) {
+      return Live.call('/api/rf/admin/rescreen', { method: 'POST', body: { after: after } }).then(function (r) {
+        total += r.rescreened
+        if (r.next_after !== null && r.next_after !== undefined) { toast('Re-screened ' + total + ' so far'); return step(r.next_after) }
+        return total
+      })
+    }
+    return MODE === 'live' ? step(0) : API.rescreen().then(function (r) { return r.rescreened })
+  }
+  function exportCsv() {
+    API.exportCsv().then(function (csv) {
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+      var a = h('a', { href: url, download: 'GrinReach Businesses.csv' }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url) }, 2000)
+    }).catch(function (e) { toast(e.message) })
+  }
+
+  /* ---------------- the business panel ---------------- */
+  var lastFocus = null
+  function closeDrawer() { $('#drawer').hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus() }
+  $('#drawer').addEventListener('click', function (e) { if (e.target === $('#drawer')) closeDrawer() })
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer() })
+  function openDrawer(id, from) {
+    lastFocus = from || document.activeElement
+    var sheet = $('#sheet'); sheet.textContent = ''; sheet.appendChild(h('p', { class: 'muted', text: 'Loading...' }))
+    $('#drawer').hidden = false; document.body.style.overflow = 'hidden'
+    API.detail(id).then(function (d) { drawSheet(d) }).catch(function (e) { sheet.textContent = ''; sheet.appendChild(h('p', { class: 'err', text: e.message })); sheet.appendChild(h('button', { class: 'btn', type: 'button', text: 'Close', onclick: closeDrawer })) })
+  }
+  function refresh(id) { API.detail(id).then(drawSheet); if (vBusinesses.reload) vBusinesses.reload() }
+  function followupBlock(b, list) {
+    var box = h('div', {}, h('h3', { text: 'Pilot follow-up' }), h('p', { class: 'muted', text: 'The same questions, asked again some months after the business took up an offer. Compared with the baseline above.' }))
+    list.forEach(function (f) {
+      var r = f.result || {}, parts = []
+      parts.push('After ' + f.months_after + ' month' + (f.months_after === 1 ? '' : 's') + ': ' + n0(f.monthly_fuel_litres) + ' litres a month')
+      if (r.complete) parts.push((r.litres_saved >= 0 ? n0(r.litres_saved) + ' litres saved' : n0(-r.litres_saved) + ' litres more') + (r.litres_pct !== null ? ' (' + n0(Math.abs(r.litres_pct)) + '%)' : '') + ', about ' + n0(Math.abs(r.co2_kg_year)) + ' kg CO2 a year ' + (r.co2_kg_year >= 0 ? 'less' : 'more'))
+      if (r.spend_saved !== null && r.spend_saved !== undefined) parts.push('spend ' + (r.spend_saved >= 0 ? n0(r.spend_saved) + ' less' : n0(-r.spend_saved) + ' more') + ' a month')
+      box.appendChild(h('div', { class: 'inner', style: 'padding:12px 14px;margin-top:8px;display:flex;flex-direction:column;gap:6px' },
+        h('span', { text: parts.join('. ') + '.' }),
+        h('span', { class: 'chip ' + (f.verified ? 'y' : ''), style: 'align-self:flex-start', text: f.verified ? 'Checked against a bill or meter' : 'Reported, not checked' }),
+        f.note ? h('span', { class: 'muted', text: f.note }) : null,
+        h('small', { class: 'muted', text: dtime(f.created_at) + ' · ' + f.created_by })))
+    })
+    var fld = function (id, label, attrs, hint) { return h('div', { class: 'field' }, h('label', { for: id, text: label }), h('input', Object.assign({ id: id, type: 'number', min: '0', step: 'any', inputmode: 'decimal' }, attrs)), hint ? h('span', { class: 'hint', text: hint }) : null, h('span', { class: 'err', id: id + '-err', 'aria-live': 'polite' })) }
+    var form = h('form', { style: 'display:grid;gap:10px;margin-top:12px', novalidate: 'novalidate' },
+      h('p', { style: 'font-weight:700', text: 'Record a follow-up' }),
+      fld('fu-months', 'Months after the baseline', { max: '60', step: '1' }),
+      fld('fu-fuel', 'Fuel used now, litres a month', {}, b.monthly_fuel_litres !== null && b.monthly_fuel_litres !== undefined ? 'Baseline: ' + n0(b.monthly_fuel_litres) + ' litres a month' : 'No baseline was reported'),
+      fld('fu-spend', 'Energy spend now, a month (optional)', {}, b.monthly_energy_spend !== null && b.monthly_energy_spend !== undefined ? 'Baseline: ' + n0(b.monthly_energy_spend) + ' ' + (b.currency || '') : null),
+      fld('fu-outage', 'Hours without power a week, now (optional)', { max: '168' }),
+      h('label', { style: 'display:flex;gap:8px;align-items:center' }, h('input', { id: 'fu-adopted', type: 'checkbox' }), 'They took up the offer'),
+      h('label', { style: 'display:flex;gap:8px;align-items:center' }, h('input', { id: 'fu-verified', type: 'checkbox' }), 'Checked against a bill or meter reading'),
+      h('div', { class: 'field' }, h('label', { for: 'fu-note', text: 'Note (optional)' }), h('textarea', { id: 'fu-note', rows: 2, maxlength: 2000 })),
+      h('button', { class: 'btn small primary', type: 'submit', text: 'Save follow-up', style: 'align-self:flex-start' }))
+    form.addEventListener('submit', function (e) {
+      e.preventDefault()
+      form.querySelectorAll('.err').forEach(function (x) { x.textContent = '' })
+      var g = function (id) { return form.querySelector('#' + id) }
+      API.followup(b.id, { months: g('fu-months').value, fuel: g('fu-fuel').value, spend: g('fu-spend').value, outage: g('fu-outage').value, adopted: g('fu-adopted').checked, verified: g('fu-verified').checked, note: g('fu-note').value })
+        .then(function () { toast('Follow-up saved'); refresh(b.id) })
+        .catch(function (err) {
+          var m = { months: 'fu-months', fuel: 'fu-fuel', spend: 'fu-spend', outage: 'fu-outage' }, shown = false
+          Object.keys(err.errors || {}).forEach(function (k) { var x = g(m[k] + '-err'); if (x) { x.textContent = err.errors[k]; shown = true } })
+          if (!shown) toast(err.message)
+        })
+    })
+    box.appendChild(form)
+    return box
+  }
+  function drawSheet(d) {
+    var b = d.business, s = b.screening || {}, sheet = $('#sheet'); sheet.textContent = ''
+    var close = h('button', { class: 'btn small', type: 'button', text: 'Close', onclick: closeDrawer })
+    sheet.appendChild(h('div', { style: 'display:flex;justify-content:space-between;gap:12px;align-items:flex-start' },
+      h('div', {}, h('h2', { id: 'dr-title', tabindex: '-1', text: b.business_name }), h('p', { class: 'muted', text: b.reference + (b.is_demo ? ' · demo record' : '') + ' · registered ' + date(b.created_at) }), h('div', { style: 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap' }, statusChip(b.status), tierChip(b.tier), b.needs_info ? h('span', { class: 'chip o', text: 'Needs info' }) : null)), close))
+    var meter = function (label, v) { return h('div', { class: 'meter' }, h('span', { text: label }), h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.max(2, v) + '%' })), h('b', { text: v })) }
+    sheet.appendChild(h('div', {}, h('h3', { text: 'Score, out of 100' }), h('div', { class: 'meters' }, h('span', { class: 'big', text: b.priority_score }), h('div', { style: 'display:flex;flex-direction:column;gap:8px' }, meter('Green fit', b.green_score), meter('Access need', b.access_score), meter('Readiness', b.readiness_score))),
+      h('p', { class: 'muted', style: 'margin-top:8px', text: 'Priority = 0.4 green + 0.3 access + 0.3 readiness. Starting rules, not a credit score. ' + (s.note || '') })))
+    sheet.appendChild(h('div', { class: 'inner', style: 'padding:16px;display:flex;flex-direction:column;gap:6px' }, h('h3', { text: 'Recommended offer' }), h('p', { style: 'font-weight: 700;font-size:18px', text: b.offer }), h('p', { class: 'muted', text: s.offer_why || '' }), s.country_offer ? h('p', { class: 'muted', text: 'Country default for ' + (s.country && s.country.short || '') + ': ' + s.country_offer }) : null))
+    var bl = s.baseline || {}
+    sheet.appendChild(h('div', {}, h('h3', { text: 'Baseline they reported' }), h('dl', {},
+      h('dt', { text: 'Fuel a month' }), h('dd', { text: bl.monthly_fuel_litres !== null && bl.monthly_fuel_litres !== undefined ? n0(bl.monthly_fuel_litres) + ' litres (' + n0(bl.annual_fuel_litres) + ' a year)' : 'Not reported' }),
+      h('dt', { text: 'Spend a year' }), h('dd', { text: bl.annual_energy_spend !== null && bl.annual_energy_spend !== undefined ? n0(bl.annual_energy_spend) + ' ' + (bl.currency || '') : 'Not reported' }),
+      h('dt', { text: 'Completeness' }), h('dd', { text: b.completeness + ' out of 100' + ((s.missing || []).length ? '. Missing: ' + s.missing.join(', ').replace(/_/g, ' ') : '') }))))
+    sheet.appendChild(followupBlock(b, d.followups || []))
+    // why
+    var why = h('div', {}, h('h3', { text: 'Why this score' }))
+    var groups = { green: 'Green fit', access: 'Access need', readiness: 'Readiness' }
+    Object.keys(groups).forEach(function (g) {
+      why.appendChild(h('p', { style: 'font-weight:700;margin-top:10px', text: groups[g] + ': ' + b[g + '_score'] + ' of 100' }))
+      ;(s.explanation || []).filter(function (e) { return e.group === g }).forEach(function (e) { why.appendChild(h('div', { class: 'crit' }, h('span', { text: e.label }), h('span', { class: 'pt' + (e.points ? ' hit' : ''), text: (e.points ? '+' : '') + e.points + ' of ' + e.max }), h('small', { text: e.note || '' }))) })
+    })
+    sheet.appendChild(why)
+    // answers
+    var a = [['Contact', b.contact_name], ['Email', b.email || 'None'], ['Phone', b.phone || 'None'], ['Country', CSHORT[b.country_iso3] || b.country_iso3], ['Sector', SECTORS[b.sector]], ['People working', b.employees], ['Years operating', b.years_operating],
+      ['Has an account', b.has_account ? 'Yes' : 'No'], ['Power', (b.power_sources || []).map(function (p) { return POWER[p] }).join(', ')], ['Share from generator', b.generator_share === null || b.generator_share === undefined ? 'Not given' : b.generator_share + ' in 100'],
+      ['Hours without power a week', b.outage_hours_week === null || b.outage_hours_week === undefined ? 'Not given' : b.outage_hours_week], ['Finance wanted for', NEEDS[b.finance_need]], ['Amount', b.amount_requested === null || b.amount_requested === undefined ? 'Not given' : n0(b.amount_requested) + ' ' + (b.currency || '')], ['Consent', 'Given ' + date(b.consent_at)]]
+    var dl = h('dl'); a.forEach(function (r) { dl.appendChild(h('dt', { text: r[0] })); dl.appendChild(h('dd', { text: String(r[1]) })) })
+    sheet.appendChild(h('div', {}, h('h3', { text: 'What they told us' }), dl))
+    if (d.country) sheet.appendChild(h('div', {}, h('h3', { text: 'Country context from our data' }), h('dl', {},
+      h('dt', { text: 'Adults with an account' }), h('dd', { text: Math.round(d.country.account) + ' in 100' }), h('dt', { text: 'Priority list' }), h('dd', { text: d.country.confident_below ? 'Confirmed priority' : d.country.priority ? 'Watch list' : 'No' }),
+      h('dt', { text: 'Firms with a bank loan' }), h('dd', { text: d.country.firm_loan === null ? 'No firm survey' : Math.round(d.country.firm_loan) + ' in 100 (survey ' + d.country.firm_survey_year + ')' }), h('dt', { text: 'Firms with a generator' }), h('dd', { text: d.country.firm_generator === null ? 'No firm survey' : Math.round(d.country.firm_generator) + ' in 100' }),
+      h('dt', { text: 'Firm power and credit group' }), h('dd', { text: d.country.firm_group || 'None' }))))
+    // actions
+    var note = h('textarea', { id: 'dr-note', rows: 2, maxlength: 2000, placeholder: 'Write a note for the record' })
+    var acts = h('div', { class: 'acts' })
+    ;(d.next || []).forEach(function (st) { acts.appendChild(h('button', { class: 'btn small' + (st === 'declined' ? ' danger' : ''), type: 'button', text: 'Move to ' + STATUSES[st], onclick: function () { API.status(b.id, st, note.value).then(function () { toast('Moved to ' + STATUSES[st]); refresh(b.id) }).catch(function (e) { toast(e.message) }) } })) })
+    if (!(d.next || []).length) acts.appendChild(h('span', { class: 'muted', text: 'No further stages.' }))
+    sheet.appendChild(h('div', {}, h('h3', { text: 'Move it along' }), h('div', { class: 'field' }, h('label', { for: 'dr-note', text: 'Note (optional for a move)' }), note), h('div', { style: 'display:flex;flex-direction:column;gap:10px;margin-top:10px' }, acts,
+      h('div', { class: 'acts' }, h('button', { class: 'btn small', type: 'button', text: 'Add note only', onclick: function () { API.note(b.id, note.value).then(function () { toast('Note added'); refresh(b.id) }).catch(function (e) { toast(e.message) }) } }),
+        MODE === 'live' ? h('button', { class: 'btn small', type: 'button', text: 'Re-screen', onclick: function () { API.rescreen(b.id).then(function () { toast('Re-screened'); refresh(b.id) }).catch(function (e) { toast(e.message) }) } }) : null))))
+    var tl = h('ul', { class: 'tl' })
+    ;(d.events || []).forEach(function (e) {
+      var t = e.kind === 'status' ? 'Moved from ' + STATUSES[e.from_status] + ' to ' + STATUSES[e.to_status] : e.kind === 'note' ? 'Note' : e.kind === 'registered' ? 'Registered' : e.kind === 'screened' ? 'Screened' : e.kind === 'followup' ? 'Pilot follow-up' : e.kind === 'rescreened' ? 'Re-screened' : e.kind
+      tl.appendChild(h('li', {}, h('b', { text: t }), e.note ? h('span', { text: ': ' + e.note }) : null, h('small', { text: dtime(e.created_at) + ' · ' + e.actor })))
+    })
+    sheet.appendChild(h('div', {}, h('h3', { text: 'History' }), tl))
+    sheet.appendChild(h('div', { style: 'border-top:1px solid var(--line);padding-top:16px' }, h('h3', { text: 'Delete this record' }), h('p', { class: 'muted', text: 'If the business asks for its details to be removed. A note that it happened stays, with no personal details.' }),
+      h('button', { class: 'btn small danger', type: 'button', style: 'margin-top:8px', text: 'Delete this business', onclick: function () { if (confirm('Delete ' + b.business_name + ' for good?')) API.remove(b.id, 'Removed by admin').then(function () { toast('Deleted'); closeDrawer(); if (vBusinesses.reload) vBusinesses.reload() }).catch(function (e) { toast(e.message) }) } })))
+    $('#dr-title').focus()
+  }
+
+  /* ---------------- how it works, and the rules ---------------- */
+  function vHow(page) {
+    page.appendChild(h('h1', { text: 'How a business moves through the system' }))
+    page.appendChild(h('p', { class: 'lead', text: 'This is the path every registration takes. The same checks run on the real server and in this demo.' }))
+    var steps = [
+      ['Register', 'The owner, or a field officer on their behalf, fills in a short form: what the business does, how it gets power, what finance would help. They must agree to us saving it. No ID numbers and no bank details are ever asked for.'],
+      ['Check', 'The server checks every answer: required fields, sensible ranges, a real country, a valid way to contact them. It rejects spam (a hidden field bots fill in, a size limit, a rate brake) and the same business registering twice.'],
+      ['Enrich', 'The country is matched to our tables: how many adults have an account, whether it is on the priority list, how many firms there run generators and have bank loans (World Bank surveys).'],
+      ['Screen', 'Three scores out of 100: green fit (does it burn fuel a green offer could replace?), access need (is it left out of finance?) and readiness (could it take finance now?). They combine into a priority tier. Every point is explained.'],
+      ['Match', 'Plain rules pick a first green offer: solar and battery loans for generator users, climate-smart input credit for farms, and so on. It is a first idea, not an approval.'],
+      ['Save', 'The record and its scores are saved in locked-down database tables. Only the server can read or write them. Every step is written to a history, so nothing happens without a trace.'],
+      ['Review', 'A person opens the record, sees why it scored as it did, adds notes and moves it through the stages: in review, contacted, offer made, funded, or declined. Only the allowed next stages are offered.'],
+      ['Measure', 'The totals become the baseline a pilot needs: businesses reached, offers matched, fuel use before any change. One click exports it all. A business can ask to be deleted, and it is.'],
+    ]
+    var flow = h('div', { class: 'flow' }); steps.forEach(function (s) { flow.appendChild(h('div', { class: 'st' }, h('b', { text: s[0] }), h('p', { text: s[1] }))) })
+    page.appendChild(flow)
+    page.appendChild(h('div', { class: 'grid2' },
+      h('div', { class: 'card glass' }, h('h2', { text: 'What is stored' }), h('p', { class: 'lead', style: 'font-size:16px', text: 'Business name, contact name, email or phone, country, sector, staff, years operating, whether it has an account, power sources, generator share, power cuts, fuel litres and spend, finance wanted and amount, consent with its date and wording version, the scores with their reasons, and a history of everything done to the record.' })),
+      h('div', { class: 'card glass' }, h('h2', { text: 'Limits, said plainly' }),
+        h('ul', { style: 'margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink2)' },
+          h('li', { text: 'Scores are a screening aid. They are not a credit score and not validated against repayment.' }),
+          h('li', { text: 'Weights are starting rules by the author. A pilot should tune them.' }),
+          h('li', { text: 'Fuel figures are self-reported. A pilot should check them against bills.' }),
+          h('li', { text: 'Country figures come from surveys, some a few years old.' }),
+          h('li', { text: 'A lender must still run its own identity and credit checks.' })))))
+  }
+  function vRules(page) {
+    page.appendChild(h('h1', { text: 'Scoring rules' }))
+    API.overview().then(function (o) {
+      var R = o.rules
+      page.appendChild(h('div', { class: 'banner' }, h('b', { text: 'Version ' + R.version + '. ' }), 'These are starting rules set by the author, not validated against repayment. They are listed here exactly as the pipeline runs them.'))
+      page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: 'How the three scores combine' }),
+        h('p', { class: 'lead', style: 'font-size:18px', text: 'Priority = ' + R.weights.green + ' x green fit + ' + R.weights.access + ' x access need + ' + R.weights.readiness + ' x readiness. Priority tier from ' + R.tiers.priority + ', standard from ' + R.tiers.standard + ', otherwise low. A record is flagged "needs info" when under ' + R.min_completeness + ' in 100 of the useful optional answers are filled in.' })))
+      var groups = { green: ['Green fit', 'Does the business use resources in a way a green offer could improve?'], access: ['Access need', 'Is the business left out of formal finance, in a country where that is common?'], readiness: ['Readiness', 'Could it take on finance now?'] }
+      Object.keys(groups).forEach(function (g) {
+        var t = h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Rule' }), h('th', { class: 'n', text: 'Points' }), h('th', { text: 'Detail' }))), h('tbody'))
+        R.rules.filter(function (r) { return r.group === g }).forEach(function (r) { t.lastChild.appendChild(h('tr', {}, h('td', { text: r.label }), h('td', { class: 'n', text: r.points }), h('td', { class: 'muted', text: r.note || '' }))) })
+        page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: groups[g][0] + ' (100 points)' }), h('p', { class: 'muted', text: groups[g][1] }), h('div', { class: 'twrap' }, t)))
+      })
+      var th = R.thresholds
+      page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: 'Thresholds used' }), h('dl', {},
+        h('dt', { text: 'Generator share counted as "half or more"' }), h('dd', { text: th.generatorShare + ' in 100' }), h('dt', { text: 'Frequent power cuts' }), h('dd', { text: th.outagesHigh + ' hours a week or more (' + th.outagesSome + ' for partial points)' }),
+        h('dt', { text: 'Country with low account ownership' }), h('dd', { text: 'Under ' + th.exclusionAccountShare + ' in 100 adults' }), h('dt', { text: 'Country with thin firm credit' }), h('dd', { text: 'Under ' + th.thinFirmCredit + ' in 100 firms with a bank loan' }),
+        h('dt', { text: 'Operating long enough' }), h('dd', { text: th.yearsSome + ' year for some points, ' + th.yearsEstablished + ' years for full' }))))
+    }).catch(function (e) { fail(page, e) })
+  }
+
+  /* ---------------- start ---------------- */
+  if (params.get('demo') === '1') start('demo')
+  else { var ses = findSession(); if (ses) { Live.token = ses.token; start('live', ses.email) } else showGate() }
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+{
+ "rows": [
+  {
+   "country": "Pakistan",
+   "unbanked_m": 113.3,
+   "farm_sellers_pct": 5.9,
+   "farm_cash_only_m": 6.0,
+   "utility_cash_only_m": 33.9,
+   "business_credit_pct": 9.7,
+   "farm_phone_info_pct": null,
+   "n_unbanked": 682,
+   "n_farm_sellers": 37,
+   "iso3": "PAK"
+  },
+  {
+   "country": "Egypt, Arab Rep.",
+   "unbanked_m": 44.0,
+   "farm_sellers_pct": 4.1,
+   "farm_cash_only_m": 1.8,
+   "utility_cash_only_m": 19.7,
+   "business_credit_pct": 3.2,
+   "farm_phone_info_pct": null,
+   "n_unbanked": 545,
+   "n_farm_sellers": 20,
+   "iso3": "EGY"
+  },
+  {
+   "country": "Algeria",
+   "unbanked_m": 20.7,
+   "farm_sellers_pct": null,
+   "farm_cash_only_m": null,
+   "utility_cash_only_m": null,
+   "business_credit_pct": 2.8,
+   "farm_phone_info_pct": null,
+   "n_unbanked": 535,
+   "n_farm_sellers": 0,
+   "iso3": "DZA"
+  },
+  {
+   "country": "Madagascar",
+   "unbanked_m": 14.2,
+   "farm_sellers_pct": 41.9,
+   "farm_cash_only_m": 5.5,
+   "utility_cash_only_m": 1.8,
+   "business_credit_pct": 7.2,
+   "farm_phone_info_pct": 11.3,
+   "n_unbanked": 733,
+   "n_farm_sellers": 320,
+   "iso3": "MDG"
+  },
+  {
+   "country": "Niger",
+   "unbanked_m": 11.8,
+   "farm_sellers_pct": 23.5,
+   "farm_cash_only_m": 2.0,
+   "utility_cash_only_m": 2.2,
+   "business_credit_pct": 23.4,
+   "farm_phone_info_pct": 24.1,
+   "n_unbanked": 794,
+   "n_farm_sellers": 187,
+   "iso3": "NER"
+  },
+  {
+   "country": "Indonesia",
+   "unbanked_m": 92.2,
+   "farm_sellers_pct": 16.4,
+   "farm_cash_only_m": 13.9,
+   "utility_cash_only_m": 59.7,
+   "business_credit_pct": 7.8,
+   "farm_phone_info_pct": 26.2,
+   "n_unbanked": 464,
+   "n_farm_sellers": 79,
+   "iso3": "IDN"
+  },
+  {
+   "country": "Bangladesh",
+   "unbanked_m": 69.7,
+   "farm_sellers_pct": 11.3,
+   "farm_cash_only_m": 7.7,
+   "utility_cash_only_m": 10.1,
+   "business_credit_pct": 4.7,
+   "farm_phone_info_pct": 10.9,
+   "n_unbanked": 624,
+   "n_farm_sellers": 65,
+   "iso3": "BGD"
+  },
+  {
+   "country": "Mexico",
+   "unbanked_m": 45.8,
+   "farm_sellers_pct": 1.9,
+   "farm_cash_only_m": 0.8,
+   "utility_cash_only_m": 21.5,
+   "business_credit_pct": 2.3,
+   "farm_phone_info_pct": null,
+   "n_unbanked": 495,
+   "n_farm_sellers": 13,
+   "iso3": "MEX"
+  },
+  {
+   "country": "Nigeria",
+   "unbanked_m": 49.0,
+   "farm_sellers_pct": 38.9,
+   "farm_cash_only_m": 18.8,
+   "utility_cash_only_m": 3.2,
+   "business_credit_pct": 13.6,
+   "farm_phone_info_pct": 4.1,
+   "n_unbanked": 216,
+   "n_farm_sellers": 71,
+   "iso3": "NGA"
+  },
+  {
+   "country": "All 140 economies (population-weighted)",
+   "unbanked_m": 1239.5,
+   "farm_sellers_pct": 14.9,
+   "farm_cash_only_m": 173.1,
+   "utility_cash_only_m": 379.8,
+   "business_credit_pct": 7.4,
+   "farm_phone_info_pct": 15.8,
+   "n_unbanked": 37778,
+   "n_farm_sellers": 5053,
+   "iso3": "ALL"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (144,090 adults in 140 economies, 2024). Aggregated results only."
+  },
+  {
+   "label": "Measure",
+   "value": "Among adults with NO account. Farm sellers: sold agricultural products in the past year. Cash only: paid or was paid only in cash. Business credit: borrowed to start or operate a business. Phone information: uses a phone or the internet for weather, pest or farming information (asked of farm sellers only; shown when at least 40 respondents). Millions scale the share to the adult population."
+  }
+ ]
+}

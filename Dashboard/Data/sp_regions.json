@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "region": "East Asia & Pacific",
+   "adults_m": 12.0,
+   "respondents": 266
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "adults_m": 5.5,
+   "respondents": 325
+  },
+  {
+   "region": "South Asia",
+   "adults_m": 3.2,
+   "respondents": 24
+  },
+  {
+   "region": "Europe & Central Asia",
+   "adults_m": 1.6,
+   "respondents": 222
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "adults_m": 1.1,
+   "respondents": 94
+  },
+  {
+   "region": "Middle East & North Africa",
+   "adults_m": 1.0,
+   "respondents": 71
+  },
+  {
+   "region": "High income",
+   "adults_m": 0.1,
+   "respondents": 6
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (2024). Aggregated results only."
+  },
+  {
+   "label": "Measure",
+   "value": "Adults with no account who sold farm produce and use a phone or the internet for farming information, by region, in the economies asked."
+  }
+ ]
+}

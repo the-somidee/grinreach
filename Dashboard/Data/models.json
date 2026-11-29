@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "model": "Average for the group",
+   "error_pts": 21.3,
+   "ci_low": null,
+   "ci_high": null,
+   "unseen_pts": null,
+   "note": "Baseline"
+  },
+  {
+   "model": "Linear model",
+   "error_pts": 12.71,
+   "ci_low": 11.71,
+   "ci_high": 13.81,
+   "unseen_pts": 12.54,
+   "note": ""
+  },
+  {
+   "model": "Random forest",
+   "error_pts": 9.86,
+   "ci_low": 8.92,
+   "ci_high": 10.96,
+   "unseen_pts": 12.33,
+   "note": ""
+  },
+  {
+   "model": "Extra trees",
+   "error_pts": 8.81,
+   "ci_low": 7.95,
+   "ci_high": 9.68,
+   "unseen_pts": 11.72,
+   "note": ""
+  },
+  {
+   "model": "Gradient boosting",
+   "error_pts": 8.84,
+   "ci_low": 8.04,
+   "ci_high": 9.72,
+   "unseen_pts": 11.44,
+   "note": "Chosen"
+  },
+  {
+   "model": "Gradient boosting, tuned",
+   "error_pts": 9.02,
+   "ci_low": 8.14,
+   "ci_high": 10.09,
+   "unseen_pts": 11.54,
+   "note": ""
+  },
+  {
+   "model": "Ensemble of three",
+   "error_pts": 8.85,
+   "ci_low": 7.91,
+   "ci_high": 9.88,
+   "unseen_pts": 11.49,
+   "note": ""
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Test",
+   "value": "Trained on survey years to 2021, tested on 2024. Mean absolute error in percentage points, with a 90% bootstrap range over countries. Rural and urban rows excluded (2024 only). Tuning used only years before 2024."
+  }
+ ]
+}

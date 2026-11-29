@@ -1,0 +1,14 @@
+feature,error_increase_pts
+gdp_per_capita_ppp,3.9
+co2_per_capita,2.83
+segment,2.26
+region,1.8
+internet_users,1.17
+pm25,0.93
+farmland_pct,0.85
+income_group,0.64
+literacy,0.47
+urban_pct,0.3
+electricity_access,0.27
+renewable_share,0.08
+year,0.0

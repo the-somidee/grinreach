@@ -1,0 +1,8 @@
+# World Bank terms bar redistribution of the Findex microdata. Keep it out of the repository.
+Data/Raw/Microdata/
+*WLD_2024_FINDEX*
+findex_microdata*
+*.dta
+__pycache__/
+.DS_Store
+node_modules/

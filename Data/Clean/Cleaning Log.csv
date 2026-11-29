@@ -1,0 +1,16 @@
+issue_or_step,rows_affected,how_handled
+Kept 20 of 438 columns used in the analysis,8577,"Reduced width, all others unused"
+Dropped rows with no group label,0,Cannot be assigned to a segment
+Dropped survey year 2022 (only 16 economies),176,Too thin to compare; 2021 and 2024 cover the same period better
+Converted shares from 0-1 to percent,all rows,Easier to read
+Duplicate country-year-segment rows,0,None to remove
+Joined World Bank indicators (nearest year within 2 years),96% of rows have GDP per person,"Missing values left blank, not filled"
+Missing after join: co2_per_capita,6% of rows,Left blank; models handle missing values
+Missing after join: pm25,5% of rows,Left blank; models handle missing values
+Missing after join: farmland_pct,4% of rows,Left blank; models handle missing values
+Missing after join: electricity_access,4% of rows,Left blank; models handle missing values
+Missing after join: renewable_share,24% of rows,Left blank; models handle missing values
+Missing after join: gdp_per_capita_ppp,4% of rows,Left blank; models handle missing values
+Missing after join: urban_pct,3% of rows,Left blank; models handle missing values
+Missing after join: internet_users,5% of rows,Left blank; models handle missing values
+Missing after join: literacy,49% of rows,Left blank; models handle missing values

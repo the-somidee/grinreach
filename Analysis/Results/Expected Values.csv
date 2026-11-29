@@ -1,0 +1,142 @@
+country,iso3,income_group,region,account,expected,low,high,diff,unbanked_m,adults_m,priority,confident_below
+Albania,ALB,Upper middle income,Europe & Central Asia (excluding high income),46.07,70.62,44.68,96.55,-24.55,1.23,2.28,False,False
+United Arab Emirates,ARE,High income,High income,73.1,81.38,55.45,100.0,-8.28,2.36,8.77,False,False
+Argentina,ARG,Upper middle income,Latin America & Caribbean (excluding high income),81.74,89.97,64.04,100.0,-8.23,6.47,35.43,False,False
+Armenia,ARM,Upper middle income,Europe & Central Asia (excluding high income),71.37,57.65,31.71,83.59,13.72,0.69,2.41,False,False
+Australia,AUS,High income,High income,98.01,95.35,69.41,100.0,2.66,0.43,21.85,False,False
+Austria,AUT,High income,High income,99.51,99.91,73.97,100.0,-0.4,0.04,7.83,False,False
+Azerbaijan,AZE,Upper middle income,Europe & Central Asia (excluding high income),56.3,73.53,47.59,99.46,-17.23,3.45,7.89,False,False
+Belgium,BEL,High income,High income,98.24,99.06,73.12,100.0,-0.82,0.17,9.87,False,False
+Benin,BEN,Lower middle income,Sub-Saharan Africa (excluding high income),51.84,55.69,29.75,81.63,-3.85,3.95,8.21,False,False
+Burkina Faso,BFA,Low income,Sub-Saharan Africa (excluding high income),51.43,42.06,16.13,68.0,9.37,6.44,13.26,False,False
+Bangladesh,BGD,Lower middle income,South Asia (excluding high income),43.28,61.75,35.81,87.68,-18.47,69.67,122.84,True,False
+Bulgaria,BGR,Upper middle income,Europe & Central Asia (excluding high income),84.72,81.54,55.61,100.0,3.18,0.84,5.51,False,False
+Bahrain,BHR,High income,High income,82.32,78.77,52.83,100.0,3.55,0.23,1.28,False,False
+Bosnia and Herzegovina,BIH,Upper middle income,Europe & Central Asia (excluding high income),77.46,73.92,47.99,99.86,3.54,0.62,2.76,False,False
+Belize,BLZ,Upper middle income,Latin America & Caribbean (excluding high income),67.97,49.13,23.2,75.07,18.84,0.1,0.3,False,False
+Bolivia,BOL,Lower middle income,Latin America & Caribbean (excluding high income),56.85,54.12,28.19,80.06,2.73,3.69,8.55,False,False
+Brazil,BRA,Upper middle income,Latin America & Caribbean (excluding high income),86.38,66.37,40.43,92.3,20.01,23.02,169.05,False,False
+Botswana,BWA,Upper middle income,Sub-Saharan Africa (excluding high income),61.44,59.15,33.21,85.08,2.29,0.65,1.68,False,False
+Canada,CAN,High income,High income,98.4,94.36,68.42,100.0,4.04,0.54,33.96,False,False
+Switzerland,CHE,High income,High income,98.41,96.8,70.86,100.0,1.61,0.12,7.55,False,False
+Chile,CHL,High income,High income,85.07,88.14,62.2,100.0,-3.07,2.42,16.24,False,False
+China,CHN,Upper middle income,East Asia & Pacific (excluding high income),89.38,90.81,64.87,100.0,-1.43,124.96,1176.68,False,False
+Cote d'Ivoire,CIV,Lower middle income,Sub-Saharan Africa (excluding high income),57.57,52.62,26.69,78.56,4.95,7.77,18.3,False,False
+Cameroon,CMR,Lower middle income,Sub-Saharan Africa (excluding high income),60.87,65.66,39.72,91.6,-4.79,6.47,16.52,False,False
+"Congo, Dem. Rep.",COD,Low income,Sub-Saharan Africa (excluding high income),39.21,36.19,10.26,62.13,3.02,34.67,57.03,False,False
+"Congo, Rep.",COG,Lower middle income,Sub-Saharan Africa (excluding high income),55.58,48.01,22.08,73.95,7.57,1.62,3.66,False,False
+Colombia,COL,Upper middle income,Latin America & Caribbean (excluding high income),57.06,68.83,42.9,94.77,-11.77,17.84,41.54,True,False
+Comoros,COM,Lower middle income,Sub-Saharan Africa (excluding high income),45.46,50.47,24.54,76.41,-5.01,0.29,0.53,False,False
+Costa Rica,CRI,Upper middle income,Latin America & Caribbean (excluding high income),71.35,62.83,36.89,88.76,8.52,1.18,4.12,False,False
+Cyprus,CYP,High income,High income,96.13,87.77,61.83,100.0,8.36,0.04,1.13,False,False
+Czechia,CZE,High income,High income,92.28,96.47,70.54,100.0,-4.19,0.71,9.16,False,False
+Germany,DEU,High income,High income,98.3,98.03,72.09,100.0,0.27,1.22,71.69,False,False
+Denmark,DNK,High income,High income,98.65,96.26,70.33,100.0,2.39,0.07,5.0,False,False
+Dominican Republic,DOM,Upper middle income,Latin America & Caribbean (excluding high income),64.78,74.1,48.17,100.0,-9.32,2.92,8.28,False,False
+Algeria,DZA,Lower middle income,Middle East & North Africa (excluding high income),35.29,62.34,36.4,88.27,-27.05,20.72,32.02,True,True
+Ecuador,ECU,Upper middle income,Latin America & Caribbean (excluding high income),64.51,63.72,37.79,89.66,0.79,4.79,13.48,False,False
+"Egypt, Arab Rep.",EGY,Lower middle income,Middle East & North Africa (excluding high income),43.11,70.62,44.68,96.56,-27.51,44.02,77.39,True,True
+Spain,ESP,High income,High income,98.38,96.88,70.95,100.0,1.5,0.68,41.94,False,False
+Estonia,EST,High income,High income,98.9,100.0,74.06,100.0,-1.1,0.01,1.15,False,False
+Ethiopia,ETH,Low income,Sub-Saharan Africa (excluding high income),48.83,54.04,28.1,79.97,-5.21,39.93,78.03,False,False
+Finland,FIN,High income,High income,99.84,99.25,73.31,100.0,0.59,0.01,4.75,False,False
+France,FRA,High income,High income,99.19,96.65,70.72,100.0,2.54,0.46,56.83,False,False
+Gabon,GAB,Upper middle income,Sub-Saharan Africa (excluding high income),68.18,69.27,43.33,95.2,-1.09,0.5,1.57,False,False
+United Kingdom,GBR,High income,High income,99.28,93.6,67.66,100.0,5.68,0.41,56.45,False,False
+Georgia,GEO,Upper middle income,Europe & Central Asia (excluding high income),78.82,62.15,36.21,88.08,16.67,0.62,2.93,False,False
+Ghana,GHA,Lower middle income,Sub-Saharan Africa (excluding high income),81.24,48.04,22.1,73.97,33.2,4.05,21.56,False,False
+Guinea,GIN,Low income,Sub-Saharan Africa (excluding high income),36.05,47.82,21.88,73.75,-11.77,5.41,8.46,False,False
+"Gambia, The",GMB,Low income,Sub-Saharan Africa (excluding high income),38.16,47.51,21.58,73.45,-9.35,0.99,1.6,False,False
+Greece,GRC,High income,High income,88.55,93.49,67.55,100.0,-4.94,1.03,8.99,False,False
+Guatemala,GTM,Upper middle income,Latin America & Caribbean (excluding high income),38.28,43.66,17.72,69.59,-5.38,7.59,12.3,False,False
+"Hong Kong SAR, China",HKG,High income,High income,97.31,88.47,62.54,100.0,8.84,0.18,6.73,False,False
+Honduras,HND,Lower middle income,Latin America & Caribbean (excluding high income),42.44,56.3,30.36,82.23,-13.86,4.23,7.35,False,False
+Croatia,HRV,High income,High income,92.64,90.82,64.88,100.0,1.82,0.24,3.31,False,False
+Hungary,HUN,High income,High income,86.96,92.17,66.23,100.0,-5.21,1.07,8.2,False,False
+Indonesia,IDN,Lower middle income,East Asia & Pacific (excluding high income),56.33,71.58,45.65,97.52,-15.25,92.18,211.08,True,False
+India,IND,Lower middle income,South Asia (excluding high income),89.02,71.87,45.93,97.8,17.15,118.33,1077.73,False,False
+Ireland,IRL,High income,High income,98.29,97.14,71.2,100.0,1.15,0.07,4.3,False,False
+"Iran, Islamic Rep.",IRN,Lower middle income,Middle East & North Africa (excluding high income),91.06,53.46,27.53,79.4,37.6,6.25,69.91,False,False
+Iraq,IRQ,Upper middle income,Middle East & North Africa (excluding high income),30.16,52.33,26.4,78.27,-22.17,19.8,28.36,True,False
+Iceland,ISL,High income,High income,99.85,99.32,73.39,100.0,0.53,0.0,0.32,False,False
+Israel,ISR,High income,High income,89.27,88.83,62.89,100.0,0.44,0.76,7.06,False,False
+Italy,ITA,High income,High income,86.02,93.04,67.11,100.0,-7.02,7.25,51.83,False,False
+Jordan,JOR,Upper middle income,Middle East & North Africa (excluding high income),46.46,33.66,7.72,59.6,12.8,4.21,7.87,False,False
+Japan,JPN,High income,High income,98.52,97.26,71.33,100.0,1.26,1.63,110.01,False,False
+Kazakhstan,KAZ,Upper middle income,Europe & Central Asia (excluding high income),87.05,83.33,57.39,100.0,3.72,1.86,14.32,False,False
+Kenya,KEN,Lower middle income,Sub-Saharan Africa (excluding high income),90.12,51.03,25.09,76.96,39.09,3.42,34.62,False,False
+Kyrgyz Republic,KGZ,Lower middle income,Europe & Central Asia (excluding high income),72.26,48.6,22.66,74.53,23.66,1.33,4.78,False,False
+Cambodia,KHM,Lower middle income,East Asia & Pacific (excluding high income),39.03,54.51,28.57,80.44,-15.48,7.42,12.18,False,False
+"Korea, Rep.",KOR,High income,High income,96.89,86.32,60.38,100.0,10.57,1.43,46.04,False,False
+Kuwait,KWT,High income,High income,74.46,75.15,49.22,100.0,-0.69,1.01,3.95,False,False
+Lao PDR,LAO,Lower middle income,East Asia & Pacific (excluding high income),37.65,59.36,33.42,85.29,-21.71,3.32,5.32,False,False
+Lebanon,LBN,Lower middle income,Middle East & North Africa (excluding high income),23.04,38.72,12.78,64.65,-15.68,3.26,4.23,False,False
+Liberia,LBR,Low income,Sub-Saharan Africa (excluding high income),52.21,45.42,19.48,71.35,6.79,1.58,3.3,False,False
+Libya,LBY,Upper middle income,Middle East & North Africa (excluding high income),33.12,56.91,30.97,82.85,-23.79,3.52,5.26,False,False
+Sri Lanka,LKA,Lower middle income,South Asia (excluding high income),81.69,56.59,30.66,82.53,25.1,3.13,17.11,False,False
+Lesotho,LSO,Lower middle income,Sub-Saharan Africa (excluding high income),61.57,49.38,23.44,75.32,12.19,0.58,1.5,False,False
+Lithuania,LTU,High income,High income,98.99,93.82,67.89,100.0,5.17,0.02,2.44,False,False
+Latvia,LVA,High income,High income,94.97,95.4,69.47,100.0,-0.43,0.08,1.58,False,False
+Morocco,MAR,Lower middle income,Middle East & North Africa (excluding high income),44.39,43.33,17.39,69.26,1.06,15.51,27.89,False,False
+Moldova,MDA,Upper middle income,Europe & Central Asia (excluding high income),55.54,63.61,37.67,89.54,-8.07,0.87,1.97,False,False
+Madagascar,MDG,Low income,Sub-Saharan Africa (excluding high income),24.45,55.4,29.47,81.34,-30.95,14.24,18.85,True,True
+Mexico,MEX,Upper middle income,Latin America & Caribbean (excluding high income),53.03,68.13,42.19,94.06,-15.1,45.75,97.41,True,False
+North Macedonia,MKD,Upper middle income,Europe & Central Asia (excluding high income),84.25,70.03,44.1,95.97,14.22,0.24,1.52,False,False
+Mali,MLI,Low income,Sub-Saharan Africa (excluding high income),54.75,43.75,17.81,69.69,11.0,5.76,12.73,False,False
+Malta,MLT,High income,High income,96.56,95.13,69.19,100.0,1.43,0.02,0.48,False,False
+Montenegro,MNE,Upper middle income,Europe & Central Asia (excluding high income),75.41,85.87,59.93,100.0,-10.46,0.12,0.5,False,False
+Mongolia,MNG,Lower middle income,East Asia & Pacific (excluding high income),98.28,74.91,48.98,100.0,23.37,0.04,2.34,False,False
+Mozambique,MOZ,Low income,Sub-Saharan Africa (excluding high income),54.39,46.9,20.97,72.84,7.49,8.48,18.58,False,False
+Mauritania,MRT,Lower middle income,Sub-Saharan Africa (excluding high income),27.31,51.51,25.58,77.45,-24.2,2.08,2.86,False,False
+Mauritius,MUS,Upper middle income,Sub-Saharan Africa (excluding high income),89.6,82.27,56.34,100.0,7.33,0.11,1.07,False,False
+Malawi,MWI,Low income,Sub-Saharan Africa (excluding high income),50.37,30.14,4.2,56.08,20.23,6.15,12.38,False,False
+Malaysia,MYS,Upper middle income,East Asia & Pacific (excluding high income),88.69,91.28,65.34,100.0,-2.59,3.09,27.3,False,False
+Namibia,NAM,Upper middle income,Sub-Saharan Africa (excluding high income),72.92,65.63,39.69,91.56,7.29,0.5,1.86,False,False
+Niger,NER,Low income,Sub-Saharan Africa (excluding high income),14.83,43.49,17.55,69.42,-28.66,11.82,13.87,True,True
+Nigeria,NGA,Lower middle income,Sub-Saharan Africa (excluding high income),63.26,54.31,28.37,80.24,8.95,48.99,133.33,False,False
+Nicaragua,NIC,Lower middle income,Latin America & Caribbean (excluding high income),23.47,48.81,22.87,74.75,-25.34,3.7,4.83,False,False
+Netherlands,NLD,High income,High income,99.17,100.0,74.06,100.0,-0.83,0.13,15.16,False,False
+Norway,NOR,High income,High income,98.56,97.13,71.19,100.0,1.43,0.07,4.61,False,False
+Nepal,NPL,Lower middle income,South Asia (excluding high income),59.99,39.25,13.31,65.18,20.74,8.47,21.17,False,False
+New Zealand,NZL,High income,High income,97.86,100.0,74.06,100.0,-2.14,0.09,4.26,False,False
+Oman,OMN,High income,High income,69.54,79.1,53.16,100.0,-9.56,1.15,3.78,False,False
+Pakistan,PAK,Lower middle income,South Asia (excluding high income),27.3,57.09,31.16,83.03,-29.79,113.29,155.83,True,True
+Panama,PAN,High income,High income,64.1,83.63,57.7,100.0,-19.53,1.2,3.33,False,False
+Peru,PER,Upper middle income,Latin America & Caribbean (excluding high income),59.31,70.26,44.32,96.2,-10.95,10.42,25.6,True,False
+Philippines,PHL,Lower middle income,East Asia & Pacific (excluding high income),50.18,47.24,21.31,73.18,2.94,40.86,82.02,False,False
+Poland,POL,High income,High income,86.14,89.91,63.97,100.0,-3.77,4.32,31.15,False,False
+Portugal,PRT,High income,High income,91.4,93.47,67.53,100.0,-2.07,0.79,9.21,False,False
+Paraguay,PRY,Upper middle income,Latin America & Caribbean (excluding high income),60.92,60.51,34.58,86.45,0.41,1.9,4.87,False,False
+West Bank and Gaza,PSE,Lower middle income,Middle East & North Africa (excluding high income),39.62,38.15,12.22,64.09,1.47,1.92,3.18,False,False
+Romania,ROU,High income,High income,71.34,84.01,58.08,100.0,-12.67,4.6,16.03,False,False
+Russian Federation,RUS,Upper middle income,Europe & Central Asia (excluding high income),79.34,93.58,67.64,100.0,-14.24,24.51,118.64,True,False
+Saudi Arabia,SAU,High income,High income,78.84,76.89,50.95,100.0,1.95,5.34,25.25,False,False
+Senegal,SEN,Lower middle income,Sub-Saharan Africa (excluding high income),76.46,50.69,24.75,76.62,25.77,2.61,11.09,False,False
+Singapore,SGP,High income,High income,97.97,94.9,68.97,100.0,3.07,0.11,5.22,False,False
+Sierra Leone,SLE,Low income,Sub-Saharan Africa (excluding high income),38.62,46.78,20.85,72.72,-8.16,3.19,5.2,False,False
+El Salvador,SLV,Lower middle income,Latin America & Caribbean (excluding high income),43.4,57.49,31.55,83.42,-14.09,2.67,4.72,False,False
+Serbia,SRB,Upper middle income,Europe & Central Asia (excluding high income),83.25,69.82,43.88,95.75,13.43,0.95,5.67,False,False
+Slovak Republic,SVK,High income,High income,92.22,91.02,65.09,100.0,1.2,0.36,4.56,False,False
+Slovenia,SVN,High income,High income,98.75,95.95,70.01,100.0,2.8,0.02,1.8,False,False
+Sweden,SWE,High income,High income,98.57,97.61,71.67,100.0,0.96,0.12,8.72,False,False
+Eswatini,SWZ,Lower middle income,Sub-Saharan Africa (excluding high income),65.12,60.61,34.68,86.55,4.51,0.28,0.82,False,False
+Chad,TCD,Low income,Sub-Saharan Africa (excluding high income),20.9,31.67,5.73,57.6,-10.77,8.14,10.29,False,False
+Togo,TGO,Low income,Sub-Saharan Africa (excluding high income),57.43,51.79,25.86,77.73,5.64,2.38,5.59,False,False
+Thailand,THA,Upper middle income,East Asia & Pacific (excluding high income),91.82,67.38,41.44,93.31,24.44,4.98,60.88,False,False
+Tajikistan,TJK,Lower middle income,Europe & Central Asia (excluding high income),54.52,40.21,14.27,66.14,14.31,3.0,6.6,False,False
+Trinidad and Tobago,TTO,High income,High income,74.59,88.31,62.37,100.0,-13.72,0.28,1.12,False,False
+Tunisia,TUN,Lower middle income,Middle East & North Africa (excluding high income),37.84,32.8,6.87,58.74,5.04,5.73,9.22,False,False
+Turkiye,TUR,Upper middle income,Europe & Central Asia (excluding high income),81.55,84.7,58.77,100.0,-3.15,12.3,66.69,False,False
+"Taiwan, China",TWN,High income,High income,95.62,60.81,34.88,86.75,34.81,0.9,20.44,False,False
+Tanzania,TZA,Lower middle income,Sub-Saharan Africa (excluding high income),59.83,63.69,37.76,89.63,-3.86,15.33,38.16,False,False
+Uganda,UGA,Low income,Sub-Saharan Africa (excluding high income),72.83,43.61,17.67,69.54,29.22,7.41,27.28,False,False
+Ukraine,UKR,Lower middle income,Europe & Central Asia (excluding high income),87.58,55.12,29.19,81.06,32.46,4.02,32.34,False,False
+Uruguay,URY,High income,High income,73.75,83.78,57.84,100.0,-10.03,0.72,2.76,False,False
+United States,USA,High income,High income,97.02,97.49,71.55,100.0,-0.47,8.22,275.99,False,False
+Uzbekistan,UZB,Lower middle income,Europe & Central Asia (excluding high income),59.66,63.13,37.19,89.07,-3.47,9.94,24.65,False,False
+"Venezuela, RB",VEN,Upper middle income,Latin America & Caribbean (excluding high income),87.32,71.2,45.27,97.14,16.12,2.65,20.9,False,False
+Viet Nam,VNM,Lower middle income,East Asia & Pacific (excluding high income),70.55,75.53,49.6,100.0,-4.98,22.58,76.66,False,False
+Kosovo,XKX,Upper middle income,Europe & Central Asia (excluding high income),64.16,70.23,44.3,96.17,-6.07,0.5,1.38,False,False
+South Africa,ZAF,Upper middle income,Sub-Saharan Africa (excluding high income),81.13,64.49,38.55,90.43,16.64,8.82,46.72,False,False
+Zambia,ZMB,Low income,Sub-Saharan Africa (excluding high income),72.7,39.82,13.89,65.76,32.88,3.28,12.03,False,False
+Zimbabwe,ZWE,Lower middle income,Sub-Saharan Africa (excluding high income),49.52,62.0,36.06,87.94,-12.48,4.84,9.59,False,False

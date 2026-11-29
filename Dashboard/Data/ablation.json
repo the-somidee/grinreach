@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "target": "Has an account",
+   "features": "Without environmental indicators",
+   "error_2024_pts": 10.49,
+   "error_unseen_countries_pts": 12.2,
+   "rows": 8311
+  },
+  {
+   "target": "Has an account",
+   "features": "With environmental indicators",
+   "error_2024_pts": 8.84,
+   "error_unseen_countries_pts": 11.44,
+   "rows": 8311
+  },
+  {
+   "target": "Made or received a digital payment",
+   "features": "Without environmental indicators",
+   "error_2024_pts": 12.48,
+   "error_unseen_countries_pts": 12.31,
+   "rows": 5996
+  },
+  {
+   "target": "Made or received a digital payment",
+   "features": "With environmental indicators",
+   "error_2024_pts": 11.24,
+   "error_unseen_countries_pts": 11.85,
+   "rows": 5996
+  },
+  {
+   "target": "Borrowed from a formal institution or mobile money",
+   "features": "Without environmental indicators",
+   "error_2024_pts": 6.82,
+   "error_unseen_countries_pts": 8.5,
+   "rows": 4860
+  },
+  {
+   "target": "Borrowed from a formal institution or mobile money",
+   "features": "With environmental indicators",
+   "error_2024_pts": 6.01,
+   "error_unseen_countries_pts": 8.28,
+   "rows": 4860
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (2024 survey) and World Bank indicators (nearest year within 2 years)"
+  },
+  {
+   "label": "Test",
+   "value": "Gradient boosting. Time split: train to 2021, test 2024 (rural and urban rows excluded). Unseen countries: 5-fold with whole countries held out."
+  }
+ ]
+}

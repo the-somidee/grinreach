@@ -1,0 +1,19 @@
+{
+ "tuned_params": {
+  "min_samples_leaf": 10,
+  "max_leaf_nodes": 15,
+  "max_iter": 600,
+  "max_depth": 6,
+  "learning_rate": 0.03,
+  "l2_regularization": 5
+ },
+ "history": {
+  "rows": 1677,
+  "history_model_error": 6.58,
+  "last_value_error": 7.21,
+  "structural_ensemble_error_same_rows": 8.84
+ },
+ "chosen": "Gradient boosting",
+ "q90": 25.935367222615323,
+ "coverage_2024": 0.9607843137254902
+}

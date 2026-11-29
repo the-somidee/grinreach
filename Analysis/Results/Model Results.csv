@@ -1,0 +1,7 @@
+model,test,mean_abs_error_pts,r2
+Segment average (baseline),"Time split: train to 2021, test 2024",21.308,-0.144
+Linear model (ridge),"Time split: train to 2021, test 2024",12.714,0.546
+Linear model (ridge),Unseen countries (5-fold),12.538,0.659
+Gradient boosting,"Time split: train to 2021, test 2024",8.832,0.737
+Gradient boosting,Unseen countries (5-fold),11.426,0.683
+"Last survey value (benchmark, needs history)","Time split: 2024 vs 2021, same country and segment",6.083,0.853

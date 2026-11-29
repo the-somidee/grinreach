@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "income_group": "Low income",
+   "countries": 16,
+   "firm_generator": 56.2,
+   "firm_loan": 13.2,
+   "generator_power_share": 28.7,
+   "outage_loss_pct_sales": 7.5,
+   "co2_monitor": 10.7,
+   "energy_mgmt": 21.9,
+   "green_countries": 16
+  },
+  {
+   "income_group": "Lower middle income",
+   "countries": 37,
+   "firm_generator": 39.7,
+   "firm_loan": 24.0,
+   "generator_power_share": 17.8,
+   "outage_loss_pct_sales": 3.0,
+   "co2_monitor": 11.4,
+   "energy_mgmt": 26.0,
+   "green_countries": 34
+  },
+  {
+   "income_group": "Upper middle income",
+   "countries": 36,
+   "firm_generator": 19.0,
+   "firm_loan": 40.6,
+   "generator_power_share": 9.6,
+   "outage_loss_pct_sales": 1.8,
+   "co2_monitor": 12.7,
+   "energy_mgmt": 31.2,
+   "green_countries": 32
+  },
+  {
+   "income_group": "High income",
+   "countries": 21,
+   "firm_generator": 12.9,
+   "firm_loan": 44.6,
+   "generator_power_share": 2.3,
+   "outage_loss_pct_sales": 0.5,
+   "co2_monitor": 13.7,
+   "energy_mgmt": 50.6,
+   "green_countries": 45
+  }
+ ],
+ "meta": [
+  {
+   "label": "Values",
+   "value": "Median across countries in each income group, latest firm survey per country."
+  }
+ ]
+}

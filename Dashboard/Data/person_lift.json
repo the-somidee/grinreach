@@ -1,0 +1,30 @@
+{
+ "rows": [
+  {
+   "contacted_pct": 10,
+   "reached_pct": 24.2
+  },
+  {
+   "contacted_pct": 20,
+   "reached_pct": 43.7
+  },
+  {
+   "contacted_pct": 30,
+   "reached_pct": 59.7
+  },
+  {
+   "contacted_pct": 50,
+   "reached_pct": 83.6
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (144,090 adults in 140 economies, 2024). Aggregated results only."
+  },
+  {
+   "label": "Meaning",
+   "value": "If outreach contacted the adults the model ranks as most likely to have no account, this share of all adults without an account would be reached. Chance would reach the same share as contacted."
+  }
+ ]
+}

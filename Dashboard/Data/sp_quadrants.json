@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "group": "Has an account, uses a phone or the internet for farming information",
+   "adults_m": 117.8,
+   "share_of_farm_sellers_pct": 25.3,
+   "respondents": 3926
+  },
+  {
+   "group": "Has an account, does not",
+   "adults_m": 192.7,
+   "share_of_farm_sellers_pct": 41.4,
+   "respondents": 4886
+  },
+  {
+   "group": "No account, uses a phone or the internet for farming information",
+   "adults_m": 24.5,
+   "share_of_farm_sellers_pct": 5.3,
+   "respondents": 1008
+  },
+  {
+   "group": "No account, does not",
+   "adults_m": 130.3,
+   "share_of_farm_sellers_pct": 28.0,
+   "respondents": 4028
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (2024). Aggregated results only."
+  },
+  {
+   "label": "Scope",
+   "value": "Adults who sold agricultural products in the past year, in the 90 economies asked the farm questions (465 million farm sellers, scaled to adult population). Phone or internet use for weather, pest or farming information is a proxy for resource-smart practice."
+  }
+ ]
+}

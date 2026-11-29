@@ -1,0 +1,24 @@
+,value
+countries_with_firm_data,110
+firm_survey_year_min,2007
+firm_survey_year_max,2020
+median_generator_low_lmic,42.7
+median_generator_high,12.9
+median_loan_low_lmic,22.6
+median_loan_high,44.6
+median_generator_power_share_low_lmic,20.0
+median_outage_loss_low_lmic,5.4
+clean_power_countries,16
+clean_power_unbanked_m,264.0
+clean_power_priority,"Pakistan, Iraq"
+rank_corr_generator_vs_firm_loan,-0.39
+rank_corr_account_vs_firm_loan,0.41
+green_countries,127
+green_survey_year_min,2022
+green_survey_year_max,2025
+median_co2_monitor_all,12.2
+median_co2_monitor_low_income,10.7
+median_co2_monitor_high_income,13.7
+median_energy_mgmt_all,33.5
+median_energy_mgmt_low_income,21.9
+median_energy_mgmt_high_income,50.6

@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "quadrant": "Greening opportunity",
+   "countries": 23,
+   "unbanked_m": 333,
+   "examples": "China, India, Russian Federation, Turkiye"
+  },
+  {
+   "quadrant": "Model market",
+   "countries": 38,
+   "unbanked_m": 62,
+   "examples": "Brazil, United States, Italy, Argentina"
+  },
+  {
+   "quadrant": "Reach early, keep it light",
+   "countries": 28,
+   "unbanked_m": 194,
+   "examples": "Ethiopia, Congo, Dem. Rep., Colombia, Tanzania"
+  },
+  {
+   "quadrant": "Reach with efficiency",
+   "countries": 45,
+   "unbanked_m": 673,
+   "examples": "Pakistan, Indonesia, Bangladesh, Nigeria"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (2024 survey) and World Bank indicators (nearest year within 2 years)"
+  },
+  {
+   "label": "Split",
+   "value": "Account ownership under 75% is high exclusion. Pressure score of 50 or more is high pressure."
+  }
+ ]
+}

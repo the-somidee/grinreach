@@ -1,0 +1,94 @@
+{
+ "rows": [
+  {
+   "profile": "Women with primary schooling or less, poorest 40% income, rural",
+   "no_account_pct": 39.7,
+   "adults_m": 429.0,
+   "unbanked_m": 170.0,
+   "share_of_all_unbanked_pct": 13.7,
+   "n": 7777
+  },
+  {
+   "profile": "Men with primary schooling or less, poorest 40% income, rural",
+   "no_account_pct": 34.0,
+   "adults_m": 365.0,
+   "unbanked_m": 124.0,
+   "share_of_all_unbanked_pct": 10.0,
+   "n": 5257
+  },
+  {
+   "profile": "Women with primary schooling or less, richest 60% income, rural",
+   "no_account_pct": 31.2,
+   "adults_m": 319.0,
+   "unbanked_m": 100.0,
+   "share_of_all_unbanked_pct": 8.0,
+   "n": 7252
+  },
+  {
+   "profile": "Men with primary schooling or less, richest 60% income, rural",
+   "no_account_pct": 28.2,
+   "adults_m": 324.0,
+   "unbanked_m": 91.0,
+   "share_of_all_unbanked_pct": 7.4,
+   "n": 5945
+  },
+  {
+   "profile": "Women with primary schooling or less, poorest 40% income, urban",
+   "no_account_pct": 37.6,
+   "adults_m": 213.0,
+   "unbanked_m": 80.0,
+   "share_of_all_unbanked_pct": 6.5,
+   "n": 2862
+  },
+  {
+   "profile": "Women with primary schooling or less, richest 60% income, urban",
+   "no_account_pct": 26.7,
+   "adults_m": 292.0,
+   "unbanked_m": 78.0,
+   "share_of_all_unbanked_pct": 6.3,
+   "n": 3941
+  },
+  {
+   "profile": "Women with secondary schooling, richest 60% income, urban",
+   "no_account_pct": 19.4,
+   "adults_m": 381.0,
+   "unbanked_m": 74.0,
+   "share_of_all_unbanked_pct": 6.0,
+   "n": 11609
+  },
+  {
+   "profile": "Men with secondary schooling, richest 60% income, urban",
+   "no_account_pct": 14.6,
+   "adults_m": 432.0,
+   "unbanked_m": 63.0,
+   "share_of_all_unbanked_pct": 5.1,
+   "n": 11883
+  },
+  {
+   "profile": "Men with primary schooling or less, richest 60% income, urban",
+   "no_account_pct": 22.0,
+   "adults_m": 266.0,
+   "unbanked_m": 58.0,
+   "share_of_all_unbanked_pct": 4.7,
+   "n": 2864
+  },
+  {
+   "profile": "Women with secondary schooling, poorest 40% income, rural",
+   "no_account_pct": 23.5,
+   "adults_m": 241.0,
+   "unbanked_m": 57.0,
+   "share_of_all_unbanked_pct": 4.6,
+   "n": 7993
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (144,090 adults in 140 economies, 2024). Aggregated results only."
+  },
+  {
+   "label": "Measure",
+   "value": "Profiles combine gender, schooling, household income (poorest 40% or richest 60% within the economy) and rural or urban. Counts scale each economy's weighted shares to its adult population. Profiles with fewer than 200 respondents are left out."
+  }
+ ]
+}

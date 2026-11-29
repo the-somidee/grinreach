@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "measure": "Economies asked about severe weather",
+   "value": 98,
+   "unit": "economies"
+  },
+  {
+   "measure": "Adults who experienced a natural disaster or severe weather event in the past three years",
+   "value": 1104,
+   "unit": "million adults"
+  },
+  {
+   "measure": "Share of adults who experienced one",
+   "value": 23.6,
+   "unit": "%"
+  },
+  {
+   "measure": "Of those, adults with no account",
+   "value": 295,
+   "unit": "million adults"
+  },
+  {
+   "measure": "Share of those hit who have no account",
+   "value": 26.7,
+   "unit": "%"
+  },
+  {
+   "measure": "Lost income or could not work (self or household), of those hit",
+   "value": 54.1,
+   "unit": "%"
+  },
+  {
+   "measure": "Damage to home or livestock, of those hit",
+   "value": 51.9,
+   "unit": "%"
+  },
+  {
+   "measure": "Account holders hit who could not use their account to withdraw or send or receive money",
+   "value": 28.5,
+   "unit": "%"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (2024). Aggregated results only."
+  },
+  {
+   "label": "Scope",
+   "value": "98 economies asked about natural disasters or severe weather in the past three years. Millions scale weighted shares to adult population."
+  }
+ ]
+}

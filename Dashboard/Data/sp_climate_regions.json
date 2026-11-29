@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "region": "South Asia",
+   "hit_m": 367,
+   "hit_no_account_m": 84,
+   "hit_pct": 26.3,
+   "no_account_pct": 22.9,
+   "respondents": 1804
+  },
+  {
+   "region": "East Asia & Pacific",
+   "hit_m": 407,
+   "hit_no_account_m": 82,
+   "hit_pct": 24.6,
+   "no_account_pct": 20.2,
+   "respondents": 2966
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "hit_m": 178,
+   "hit_no_account_m": 80,
+   "hit_pct": 27.5,
+   "no_account_pct": 44.6,
+   "respondents": 11742
+  },
+  {
+   "region": "Middle East & North Africa",
+   "hit_m": 59,
+   "hit_no_account_m": 22,
+   "hit_pct": 22.3,
+   "no_account_pct": 37.7,
+   "respondents": 2138
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "hit_m": 64,
+   "hit_no_account_m": 21,
+   "hit_pct": 14.0,
+   "no_account_pct": 32.1,
+   "respondents": 3046
+  },
+  {
+   "region": "Europe & Central Asia",
+   "hit_m": 24,
+   "hit_no_account_m": 5,
+   "hit_pct": 13.2,
+   "no_account_pct": 21.1,
+   "respondents": 2112
+  },
+  {
+   "region": "High income",
+   "hit_m": 5,
+   "hit_no_account_m": 1,
+   "hit_pct": 5.7,
+   "no_account_pct": 18.2,
+   "respondents": 527
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (2024). Aggregated results only."
+  },
+  {
+   "label": "Measure",
+   "value": "Adults who experienced severe weather in the past three years, and how many of them have no account, by region, in the economies asked."
+  }
+ ]
+}

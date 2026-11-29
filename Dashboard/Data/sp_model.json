@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "model": "Gradient boosting: who uses a phone or the internet for farming information",
+   "auc": 0.776,
+   "farm_sellers": 13848,
+   "economies": 90
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (2024). Aggregated results only."
+  },
+  {
+   "label": "Test",
+   "value": "Five-fold, whole economies held out. AUC is weighted by the survey weights (0.5 is chance, 1.0 is perfect). The proxy is use of a phone or the internet for weather, pest or farming information among adults who sold farm produce."
+  }
+ ]
+}

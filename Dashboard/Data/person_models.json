@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "model": "Logistic regression (person only)",
+   "auc": 0.753
+  },
+  {
+   "model": "Gradient boosting (person only)",
+   "auc": 0.763
+  },
+  {
+   "model": "Gradient boosting (person and country context)",
+   "auc": 0.813
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (144,090 adults in 140 economies, 2024). Aggregated results only."
+  },
+  {
+   "label": "Test",
+   "value": "Predicting whether an adult has no account. Five-fold, whole economies held out, so every score is for economies the model never saw. AUC is weighted by the survey weights: 0.5 is chance, 1.0 is perfect."
+  }
+ ]
+}

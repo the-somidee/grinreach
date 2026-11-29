@@ -1,0 +1,54 @@
+group,name,value,unit,kind,rule
+Targeting,Share of all adults without an account reached by contacting the top 10%,24.2,%,measured,person_lift.json
+Targeting,Lift when contacting the top 10% (reached divided by contacted),2.42,times,arithmetic,reached / contacted
+Targeting,"Outreach effort avoided to reach 24.2% of the unbanked, against contacting at random",58.68,% fewer contacts,arithmetic,1 - contacted / reached; assumes random outreach reaches a share equal to the share contacted
+Targeting,Share of all adults without an account reached by contacting the top 20%,43.7,%,measured,person_lift.json
+Targeting,Lift when contacting the top 20% (reached divided by contacted),2.19,times,arithmetic,reached / contacted
+Targeting,"Outreach effort avoided to reach 43.7% of the unbanked, against contacting at random",54.23,% fewer contacts,arithmetic,1 - contacted / reached; assumes random outreach reaches a share equal to the share contacted
+Targeting,Share of all adults without an account reached by contacting the top 30%,59.7,%,measured,person_lift.json
+Targeting,Lift when contacting the top 30% (reached divided by contacted),1.99,times,arithmetic,reached / contacted
+Targeting,"Outreach effort avoided to reach 59.7% of the unbanked, against contacting at random",49.75,% fewer contacts,arithmetic,1 - contacted / reached; assumes random outreach reaches a share equal to the share contacted
+Targeting,Share of all adults without an account reached by contacting the top 50%,83.6,%,measured,person_lift.json
+Targeting,Lift when contacting the top 50% (reached divided by contacted),1.67,times,arithmetic,reached / contacted
+Targeting,"Outreach effort avoided to reach 83.6% of the unbanked, against contacting at random",40.19,% fewer contacts,arithmetic,1 - contacted / reached; assumes random outreach reaches a share equal to the share contacted
+Resource-smart,Farm sellers with no account who already use a phone or the internet for farming information,24.5,million adults,measured,sp_quadrants.json
+Resource-smart,All farm sellers in the 90 economies asked,465.3,million adults,measured,sum of sp_quadrants.json
+Resource-smart,Farm sellers with no account,154.8,million adults,measured,sp_quadrants.json
+Scenario,Illustrative: 5% of the 24.5m resource-smart unbanked farm sellers gain an account,1.23,million adults,arithmetic,"5% x measured group size; the 5% is a what-if, not a forecast"
+Scenario,Illustrative: 10% of the 24.5m resource-smart unbanked farm sellers gain an account,2.45,million adults,arithmetic,"10% x measured group size; the 10% is a what-if, not a forecast"
+Scenario,Illustrative: 25% of the 24.5m resource-smart unbanked farm sellers gain an account,6.12,million adults,arithmetic,"25% x measured group size; the 25% is a what-if, not a forecast"
+Resilience,Adults hit by severe weather who have no account,295,million adults,measured,sp_climate.json
+Resilience,"Could not find emergency money in 30 days, no account",8.2,%,measured,sp_resilience.json
+Resilience,"Could not find emergency money in 30 days, with account",4.0,%,measured,sp_resilience.json
+Resilience,"Share unable to find emergency money if an account lowered the odds by the adjusted ratio (central, odds ratio 0.54)",4.6,%,arithmetic,"baseline odds x odds ratio, converted back to a share; applies only if the association were causal"
+Resilience,Ceiling: adults hit and unbanked who would avoid that shortfall (central),10.62,million adults,arithmetic,"hit and unbanked adults x (baseline share - new share); a ceiling, not a forecast"
+Resilience,"Share unable to find emergency money if an account lowered the odds by the adjusted ratio (low end of range, odds ratio 0.46)",3.95,%,arithmetic,"baseline odds x odds ratio, converted back to a share; applies only if the association were causal"
+Resilience,Ceiling: adults hit and unbanked who would avoid that shortfall (low end of range),12.55,million adults,arithmetic,"hit and unbanked adults x (baseline share - new share); a ceiling, not a forecast"
+Resilience,"Share unable to find emergency money if an account lowered the odds by the adjusted ratio (high end of range, odds ratio 0.64)",5.41,%,arithmetic,"baseline odds x odds ratio, converted back to a share; applies only if the association were causal"
+Resilience,Ceiling: adults hit and unbanked who would avoid that shortfall (high end of range),8.24,million adults,arithmetic,"hit and unbanked adults x (baseline share - new share); a ceiling, not a forecast"
+Screen,Environmental screen: Greening opportunity countries,23,countries,measured,quadrants.json
+Screen,Environmental screen: Greening opportunity adults without an account,333,million adults,measured,quadrants.json
+Screen,Environmental screen: Model market countries,38,countries,measured,quadrants.json
+Screen,Environmental screen: Model market adults without an account,62,million adults,measured,quadrants.json
+Screen,"Environmental screen: Reach early, keep it light countries",28,countries,measured,quadrants.json
+Screen,"Environmental screen: Reach early, keep it light adults without an account",194,million adults,measured,quadrants.json
+Screen,Environmental screen: Reach with efficiency countries,45,countries,measured,quadrants.json
+Screen,Environmental screen: Reach with efficiency adults without an account,673,million adults,measured,quadrants.json
+Screen,Readiness screen: Build the rails first countries,52,countries,measured,readiness_groups.json
+Screen,Readiness screen: Build the rails first adults without an account,701,million adults,measured,readiness_groups.json
+Screen,Readiness screen: Deepen use countries,57,countries,measured,readiness_groups.json
+Screen,Readiness screen: Deepen use adults without an account,236,million adults,measured,readiness_groups.json
+Screen,Readiness screen: Launch now countries,22,countries,measured,readiness_groups.json
+Screen,Readiness screen: Launch now adults without an account,168,million adults,measured,readiness_groups.json
+Screen,Readiness screen: Maintain countries,8,countries,measured,readiness_groups.json
+Screen,Readiness screen: Maintain adults without an account,163,million adults,measured,readiness_groups.json
+Priority,Priority countries,12,countries,measured,countries.json
+Priority,Unbanked adults in priority countries,484.2,million adults,measured,countries.json
+Priority,Confirmed priority countries,5,countries,measured,countries.json
+Priority,Unbanked adults in confirmed priority countries,204.0,million adults,measured,countries.json
+Nigeria,Adults,133.3,million adults,measured,countries.json
+Nigeria,Adults without an account,49.0,million adults,measured,countries.json
+Nigeria,Change in account ownership with +10 points of internet use,1.14,points,model association,"whatif.json grid (10, 0)"
+Nigeria,Adults that change would represent,1.52,million adults,arithmetic,"adults x change; association, not a cause"
+Watch,Change 2017 to 2024: CO2 per person growth only: points of account growth per +10% CO2 per person (range 0.92 to 2.41),1.73,points,measured,controls.json
+Watch,"Change 2017 to 2024: CO2 per person growth, controlling for income and internet growth: points of account growth per +10% CO2 per person (range 0.39 to 1.99)",1.15,points,measured,controls.json

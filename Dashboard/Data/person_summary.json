@@ -1,0 +1,15 @@
+{
+ "rows": [
+  {
+   "respondents": 144090,
+   "economies": 140,
+   "unbanked_total_m": 1239.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (144,090 adults in 140 economies, 2024). Aggregated results only."
+  }
+ ]
+}

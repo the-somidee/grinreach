@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a09">
+<title>Operations | GrinReach</title>
+<link rel="icon" href="/grinreach/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/grinreach/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/grinreach/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/grinreach/favicon-192.png">
+<link rel="apple-touch-icon" href="/grinreach/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root { color-scheme: dark; --bg1:#0a0a09; --bg2:#0b1710; --ink:#f6f4ea; --ink2:#bdb9aa; --ink3:#a6a294; --glass:rgba(255,255,255,.06); --glass2:rgba(255,255,255,.11); --edge:rgba(255,255,255,.26); --line:rgba(255,255,255,.14);
+  --a1:#3fe28a; --orange:#1fb5a3; --have:#e9e6da; --mid:#8f8b7d; --track:rgba(255,255,255,.09); --onaccent:#0d0d0b; --danger:#ff7a6b; --focus:#3fe28a; --shadow:0 16px 48px rgba(0,0,0,.55);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --head:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; }
+*,*::before,*::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scrollbar-gutter: stable; }
+body { margin:0; background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed; color:var(--ink); font:16px/1.5 var(--font); -webkit-font-smoothing:antialiased; min-height:100vh; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; background:radial-gradient(60vmax 50vmax at 8% -10%,rgba(63,226,138,.16),transparent 60%),radial-gradient(50vmax 45vmax at 100% 100%,rgba(31,181,163,.12),transparent 60%); pointer-events:none; }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3,.brand,.big { font-family:var(--head); }
+h1,h2,h3 { text-wrap:balance; line-height:1.12; }
+p { text-wrap:pretty; }
+button,input,select,textarea { font:inherit; color:inherit; }
+button { cursor:pointer; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px; border-radius:10px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 max(16px,env(safe-area-inset-left)); }
+.glass { background:var(--glass); -webkit-backdrop-filter:blur(20px) saturate(1.6); backdrop-filter:blur(20px) saturate(1.6); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow),inset 0 1px 0 var(--edge); }
+.inner { background:var(--glass2); border:1px solid var(--line); border-radius:16px; }
+.top { padding:14px 0; }
+.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:10px; font-weight: 700; font-size:24px; letter-spacing:-.02em; text-decoration:none; }
+.logo { width:30px; height:30px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#fff 0 12%,transparent 13%),conic-gradient(from 210deg,var(--a1),var(--orange),var(--have),var(--a1)); box-shadow:inset 0 0 0 2px rgba(255,255,255,.6); }
+.btn { border:1px solid var(--line); background:var(--glass2); padding:11px 20px; border-radius:999px; font-weight:700; font-size:16px; box-shadow:inset 0 1px 0 var(--edge); transition:transform .15s; text-decoration:none; display:inline-block; }
+.btn:hover { transform:translateY(-1px); }
+.btn.primary { background:var(--a1); color:var(--onaccent); border-color:transparent; box-shadow:0 6px 22px rgba(63,226,138,.3),inset 0 1px 0 rgba(255,255,255,.45); }
+.btn.danger { border-color:var(--danger); color:var(--danger); background:transparent; }
+.btn.small { padding:7px 14px; font-size:14px; }
+.btn[disabled] { opacity:.45; cursor:default; transform:none; }
+.link { background:none; border:0; padding:4px 2px; color:var(--ink2); text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+.eyebrow { font-size:12px; letter-spacing:.1em; font-weight: 700; color:var(--a1); text-transform:uppercase; }
+.lead { color:var(--ink2); font-size:18px; max-width:40em; }
+.muted { color:var(--ink3); font-size:14px; }
+.chip { display:inline-block; padding:3px 11px; border-radius:999px; font-size:12px; font-weight:700; border:1px solid var(--line); background:var(--glass); white-space:nowrap; }
+.chip.y { background:var(--a1); color:var(--onaccent); border-color:transparent; }
+.chip.o { border-color:var(--orange); color:var(--orange); }
+.chip.w { border-color:var(--have); color:var(--have); }
+.banner { padding:10px 16px; border-radius:14px; border:1px dashed var(--a1); color:var(--ink); background:rgba(63,226,138,.08); font-size:14px; }
+.banner b { color:var(--a1); }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.bar { height:10px; border-radius:6px; background:var(--track); overflow:hidden; }
+.bar i { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,var(--orange),var(--a1)); transform-origin:left; }
+@media (prefers-reduced-motion:no-preference) { .bar i { animation:grow .8s cubic-bezier(.2,.8,.2,1) both; } @keyframes grow { from { transform:scaleX(0); } } }
+
+.tabs { display:flex; gap:4px; padding:5px; border-radius:999px; }
+.tabs button { border:0; background:transparent; padding:9px 16px; border-radius:999px; font-weight:600; font-size:16px; color:var(--ink2); white-space:nowrap; }
+.tabs button[aria-current=page] { background:var(--glass2); color:var(--ink); box-shadow:inset 0 1px 0 var(--edge); }
+.who { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.gate { max-width:640px; margin:6vh auto; padding:clamp(22px,4vw,40px); display:flex; flex-direction:column; gap:18px; }
+.gate h1 { font-size:clamp(32px, 5vw, 48px); line-height:1.05; letter-spacing:-.03em; font-weight: 700; }
+.field { display:flex; flex-direction:column; gap:6px; }
+.field label { font-weight:700; }
+.field input, .field select, .field textarea { width:100%; background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:12px; padding:11px 14px; min-height:44px; font-size:16px; }
+.field select option { background:#1b1910; color:var(--ink); }
+.err { color:var(--danger); font-weight:600; font-size:14px; }
+.err:empty { display:none; }
+.page { display:flex; flex-direction:column; gap:20px; padding-bottom:80px; }
+.page > h1 { font-size:clamp(24px, 3.6vw, 32px); letter-spacing:-.025em; line-height:1.1; font-weight: 700; margin-top:6px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr)); gap:14px; }
+@media (max-width:600px) { .tiles { grid-template-columns:1fr 1fr; gap:10px; } .tile { padding:14px; } }
+.tile { padding:18px 18px 16px; display:flex; flex-direction:column; gap:4px; border-radius:20px; }
+.tile .k { color:var(--ink2); font-size:14px; font-weight:600; }
+.tile .v { font-family:var(--head); font-weight: 700; font-size:clamp(32px, 4.4vw, 48px); line-height:1; letter-spacing:-.03em; }
+.tile .v.y { color:var(--a1); }
+.tile .u { color:var(--ink3); font-size:14px; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:16px; }
+.card { padding:clamp(16px,2.6vw,26px); display:flex; flex-direction:column; gap:14px; }
+.card h2 { font-size:24px; letter-spacing:-.01em; }
+.brow { display:grid; grid-template-columns:minmax(90px,38%) 1fr 48px; gap:12px; align-items:center; font-size:14px; }
+.brow .l { color:var(--ink2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.brow .n { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+.pipe { display:flex; gap:6px; flex-wrap:wrap; }
+.pipe .st { flex:1 1 120px; padding:12px 14px; border-radius:16px; border:1px solid var(--line); background:var(--glass); }
+.pipe .st b { display:block; font-family:var(--head); font-size:24px; }
+.pipe .st span { font-size:14px; color:var(--ink2); font-weight:600; }
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.toolbar .field { flex:1 1 160px; min-width:140px; }
+.toolbar .field.grow { flex:2 1 240px; }
+.list { display:flex; flex-direction:column; gap:8px; }
+.rowitem { display:grid; grid-template-columns:minmax(160px,2.2fr) minmax(90px,1fr) 120px minmax(120px,2fr) 112px 92px; gap:12px; align-items:center; text-align:left; padding:12px 16px; border-radius:16px; border:1px solid var(--line); background:var(--glass); width:100%; }
+.rowitem:hover { background:var(--glass2); }
+.rowitem .nm { font-weight:700; overflow:hidden; text-overflow:ellipsis; }
+.rowitem small { display:block; color:var(--ink3); font-weight:500; }
+.rowitem .of { color:var(--ink2); font-size:14px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.listhead { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); font-weight:700; }
+.listhead.rowitem { background:transparent; border-color:transparent; padding-top:0; padding-bottom:0; cursor:default; }
+.empty { padding:40px 16px; text-align:center; color:var(--ink2); }
+.drawer { position:fixed; inset:0; z-index:50; display:flex; justify-content:flex-end; background:rgba(0,0,0,.55); }
+.drawer[hidden] { display:none; }
+.sheet { width:min(640px,100%); height:100%; overflow-y:auto; background:#14120b; border-left:1px solid var(--line); padding:clamp(18px,3vw,30px); display:flex; flex-direction:column; gap:20px; }
+.sheet h2 { font-size:24px; letter-spacing:-.02em; }
+.sheet h3 { font-size:16px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2); margin-bottom:8px; }
+.meters { display:grid; grid-template-columns:auto 1fr; gap:12px 16px; align-items:center; }
+.meters .big { font-size:64px; font-weight: 700; line-height:1; color:var(--a1); }
+.meter { display:grid; grid-template-columns:90px 1fr 40px; gap:10px; align-items:center; font-size:14px; }
+.crit { display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.crit .pt { font-weight: 700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.crit .pt.hit { color:var(--a1); }
+.crit small { grid-column:1/-1; color:var(--ink3); }
+dl { display:grid; grid-template-columns:minmax(120px,40%) 1fr; gap:8px 14px; margin:0; font-size:14px; }
+dt { color:var(--ink3); } dd { margin:0; overflow-wrap:anywhere; }
+.acts { display:flex; gap:8px; flex-wrap:wrap; }
+.tl { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.tl li { border-left:2px solid var(--line); padding-left:14px; font-size:14px; }
+.tl small { color:var(--ink3); display:block; }
+.flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; counter-reset:s; }
+.flow .st { padding:18px; border-radius:18px; border:1px solid var(--line); background:var(--glass); display:flex; flex-direction:column; gap:6px; counter-increment:s; }
+.flow .st::before { content:counter(s); width:32px; height:32px; border-radius:50%; background:var(--a1); color:var(--onaccent); font-weight: 700; display:grid; place-items:center; }
+.flow .st b { font-family:var(--head); font-size:18px; }
+.flow .st p { color:var(--ink2); font-size:16px; }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--ink3); font-size:12px; letter-spacing:.05em; text-transform:uppercase; }
+td.n, th.n { text-align:right; }
+.twrap { overflow-x:auto; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:80; background:#222016; border:1px solid var(--a1); border-radius:14px; padding:12px 18px; font-weight:600; max-width:90vw; }
+.toast[hidden] { display:none; }
+@media (max-width:860px) {
+  .listhead { display:none; }
+  .rowitem { grid-template-columns:1fr auto; }
+  .rowitem .c2, .rowitem .c4 { display:none; }
+  .rowitem .c3 { grid-column:1; } .rowitem .c5, .rowitem .c6 { grid-column:auto; }
+  .tabs { width:100%; overflow-x:auto; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/grinreach/"><span class="logo"></span>GrinReach <span class="chip y" style="font-family:var(--font);font-size:12px">Operations</span></a>
+  <nav class="tabs glass" id="tabs" aria-label="Sections" hidden></nav>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main class="wrap" id="main">
+  <section class="gate glass" id="gate" hidden>
+    <p class="eyebrow">Operations desk</p>
+    <h1>Where businesses arrive, and what happens to them.</h1>
+    <p class="lead">Review businesses that registered, see why each was scored the way it was, move them through the stages, and export the data. Sign in with an admin account, or explore the demo with made-up businesses.</p>
+    <form id="login" class="glass inner" style="padding:18px;display:flex;flex-direction:column;gap:12px" novalidate>
+      <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <p class="err" id="login-err" role="alert"></p>
+      <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+    </form>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a class="btn" href="?demo=1">Explore the demo</a><span class="muted">No sign-in. Synthetic data. Nothing leaves your browser.</span></div>
+  </section>
+  <div id="app" hidden></div>
+</main>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dr-title"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const RF = (function () {
+// Generated by Analysis/Build Backend Context.py from the dashboard tables. Do not edit by hand.
+const COUNTRIES = [{"country":"Albania","iso3":"ALB","income_group":"Upper middle income","account":46.1,"unbanked_m":1.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":26.9,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":49.4,"generator_power_share":11.9,"firm_outages":58.7,"outage_loss_pct_sales":1.9,"firm_loan":37.8,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":64.0,"short":"Albania"},{"country":"Algeria","iso3":"DZA","income_group":"Lower middle income","account":35.3,"unbanked_m":20.7,"priority":true,"confident_below":true,"entry_point":null,"quadrant":"Reach with efficiency","pressure":63.8,"readiness_group":"Launch now","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Inclusion capital tied to resource-saving products","readiness":56.1,"short":"Algeria"},{"country":"Argentina","iso3":"ARG","income_group":"Upper middle income","account":81.7,"unbanked_m":6.5,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Model market","pressure":47.0,"readiness_group":"Deepen use","firm_survey_year":2017,"firm_generator":17.8,"generator_power_share":3.5,"firm_outages":65.1,"outage_loss_pct_sales":0.8,"firm_loan":42.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":50.4,"short":"Argentina"},{"country":"Armenia","iso3":"ARM","income_group":"Upper middle income","account":71.4,"unbanked_m":0.7,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":59.7,"readiness_group":"Launch now","firm_survey_year":2020,"firm_generator":12.5,"generator_power_share":6.2,"firm_outages":62.7,"outage_loss_pct_sales":0.7,"firm_loan":40.9,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":58.3,"short":"Armenia"},{"country":"Australia","iso3":"AUS","income_group":"High income","account":98.0,"unbanked_m":0.4,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":44.0,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":82.0,"short":"Australia"},{"country":"Austria","iso3":"AUT","income_group":"High income","account":99.5,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":23.5,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":78.8,"short":"Austria"},{"country":"Azerbaijan","iso3":"AZE","income_group":"Upper middle income","account":56.3,"unbanked_m":3.4,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":67.2,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":43.5,"generator_power_share":12.2,"firm_outages":27.6,"outage_loss_pct_sales":1.5,"firm_loan":16.8,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":70.9,"short":"Azerbaijan"},{"country":"Bahrain","iso3":"BHR","income_group":"High income","account":82.3,"unbanked_m":0.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":94.4,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Green loans and green savings for people who already bank","readiness":86.0,"short":"Bahrain"},{"country":"Bangladesh","iso3":"BGD","income_group":"Lower middle income","account":43.3,"unbanked_m":69.7,"priority":true,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":60.4,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":62.8,"generator_power_share":26.1,"firm_outages":73.4,"outage_loss_pct_sales":5.5,"firm_loan":34.1,"firm_group":"Upgrade power with existing lenders","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":29.7,"short":"Bangladesh"},{"country":"Belgium","iso3":"BEL","income_group":"High income","account":98.2,"unbanked_m":0.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":26.1,"readiness_group":"Deepen use","firm_survey_year":2020,"firm_generator":9.7,"generator_power_share":2.5,"firm_outages":26.2,"outage_loss_pct_sales":0.4,"firm_loan":68.8,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":81.7,"short":"Belgium"},{"country":"Belize","iso3":"BLZ","income_group":"Upper middle income","account":68.0,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":29.9,"readiness_group":"Build the rails first","firm_survey_year":2010,"firm_generator":15.5,"generator_power_share":3.8,"firm_outages":78.4,"outage_loss_pct_sales":0.1,"firm_loan":43.9,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":41.0,"short":"Belize"},{"country":"Benin","iso3":"BEN","income_group":"Lower middle income","account":51.8,"unbanked_m":4.0,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":67.5,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":59.9,"generator_power_share":37.0,"firm_outages":95.6,"outage_loss_pct_sales":9.4,"firm_loan":24.0,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":12.2,"short":"Benin"},{"country":"Bolivia","iso3":"BOL","income_group":"Lower middle income","account":56.8,"unbanked_m":3.7,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":75.4,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":4.6,"generator_power_share":14.2,"firm_outages":35.1,"outage_loss_pct_sales":0.9,"firm_loan":47.3,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":36.7,"short":"Bolivia"},{"country":"Bosnia and Herzegovina","iso3":"BIH","income_group":"Upper middle income","account":77.5,"unbanked_m":0.6,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":77.6,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":30.5,"generator_power_share":2.1,"firm_outages":63.4,"outage_loss_pct_sales":0.8,"firm_loan":51.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":64.4,"short":"Bosnia and Herzegovina"},{"country":"Botswana","iso3":"BWA","income_group":"Upper middle income","account":61.4,"unbanked_m":0.6,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach early, keep it light","pressure":43.3,"readiness_group":"Build the rails first","firm_survey_year":2010,"firm_generator":34.5,"generator_power_share":7.4,"firm_outages":92.4,"outage_loss_pct_sales":3.7,"firm_loan":50.0,"firm_group":"Efficiency and scale","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":22.3,"short":"Botswana"},{"country":"Brazil","iso3":"BRA","income_group":"Upper middle income","account":86.4,"unbanked_m":23.0,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Model market","pressure":34.3,"readiness_group":"Maintain","firm_survey_year":2009,"firm_generator":7.9,"generator_power_share":7.4,"firm_outages":45.8,"outage_loss_pct_sales":3.4,"firm_loan":59.2,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":46.9,"short":"Brazil"},{"country":"Bulgaria","iso3":"BGR","income_group":"Upper middle income","account":84.7,"unbanked_m":0.8,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":53.7,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":7.6,"generator_power_share":9.3,"firm_outages":30.6,"outage_loss_pct_sales":0.9,"firm_loan":45.1,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":60.4,"short":"Bulgaria"},{"country":"Burkina Faso","iso3":"BFA","income_group":"Low income","account":51.4,"unbanked_m":6.4,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":61.6,"readiness_group":"Build the rails first","firm_survey_year":2009,"firm_generator":28.3,"generator_power_share":10.4,"firm_outages":91.9,"outage_loss_pct_sales":5.8,"firm_loan":28.4,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":5.8,"short":"Burkina Faso"},{"country":"Cambodia","iso3":"KHM","income_group":"Lower middle income","account":39.0,"unbanked_m":7.4,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":57.1,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":40.0,"generator_power_share":9.0,"firm_outages":35.3,"outage_loss_pct_sales":3.6,"firm_loan":19.9,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":34.5,"short":"Cambodia"},{"country":"Cameroon","iso3":"CMR","income_group":"Lower middle income","account":60.9,"unbanked_m":6.5,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":53.4,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":39.7,"generator_power_share":16.6,"firm_outages":92.5,"outage_loss_pct_sales":9.9,"firm_loan":14.2,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":17.6,"short":"Cameroon"},{"country":"Canada","iso3":"CAN","income_group":"High income","account":98.4,"unbanked_m":0.5,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":45.1,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":77.3,"short":"Canada"},{"country":"Chad","iso3":"TCD","income_group":"Low income","account":20.9,"unbanked_m":8.1,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach early, keep it light","pressure":48.1,"readiness_group":"Build the rails first","firm_survey_year":2018,"firm_generator":67.7,"generator_power_share":18.5,"firm_outages":70.2,"outage_loss_pct_sales":9.8,"firm_loan":12.0,"firm_group":"Clean power finance first","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":1.1,"short":"Chad"},{"country":"Chile","iso3":"CHL","income_group":"High income","account":85.1,"unbanked_m":2.4,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":55.6,"readiness_group":"Deepen use","firm_survey_year":2010,"firm_generator":40.5,"generator_power_share":4.1,"firm_outages":42.6,"outage_loss_pct_sales":1.3,"firm_loan":79.6,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Green loans and green savings for people who already bank","readiness":61.9,"short":"Chile"},{"country":"China","iso3":"CHN","income_group":"Upper middle income","account":89.4,"unbanked_m":125.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":85.8,"readiness_group":"Deepen use","firm_survey_year":2012,"firm_generator":8.0,"generator_power_share":26.9,"firm_outages":33.7,"outage_loss_pct_sales":1.3,"firm_loan":25.3,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":73.4,"short":"China"},{"country":"Colombia","iso3":"COL","income_group":"Upper middle income","account":57.1,"unbanked_m":17.8,"priority":true,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":37.3,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":17.7,"generator_power_share":23.5,"firm_outages":53.9,"outage_loss_pct_sales":1.9,"firm_loan":62.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":38.1,"short":"Colombia"},{"country":"Comoros","iso3":"COM","income_group":"Lower middle income","account":45.5,"unbanked_m":0.3,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":36.2,"readiness_group":"Build the rails first","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":null,"investor_lens":"Light, low-energy digital accounts first","readiness":17.6,"short":"Comoros"},{"country":"Congo, Dem. Rep.","iso3":"COD","income_group":"Low income","account":39.2,"unbanked_m":34.7,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":41.8,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":59.5,"generator_power_share":37.2,"firm_outages":89.3,"outage_loss_pct_sales":7.8,"firm_loan":9.4,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":4.0,"short":"Congo, Dem. Rep."},{"country":"Congo, Rep.","iso3":"COG","income_group":"Lower middle income","account":55.6,"unbanked_m":1.6,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":83.2,"readiness_group":"Build the rails first","firm_survey_year":2009,"firm_generator":81.8,"generator_power_share":56.3,"firm_outages":89.7,"outage_loss_pct_sales":16.4,"firm_loan":12.8,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":14.0,"short":"Congo, Rep."},{"country":"Costa Rica","iso3":"CRI","income_group":"Upper middle income","account":71.4,"unbanked_m":1.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":26.5,"readiness_group":"Build the rails first","firm_survey_year":2010,"firm_generator":24.2,"generator_power_share":8.1,"firm_outages":49.4,"outage_loss_pct_sales":1.7,"firm_loan":56.8,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":49.8,"short":"Costa Rica"},{"country":"Cote d'Ivoire","iso3":"CIV","income_group":"Lower middle income","account":57.6,"unbanked_m":7.8,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":39.9,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":29.9,"generator_power_share":27.3,"firm_outages":78.8,"outage_loss_pct_sales":4.9,"firm_loan":21.3,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":16.9,"short":"Cote d'Ivoire"},{"country":"Croatia","iso3":"HRV","income_group":"High income","account":92.6,"unbanked_m":0.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Model market","pressure":39.2,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":8.6,"generator_power_share":0.3,"firm_outages":10.7,"outage_loss_pct_sales":0.8,"firm_loan":36.6,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":61.5,"short":"Croatia"},{"country":"Cyprus","iso3":"CYP","income_group":"High income","account":96.1,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":36.9,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":37.4,"generator_power_share":3.1,"firm_outages":14.5,"outage_loss_pct_sales":1.7,"firm_loan":69.4,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":69.8,"short":"Cyprus"},{"country":"Czechia","iso3":"CZE","income_group":"High income","account":92.3,"unbanked_m":0.7,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":38.4,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":12.8,"generator_power_share":3.9,"firm_outages":34.8,"outage_loss_pct_sales":0.3,"firm_loan":44.6,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":66.2,"short":"Czechia"},{"country":"Denmark","iso3":"DNK","income_group":"High income","account":98.6,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":8.2,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":85.3,"short":"Denmark"},{"country":"Dominican Republic","iso3":"DOM","income_group":"Upper middle income","account":64.8,"unbanked_m":2.9,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach early, keep it light","pressure":35.8,"readiness_group":"Launch now","firm_survey_year":2016,"firm_generator":48.7,"generator_power_share":23.3,"firm_outages":54.1,"outage_loss_pct_sales":3.1,"firm_loan":50.8,"firm_group":"Efficiency and scale","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":54.9,"short":"Dominican Republic"},{"country":"Ecuador","iso3":"ECU","income_group":"Upper middle income","account":64.5,"unbanked_m":4.8,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":60.8,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":24.8,"generator_power_share":4.6,"firm_outages":62.4,"outage_loss_pct_sales":1.1,"firm_loan":59.6,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":36.0,"short":"Ecuador"},{"country":"Egypt, Arab Rep.","iso3":"EGY","income_group":"Lower middle income","account":43.1,"unbanked_m":44.0,"priority":true,"confident_below":true,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":75.4,"readiness_group":"Launch now","firm_survey_year":2020,"firm_generator":6.6,"generator_power_share":16.3,"firm_outages":28.2,"outage_loss_pct_sales":0.2,"firm_loan":4.4,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":54.3,"short":"Egypt"},{"country":"El Salvador","iso3":"SLV","income_group":"Lower middle income","account":43.4,"unbanked_m":2.7,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":62.7,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":9.4,"generator_power_share":4.2,"firm_outages":47.6,"outage_loss_pct_sales":1.1,"firm_loan":40.2,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for water-saving and water-storage equipment","investor_lens":"Inclusion capital tied to resource-saving products","readiness":32.4,"short":"El Salvador"},{"country":"Estonia","iso3":"EST","income_group":"High income","account":98.9,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":37.3,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":8.1,"generator_power_share":1.7,"firm_outages":31.1,"outage_loss_pct_sales":0.1,"firm_loan":39.3,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":74.1,"short":"Estonia"},{"country":"Eswatini","iso3":"SWZ","income_group":"Lower middle income","account":65.1,"unbanked_m":0.3,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":32.8,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":46.6,"generator_power_share":29.2,"firm_outages":77.3,"outage_loss_pct_sales":7.0,"firm_loan":26.7,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for water-saving and water-storage equipment","investor_lens":"Light, low-energy digital accounts first","readiness":25.2,"short":"Eswatini"},{"country":"Ethiopia","iso3":"ETH","income_group":"Low income","account":48.8,"unbanked_m":39.9,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":34.0,"readiness_group":"Build the rails first","firm_survey_year":2015,"firm_generator":49.1,"generator_power_share":48.9,"firm_outages":80.0,"outage_loss_pct_sales":6.9,"firm_loan":32.8,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":9.4,"short":"Ethiopia"},{"country":"Finland","iso3":"FIN","income_group":"High income","account":99.8,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":17.2,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":76.3,"short":"Finland"},{"country":"France","iso3":"FRA","income_group":"High income","account":99.2,"unbanked_m":0.5,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":11.9,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":68.0,"short":"France"},{"country":"Gabon","iso3":"GAB","income_group":"Upper middle income","account":68.2,"unbanked_m":0.5,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":58.6,"readiness_group":"Build the rails first","firm_survey_year":2009,"firm_generator":22.9,"generator_power_share":9.6,"firm_outages":71.6,"outage_loss_pct_sales":1.7,"firm_loan":9.0,"firm_group":"Open credit, keep it efficient","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":29.9,"short":"Gabon"},{"country":"Gambia, The","iso3":"GMB","income_group":"Low income","account":38.2,"unbanked_m":1.0,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":45.9,"readiness_group":"Build the rails first","firm_survey_year":2018,"firm_generator":55.7,"generator_power_share":41.1,"firm_outages":93.2,"outage_loss_pct_sales":14.2,"firm_loan":10.6,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":18.3,"short":"Gambia, The"},{"country":"Georgia","iso3":"GEO","income_group":"Upper middle income","account":78.8,"unbanked_m":0.6,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":52.6,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":38.4,"generator_power_share":2.5,"firm_outages":54.1,"outage_loss_pct_sales":0.5,"firm_loan":43.3,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Green loans and green savings for people who already bank","readiness":61.9,"short":"Georgia"},{"country":"Germany","iso3":"DEU","income_group":"High income","account":98.3,"unbanked_m":1.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":25.4,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":75.2,"short":"Germany"},{"country":"Ghana","iso3":"GHA","income_group":"Lower middle income","account":81.2,"unbanked_m":4.0,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":53.7,"readiness_group":"Maintain","firm_survey_year":2013,"firm_generator":52.1,"generator_power_share":21.5,"firm_outages":89.1,"outage_loss_pct_sales":15.8,"firm_loan":23.3,"firm_group":"Clean power finance first","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Green loans and green savings for people who already bank","readiness":29.5,"short":"Ghana"},{"country":"Greece","iso3":"GRC","income_group":"High income","account":88.6,"unbanked_m":1.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":40.7,"readiness_group":"Deepen use","firm_survey_year":2018,"firm_generator":21.4,"generator_power_share":1.8,"firm_outages":40.4,"outage_loss_pct_sales":0.3,"firm_loan":35.5,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":64.7,"short":"Greece"},{"country":"Guatemala","iso3":"GTM","income_group":"Upper middle income","account":38.3,"unbanked_m":7.6,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":49.6,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":23.6,"generator_power_share":7.0,"firm_outages":54.4,"outage_loss_pct_sales":1.4,"firm_loan":42.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Light, low-energy digital accounts first","readiness":25.2,"short":"Guatemala"},{"country":"Guinea","iso3":"GIN","income_group":"Low income","account":36.0,"unbanked_m":5.4,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach early, keep it light","pressure":47.8,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":56.8,"generator_power_share":26.6,"firm_outages":84.2,"outage_loss_pct_sales":4.7,"firm_loan":3.9,"firm_group":"Clean power finance first","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":10.8,"short":"Guinea"},{"country":"Honduras","iso3":"HND","income_group":"Lower middle income","account":42.4,"unbanked_m":4.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":72.4,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":23.8,"generator_power_share":20.0,"firm_outages":69.8,"outage_loss_pct_sales":3.7,"firm_loan":44.6,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":26.3,"short":"Honduras"},{"country":"Hong Kong SAR, China","iso3":"HKG","income_group":"High income","account":97.3,"unbanked_m":0.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":null,"pressure":null,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":null,"readiness":80.9,"short":"Hong Kong SAR, China"},{"country":"Hungary","iso3":"HUN","income_group":"High income","account":87.0,"unbanked_m":1.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":31.0,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":10.3,"generator_power_share":2.3,"firm_outages":37.6,"outage_loss_pct_sales":0.2,"firm_loan":52.0,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":76.6,"short":"Hungary"},{"country":"Iceland","iso3":"ISL","income_group":"High income","account":99.8,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":22.4,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":84.2,"short":"Iceland"},{"country":"India","iso3":"IND","income_group":"Lower middle income","account":89.0,"unbanked_m":118.3,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Greening opportunity","pressure":88.8,"readiness_group":"Maintain","firm_survey_year":2014,"firm_generator":46.5,"generator_power_share":8.8,"firm_outages":55.4,"outage_loss_pct_sales":3.7,"firm_loan":21.3,"firm_group":"Open credit, keep it efficient","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":36.3,"short":"India"},{"country":"Indonesia","iso3":"IDN","income_group":"Lower middle income","account":56.3,"unbanked_m":92.2,"priority":true,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":67.2,"readiness_group":"Build the rails first","firm_survey_year":2015,"firm_generator":11.7,"generator_power_share":16.5,"firm_outages":22.5,"outage_loss_pct_sales":1.9,"firm_loan":27.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":39.2,"short":"Indonesia"},{"country":"Iran, Islamic Rep.","iso3":"IRN","income_group":"Lower middle income","account":91.1,"unbanked_m":6.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":92.5,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Green loans and green savings for people who already bank","readiness":63.3,"short":"Iran"},{"country":"Iraq","iso3":"IRQ","income_group":"Upper middle income","account":30.2,"unbanked_m":19.8,"priority":true,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":93.3,"readiness_group":"Launch now","firm_survey_year":2011,"firm_generator":83.7,"generator_power_share":46.9,"firm_outages":77.3,"outage_loss_pct_sales":8.8,"firm_loan":3.8,"firm_group":"Clean power finance first","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":58.6,"short":"Iraq"},{"country":"Ireland","iso3":"IRL","income_group":"High income","account":98.3,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":5.2,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":82.7,"short":"Ireland"},{"country":"Israel","iso3":"ISR","income_group":"High income","account":89.3,"unbanked_m":0.8,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":51.1,"readiness_group":"Deepen use","firm_survey_year":2013,"firm_generator":13.0,"generator_power_share":0.4,"firm_outages":18.2,"outage_loss_pct_sales":0.1,"firm_loan":55.1,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":66.9,"short":"Israel"},{"country":"Italy","iso3":"ITA","income_group":"High income","account":86.0,"unbanked_m":7.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":30.2,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":28.9,"generator_power_share":43.3,"firm_outages":2.0,"outage_loss_pct_sales":1.2,"firm_loan":23.4,"firm_group":"Open credit, keep it efficient","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":69.1,"short":"Italy"},{"country":"Japan","iso3":"JPN","income_group":"High income","account":98.5,"unbanked_m":1.6,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":42.5,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":63.7,"short":"Japan"},{"country":"Jordan","iso3":"JOR","income_group":"Upper middle income","account":46.5,"unbanked_m":4.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":78.4,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":16.3,"generator_power_share":12.4,"firm_outages":13.1,"outage_loss_pct_sales":0.3,"firm_loan":15.4,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":80.6,"short":"Jordan"},{"country":"Kazakhstan","iso3":"KAZ","income_group":"Upper middle income","account":87.0,"unbanked_m":1.9,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Greening opportunity","pressure":70.9,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":9.2,"generator_power_share":8.6,"firm_outages":17.1,"outage_loss_pct_sales":1.7,"firm_loan":17.2,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":74.8,"short":"Kazakhstan"},{"country":"Kenya","iso3":"KEN","income_group":"Lower middle income","account":90.1,"unbanked_m":3.4,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Model market","pressure":32.5,"readiness_group":"Maintain","firm_survey_year":2018,"firm_generator":65.6,"generator_power_share":17.8,"firm_outages":82.8,"outage_loss_pct_sales":5.4,"firm_loan":33.9,"firm_group":"Upgrade power with existing lenders","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Back proven green products and scale them out","readiness":15.8,"short":"Kenya"},{"country":"Korea, Rep.","iso3":"KOR","income_group":"High income","account":96.9,"unbanked_m":1.4,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":70.5,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Green loans and green savings for people who already bank","readiness":83.5,"short":"Korea, Rep."},{"country":"Kosovo","iso3":"XKX","income_group":"Upper middle income","account":64.2,"unbanked_m":0.5,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":null,"pressure":null,"readiness_group":null,"firm_survey_year":2019,"firm_generator":39.5,"generator_power_share":7.0,"firm_outages":59.9,"outage_loss_pct_sales":3.7,"firm_loan":40.2,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":null,"readiness":null,"short":"Kosovo"},{"country":"Kuwait","iso3":"KWT","income_group":"High income","account":74.5,"unbanked_m":1.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Reach with efficiency","pressure":97.0,"readiness_group":"Launch now","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Inclusion capital tied to resource-saving products","readiness":84.9,"short":"Kuwait"},{"country":"Kyrgyz Republic","iso3":"KGZ","income_group":"Lower middle income","account":72.3,"unbanked_m":1.3,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":66.8,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":34.2,"generator_power_share":2.9,"firm_outages":43.1,"outage_loss_pct_sales":1.1,"firm_loan":25.8,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":73.7,"short":"Kyrgyz Republic"},{"country":"Lao PDR","iso3":"LAO","income_group":"Lower middle income","account":37.6,"unbanked_m":3.3,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":79.5,"readiness_group":"Build the rails first","firm_survey_year":2018,"firm_generator":8.5,"generator_power_share":3.6,"firm_outages":78.5,"outage_loss_pct_sales":0.9,"firm_loan":27.4,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":30.0,"short":"Lao PDR"},{"country":"Latvia","iso3":"LVA","income_group":"High income","account":95.0,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":27.2,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":15.3,"generator_power_share":1.6,"firm_outages":29.2,"outage_loss_pct_sales":0.4,"firm_loan":35.2,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":74.5,"short":"Latvia"},{"country":"Lebanon","iso3":"LBN","income_group":"Lower middle income","account":23.0,"unbanked_m":3.3,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":71.3,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":48.8,"generator_power_share":48.8,"firm_outages":4.4,"outage_loss_pct_sales":0.7,"firm_loan":39.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":57.9,"short":"Lebanon"},{"country":"Lesotho","iso3":"LSO","income_group":"Lower middle income","account":61.6,"unbanked_m":0.6,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":66.8,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":29.4,"generator_power_share":25.7,"firm_outages":71.8,"outage_loss_pct_sales":2.5,"firm_loan":18.7,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for water-saving and water-storage equipment","investor_lens":"Inclusion capital tied to resource-saving products","readiness":17.3,"short":"Lesotho"},{"country":"Liberia","iso3":"LBR","income_group":"Low income","account":52.2,"unbanked_m":1.6,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":38.4,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":73.2,"generator_power_share":54.4,"firm_outages":44.3,"outage_loss_pct_sales":6.1,"firm_loan":18.9,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":6.8,"short":"Liberia"},{"country":"Libya","iso3":"LBY","income_group":"Upper middle income","account":33.1,"unbanked_m":3.5,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Reach with efficiency","pressure":76.1,"readiness_group":"Build the rails first","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Inclusion capital tied to resource-saving products","readiness":33.1,"short":"Libya"},{"country":"Lithuania","iso3":"LTU","income_group":"High income","account":99.0,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":22.8,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":13.7,"generator_power_share":3.6,"firm_outages":18.0,"outage_loss_pct_sales":1.1,"firm_loan":29.1,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":68.7,"short":"Lithuania"},{"country":"Madagascar","iso3":"MDG","income_group":"Low income","account":24.4,"unbanked_m":14.2,"priority":true,"confident_below":true,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":23.5,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":19.3,"generator_power_share":32.2,"firm_outages":86.9,"outage_loss_pct_sales":13.6,"firm_loan":14.5,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for water-saving and water-storage equipment","investor_lens":"Light, low-energy digital accounts first","readiness":5.0,"short":"Madagascar"},{"country":"Malawi","iso3":"MWI","income_group":"Low income","account":50.4,"unbanked_m":6.2,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach early, keep it light","pressure":48.1,"readiness_group":"Build the rails first","firm_survey_year":2014,"firm_generator":40.9,"generator_power_share":27.3,"firm_outages":82.9,"outage_loss_pct_sales":7.2,"firm_loan":26.7,"firm_group":"Efficiency and scale","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for water-saving and water-storage equipment","investor_lens":"Light, low-energy digital accounts first","readiness":2.9,"short":"Malawi"},{"country":"Malaysia","iso3":"MYS","income_group":"Upper middle income","account":88.7,"unbanked_m":3.1,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":61.9,"readiness_group":"Deepen use","firm_survey_year":2015,"firm_generator":10.8,"generator_power_share":20.7,"firm_outages":18.9,"outage_loss_pct_sales":1.8,"firm_loan":31.9,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":83.8,"short":"Malaysia"},{"country":"Mali","iso3":"MLI","income_group":"Low income","account":54.8,"unbanked_m":5.8,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":59.0,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":66.8,"generator_power_share":15.6,"firm_outages":86.6,"outage_loss_pct_sales":8.8,"firm_loan":26.3,"firm_group":"Upgrade power with existing lenders","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":10.1,"short":"Mali"},{"country":"Malta","iso3":"MLT","income_group":"High income","account":96.6,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":10.4,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":44.8,"generator_power_share":1.2,"firm_outages":33.6,"outage_loss_pct_sales":0.5,"firm_loan":48.8,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":77.0,"short":"Malta"},{"country":"Mauritania","iso3":"MRT","income_group":"Lower middle income","account":27.3,"unbanked_m":2.1,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":76.1,"readiness_group":"Build the rails first","firm_survey_year":2014,"firm_generator":42.2,"generator_power_share":17.2,"firm_outages":90.7,"outage_loss_pct_sales":2.4,"firm_loan":32.8,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":12.2,"short":"Mauritania"},{"country":"Mauritius","iso3":"MUS","income_group":"Upper middle income","account":89.6,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":39.2,"readiness_group":"Deepen use","firm_survey_year":2009,"firm_generator":24.5,"generator_power_share":3.4,"firm_outages":38.8,"outage_loss_pct_sales":2.2,"firm_loan":47.4,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":54.0,"short":"Mauritius"},{"country":"Mexico","iso3":"MEX","income_group":"Upper middle income","account":53.0,"unbanked_m":45.8,"priority":true,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":53.7,"readiness_group":"Build the rails first","firm_survey_year":2010,"firm_generator":17.5,"generator_power_share":30.9,"firm_outages":45.1,"outage_loss_pct_sales":3.4,"firm_loan":32.0,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":45.5,"short":"Mexico"},{"country":"Moldova","iso3":"MDA","income_group":"Upper middle income","account":55.5,"unbanked_m":0.9,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":57.1,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":23.5,"generator_power_share":9.5,"firm_outages":36.8,"outage_loss_pct_sales":1.1,"firm_loan":23.6,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":55.8,"short":"Moldova"},{"country":"Mongolia","iso3":"MNG","income_group":"Lower middle income","account":98.3,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":91.8,"readiness_group":"Maintain","firm_survey_year":2019,"firm_generator":24.8,"generator_power_share":14.0,"firm_outages":13.3,"outage_loss_pct_sales":0.2,"firm_loan":39.3,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":45.0,"short":"Mongolia"},{"country":"Montenegro","iso3":"MNE","income_group":"Upper middle income","account":75.4,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":null,"pressure":null,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":26.3,"generator_power_share":1.9,"firm_outages":38.7,"outage_loss_pct_sales":2.4,"firm_loan":39.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":null,"readiness":68.3,"short":"Montenegro"},{"country":"Morocco","iso3":"MAR","income_group":"Lower middle income","account":44.4,"unbanked_m":15.5,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":63.4,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":6.4,"generator_power_share":48.3,"firm_outages":20.9,"outage_loss_pct_sales":7.9,"firm_loan":21.3,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":72.3,"short":"Morocco"},{"country":"Mozambique","iso3":"MOZ","income_group":"Low income","account":54.4,"unbanked_m":8.5,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":51.5,"readiness_group":"Build the rails first","firm_survey_year":2018,"firm_generator":29.0,"generator_power_share":16.8,"firm_outages":52.8,"outage_loss_pct_sales":3.2,"firm_loan":10.0,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":5.4,"short":"Mozambique"},{"country":"Namibia","iso3":"NAM","income_group":"Upper middle income","account":72.9,"unbanked_m":0.5,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach early, keep it light","pressure":36.9,"readiness_group":"Build the rails first","firm_survey_year":2014,"firm_generator":18.0,"generator_power_share":25.5,"firm_outages":26.9,"outage_loss_pct_sales":4.8,"firm_loan":21.7,"firm_group":"Open credit, keep it efficient","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Light, low-energy digital accounts first","readiness":20.9,"short":"Namibia"},{"country":"Nepal","iso3":"NPL","income_group":"Lower middle income","account":60.0,"unbanked_m":8.5,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":64.9,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":50.5,"generator_power_share":41.3,"firm_outages":62.8,"outage_loss_pct_sales":17.0,"firm_loan":35.0,"firm_group":"Upgrade power with existing lenders","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":25.2,"short":"Nepal"},{"country":"Netherlands","iso3":"NLD","income_group":"High income","account":99.2,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":18.7,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":82.4,"short":"Netherlands"},{"country":"New Zealand","iso3":"NZL","income_group":"High income","account":97.9,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":25.7,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":75.5,"short":"New Zealand"},{"country":"Nicaragua","iso3":"NIC","income_group":"Lower middle income","account":23.5,"unbanked_m":3.7,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":48.5,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":17.8,"generator_power_share":9.0,"firm_outages":49.9,"outage_loss_pct_sales":2.7,"firm_loan":47.8,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for water-saving and water-storage equipment","investor_lens":"Light, low-energy digital accounts first","readiness":24.5,"short":"Nicaragua"},{"country":"Niger","iso3":"NER","income_group":"Low income","account":14.8,"unbanked_m":11.8,"priority":true,"confident_below":true,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":54.1,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":69.4,"generator_power_share":53.3,"firm_outages":78.0,"outage_loss_pct_sales":5.5,"firm_loan":27.6,"firm_group":"Upgrade power with existing lenders","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":2.2,"short":"Niger"},{"country":"Nigeria","iso3":"NGA","income_group":"Lower middle income","account":63.3,"unbanked_m":49.0,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":55.2,"readiness_group":"Build the rails first","firm_survey_year":2014,"firm_generator":70.7,"generator_power_share":58.8,"firm_outages":77.6,"outage_loss_pct_sales":15.6,"firm_loan":11.4,"firm_group":"Clean power finance first","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":15.5,"short":"Nigeria"},{"country":"North Macedonia","iso3":"MKD","income_group":"Upper middle income","account":84.2,"unbanked_m":0.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":63.1,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":10.3,"generator_power_share":14.3,"firm_outages":23.2,"outage_loss_pct_sales":1.9,"firm_loan":43.2,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":75.9,"short":"North Macedonia"},{"country":"Norway","iso3":"NOR","income_group":"High income","account":98.6,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":11.2,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":84.5,"short":"Norway"},{"country":"Oman","iso3":"OMN","income_group":"High income","account":69.5,"unbanked_m":1.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Reach with efficiency","pressure":94.4,"readiness_group":"Launch now","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Inclusion capital tied to resource-saving products","readiness":79.1,"short":"Oman"},{"country":"Pakistan","iso3":"PAK","income_group":"Lower middle income","account":27.3,"unbanked_m":113.3,"priority":true,"confident_below":true,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":78.0,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":65.4,"generator_power_share":41.4,"firm_outages":81.1,"outage_loss_pct_sales":33.8,"firm_loan":6.7,"firm_group":"Clean power finance first","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":25.9,"short":"Pakistan"},{"country":"Panama","iso3":"PAN","income_group":"High income","account":64.1,"unbanked_m":1.2,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":25.4,"readiness_group":"Build the rails first","firm_survey_year":2010,"firm_generator":12.9,"generator_power_share":90.7,"firm_outages":21.6,"outage_loss_pct_sales":2.1,"firm_loan":20.7,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Light, low-energy digital accounts first","readiness":31.7,"short":"Panama"},{"country":"Paraguay","iso3":"PRY","income_group":"Upper middle income","account":60.9,"unbanked_m":1.9,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":23.5,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":19.5,"generator_power_share":19.2,"firm_outages":83.0,"outage_loss_pct_sales":2.5,"firm_loan":60.5,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":43.3,"short":"Paraguay"},{"country":"Peru","iso3":"PER","income_group":"Upper middle income","account":59.3,"unbanked_m":10.4,"priority":true,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":63.4,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":17.5,"generator_power_share":6.6,"firm_outages":52.2,"outage_loss_pct_sales":2.1,"firm_loan":77.8,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":38.7,"short":"Peru"},{"country":"Philippines","iso3":"PHL","income_group":"Lower middle income","account":50.2,"unbanked_m":40.9,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":59.0,"readiness_group":"Build the rails first","firm_survey_year":2015,"firm_generator":42.7,"generator_power_share":38.9,"firm_outages":39.9,"outage_loss_pct_sales":0.8,"firm_loan":29.9,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":28.8,"short":"Philippines"},{"country":"Poland","iso3":"POL","income_group":"High income","account":86.1,"unbanked_m":4.3,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":53.7,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":8.3,"generator_power_share":3.4,"firm_outages":10.1,"outage_loss_pct_sales":0.5,"firm_loan":36.4,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":67.6,"short":"Poland"},{"country":"Portugal","iso3":"PRT","income_group":"High income","account":91.4,"unbanked_m":0.8,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":12.7,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":7.9,"generator_power_share":2.2,"firm_outages":22.2,"outage_loss_pct_sales":0.5,"firm_loan":47.3,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":67.3,"short":"Portugal"},{"country":"Romania","iso3":"ROU","income_group":"High income","account":71.3,"unbanked_m":4.6,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":31.0,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":12.0,"generator_power_share":6.7,"firm_outages":51.1,"outage_loss_pct_sales":1.5,"firm_loan":40.2,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":72.7,"short":"Romania"},{"country":"Russian Federation","iso3":"RUS","income_group":"Upper middle income","account":79.3,"unbanked_m":24.5,"priority":true,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":54.9,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":20.6,"generator_power_share":11.4,"firm_outages":15.1,"outage_loss_pct_sales":0.3,"firm_loan":33.5,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":77.7,"short":"Russia"},{"country":"Saudi Arabia","iso3":"SAU","income_group":"High income","account":78.8,"unbanked_m":5.3,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":94.4,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Green loans and green savings for people who already bank","readiness":86.0,"short":"Saudi Arabia"},{"country":"Senegal","iso3":"SEN","income_group":"Lower middle income","account":76.5,"unbanked_m":2.6,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":78.0,"readiness_group":"Maintain","firm_survey_year":2014,"firm_generator":64.2,"generator_power_share":9.0,"firm_outages":83.7,"outage_loss_pct_sales":2.8,"firm_loan":22.6,"firm_group":"Clean power finance first","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Green loans and green savings for people who already bank","readiness":23.4,"short":"Senegal"},{"country":"Serbia","iso3":"SRB","income_group":"Upper middle income","account":83.2,"unbanked_m":1.0,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":null,"pressure":null,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":15.7,"generator_power_share":1.6,"firm_outages":49.5,"outage_loss_pct_sales":0.9,"firm_loan":53.6,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":null,"readiness":66.5,"short":"Serbia"},{"country":"Sierra Leone","iso3":"SLE","income_group":"Low income","account":38.6,"unbanked_m":3.2,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":32.8,"readiness_group":"Build the rails first","firm_survey_year":2017,"firm_generator":69.5,"generator_power_share":45.9,"firm_outages":71.8,"outage_loss_pct_sales":15.8,"firm_loan":9.0,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":6.5,"short":"Sierra Leone"},{"country":"Singapore","iso3":"SGP","income_group":"High income","account":98.0,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":24.6,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":78.1,"short":"Singapore"},{"country":"Slovak Republic","iso3":"SVK","income_group":"High income","account":92.2,"unbanked_m":0.4,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":39.6,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":6.7,"generator_power_share":8.7,"firm_outages":25.6,"outage_loss_pct_sales":0.6,"firm_loan":34.4,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":70.5,"short":"Slovak Republic"},{"country":"Slovenia","iso3":"SVN","income_group":"High income","account":98.8,"unbanked_m":0.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":34.3,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":16.7,"generator_power_share":1.9,"firm_outages":23.7,"outage_loss_pct_sales":0.4,"firm_loan":64.7,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Back proven green products and scale them out","readiness":71.2,"short":"Slovenia"},{"country":"South Africa","iso3":"ZAF","income_group":"Upper middle income","account":81.1,"unbanked_m":8.8,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Greening opportunity","pressure":83.6,"readiness_group":"Maintain","firm_survey_year":2007,"firm_generator":18.4,"generator_power_share":10.9,"firm_outages":44.9,"outage_loss_pct_sales":1.6,"firm_loan":30.1,"firm_group":"Efficiency and scale","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":32.0,"short":"South Africa"},{"country":"Spain","iso3":"ESP","income_group":"High income","account":98.4,"unbanked_m":0.7,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":21.3,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":81.3,"short":"Spain"},{"country":"Sri Lanka","iso3":"LKA","income_group":"Lower middle income","account":81.7,"unbanked_m":3.1,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Model market","pressure":40.3,"readiness_group":"Maintain","firm_survey_year":2011,"firm_generator":35.1,"generator_power_share":4.8,"firm_outages":76.4,"outage_loss_pct_sales":3.0,"firm_loan":40.4,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Back proven green products and scale them out","readiness":47.1,"short":"Sri Lanka"},{"country":"Sweden","iso3":"SWE","income_group":"High income","account":98.6,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":3.7,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":35.5,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":79.9,"short":"Sweden"},{"country":"Switzerland","iso3":"CHE","income_group":"High income","account":98.4,"unbanked_m":0.1,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":5.6,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":83.1,"short":"Switzerland"},{"country":"Taiwan, China","iso3":"TWN","income_group":"High income","account":95.6,"unbanked_m":0.9,"priority":false,"confident_below":false,"entry_point":null,"quadrant":null,"pressure":null,"readiness_group":null,"firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":null,"readiness":null,"short":"Taiwan, China"},{"country":"Tajikistan","iso3":"TJK","income_group":"Lower middle income","account":54.5,"unbanked_m":3.0,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":78.0,"readiness_group":"Build the rails first","firm_survey_year":2019,"firm_generator":19.3,"generator_power_share":7.1,"firm_outages":32.2,"outage_loss_pct_sales":0.6,"firm_loan":18.0,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":33.1,"short":"Tajikistan"},{"country":"Tanzania","iso3":"TZA","income_group":"Lower middle income","account":59.8,"unbanked_m":15.3,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach early, keep it light","pressure":37.3,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":43.0,"generator_power_share":24.5,"firm_outages":85.8,"outage_loss_pct_sales":15.1,"firm_loan":16.6,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":8.6,"short":"Tanzania"},{"country":"Thailand","iso3":"THA","income_group":"Upper middle income","account":91.8,"unbanked_m":5.0,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Greening opportunity","pressure":67.9,"readiness_group":"Deepen use","firm_survey_year":2016,"firm_generator":0.4,"generator_power_share":20.0,"firm_outages":8.6,"outage_loss_pct_sales":4.1,"firm_loan":15.5,"firm_group":"Open credit, keep it efficient","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":71.6,"short":"Thailand"},{"country":"Togo","iso3":"TGO","income_group":"Low income","account":57.4,"unbanked_m":2.4,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":56.0,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":53.1,"generator_power_share":11.8,"firm_outages":93.8,"outage_loss_pct_sales":3.7,"firm_loan":42.3,"firm_group":"Upgrade power with existing lenders","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":14.4,"short":"Togo"},{"country":"Trinidad and Tobago","iso3":"TTO","income_group":"High income","account":74.6,"unbanked_m":0.3,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Reach with efficiency","pressure":63.4,"readiness_group":"Launch now","firm_survey_year":2010,"firm_generator":19.7,"generator_power_share":1.4,"firm_outages":65.7,"outage_loss_pct_sales":0.4,"firm_loan":53.7,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":60.1,"short":"Trinidad and Tobago"},{"country":"Tunisia","iso3":"TUN","income_group":"Lower middle income","account":37.8,"unbanked_m":5.7,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":64.6,"readiness_group":"Launch now","firm_survey_year":2020,"firm_generator":6.0,"generator_power_share":53.4,"firm_outages":40.2,"outage_loss_pct_sales":0.6,"firm_loan":42.0,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Inclusion capital tied to resource-saving products","readiness":54.7,"short":"Tunisia"},{"country":"Turkiye","iso3":"TUR","income_group":"Upper middle income","account":81.6,"unbanked_m":12.3,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Greening opportunity","pressure":61.2,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":19.6,"generator_power_share":26.8,"firm_outages":28.5,"outage_loss_pct_sales":1.8,"firm_loan":34.8,"firm_group":"Efficiency and scale","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Green loans and green savings for people who already bank","readiness":65.8,"short":"Turkiye"},{"country":"Uganda","iso3":"UGA","income_group":"Low income","account":72.8,"unbanked_m":7.4,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":41.4,"readiness_group":"Build the rails first","firm_survey_year":2013,"firm_generator":52.2,"generator_power_share":17.6,"firm_outages":81.5,"outage_loss_pct_sales":11.2,"firm_loan":9.7,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":6.1,"short":"Uganda"},{"country":"Ukraine","iso3":"UKR","income_group":"Lower middle income","account":87.6,"unbanked_m":4.0,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Greening opportunity","pressure":53.4,"readiness_group":"Deepen use","firm_survey_year":2019,"firm_generator":26.6,"generator_power_share":5.2,"firm_outages":30.1,"outage_loss_pct_sales":0.8,"firm_loan":22.1,"firm_group":"Open credit, keep it efficient","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Green loans and green savings for people who already bank","readiness":60.8,"short":"Ukraine"},{"country":"United Arab Emirates","iso3":"ARE","income_group":"High income","account":73.1,"unbanked_m":2.4,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Reach with efficiency","pressure":91.4,"readiness_group":"Launch now","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Inclusion capital tied to resource-saving products","readiness":86.0,"short":"United Arab Emirates"},{"country":"United Kingdom","iso3":"GBR","income_group":"High income","account":99.3,"unbanked_m":0.4,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":15.7,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":79.5,"short":"United Kingdom"},{"country":"United States","iso3":"USA","income_group":"High income","account":97.0,"unbanked_m":8.2,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Model market","pressure":39.2,"readiness_group":"Deepen use","firm_survey_year":null,"firm_generator":null,"generator_power_share":null,"firm_outages":null,"outage_loss_pct_sales":null,"firm_loan":null,"firm_group":null,"household_offer":null,"firm_offer":null,"investor_lens":"Back proven green products and scale them out","readiness":78.4,"short":"United States"},{"country":"Uruguay","iso3":"URY","income_group":"High income","account":73.8,"unbanked_m":0.7,"priority":false,"confident_below":false,"entry_point":null,"quadrant":"Reach early, keep it light","pressure":19.0,"readiness_group":"Launch now","firm_survey_year":2017,"firm_generator":12.6,"generator_power_share":1.6,"firm_outages":56.6,"outage_loss_pct_sales":0.3,"firm_loan":54.1,"firm_group":"Efficiency and scale","household_offer":null,"firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":"Light, low-energy digital accounts first","readiness":73.0,"short":"Uruguay"},{"country":"Uzbekistan","iso3":"UZB","income_group":"Lower middle income","account":59.7,"unbanked_m":9.9,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":"Reach with efficiency","pressure":85.8,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":14.5,"generator_power_share":14.4,"firm_outages":35.8,"outage_loss_pct_sales":3.0,"firm_loan":22.2,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":69.4,"short":"Uzbekistan"},{"country":"Venezuela, RB","iso3":"VEN","income_group":"Upper middle income","account":87.3,"unbanked_m":2.6,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":null,"pressure":null,"readiness_group":"Deepen use","firm_survey_year":2010,"firm_generator":14.6,"generator_power_share":40.1,"firm_outages":64.6,"outage_loss_pct_sales":8.3,"firm_loan":35.4,"firm_group":"Efficiency and scale","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":null,"readiness":55.0,"short":"Venezuela, RB"},{"country":"Viet Nam","iso3":"VNM","income_group":"Lower middle income","account":70.6,"unbanked_m":22.6,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach with efficiency","pressure":77.6,"readiness_group":"Launch now","firm_survey_year":2015,"firm_generator":25.2,"generator_power_share":1.6,"firm_outages":26.3,"outage_loss_pct_sales":2.2,"firm_loan":40.8,"firm_group":"Efficiency and scale","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Loans for energy-saving machines and lighting","investor_lens":"Inclusion capital tied to resource-saving products","readiness":62.2,"short":"Viet Nam"},{"country":"West Bank and Gaza","iso3":"PSE","income_group":"Lower middle income","account":39.6,"unbanked_m":1.9,"priority":false,"confident_below":false,"entry_point":"Utility bill payments","quadrant":null,"pressure":null,"readiness_group":"Launch now","firm_survey_year":2019,"firm_generator":40.8,"generator_power_share":34.9,"firm_outages":54.5,"outage_loss_pct_sales":7.6,"firm_loan":14.0,"firm_group":"Open credit, keep it efficient","household_offer":"Pay-as-you-go solar or efficient appliances, paid like a bill","firm_offer":"Loans for clean backup power and energy-saving machines","investor_lens":null,"readiness":65.1,"short":"West Bank and Gaza"},{"country":"Zambia","iso3":"ZMB","income_group":"Low income","account":72.7,"unbanked_m":3.3,"priority":false,"confident_below":false,"entry_point":"Small-business credit","quadrant":"Reach with efficiency","pressure":56.7,"readiness_group":"Build the rails first","firm_survey_year":2019,"firm_generator":62.1,"generator_power_share":30.1,"firm_outages":87.1,"outage_loss_pct_sales":18.8,"firm_loan":10.1,"firm_group":"Clean power finance first","household_offer":"Small-business loans that come with an energy and waste check","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Inclusion capital tied to resource-saving products","readiness":6.5,"short":"Zambia"},{"country":"Zimbabwe","iso3":"ZWE","income_group":"Lower middle income","account":49.5,"unbanked_m":4.8,"priority":false,"confident_below":false,"entry_point":"Payments for farm produce","quadrant":"Reach early, keep it light","pressure":47.0,"readiness_group":"Build the rails first","firm_survey_year":2016,"firm_generator":62.3,"generator_power_share":19.3,"firm_outages":76.5,"outage_loss_pct_sales":6.1,"firm_loan":7.8,"firm_group":"Clean power finance first","household_offer":"Credit for climate-smart seeds and water-saving tools, repaid at harvest","firm_offer":"Solar and battery loans to replace generator power","investor_lens":"Light, low-energy digital accounts first","readiness":15.8,"short":"Zimbabwe"}]
+
+// GrinReach core: how a registered business is checked, enriched, screened and matched.
+// No dependencies. The same file runs in the Worker (the real system) and in the browser (the demo),
+// so what a judge sees in the demo is exactly what the server does.
+//
+// What this is: a transparent screening aid for a fintech's green lending desk.
+// What it is not: a credit score or a loan decision. Weights and thresholds below are STARTING RULES set by
+// the author, not validated against repayment data. A pilot should calibrate them (see README).
+
+const RULES_VERSION = 'rf-rules-1'
+const CONSENT_VERSION = 'consent-1'
+
+const SECTORS = {
+  farming: 'Farming',
+  food_processing: 'Food processing',
+  retail_trade: 'Retail and trade',
+  manufacturing: 'Manufacturing',
+  services: 'Services',
+  other: 'Other',
+}
+const NEEDS = {
+  energy_upgrade: 'Cleaner or cheaper power',
+  farm_inputs: 'Farm inputs and water tools',
+  equipment: 'Equipment',
+  working_capital: 'Working capital',
+  none: 'Nothing right now',
+}
+const POWER = { grid: 'Grid electricity', generator: 'Generator', solar: 'Solar', other: 'Other', none: 'No power' }
+const STATUSES = {
+  screened: 'Screened',
+  in_review: 'In review',
+  contacted: 'Contacted',
+  offer_made: 'Offer made',
+  funded: 'Funded',
+  declined: 'Declined',
+  closed: 'Closed',
+}
+// Which stage a business can move to next
+const TRANSITIONS = {
+  screened: ['in_review', 'declined', 'closed'],
+  in_review: ['contacted', 'declined', 'closed'],
+  contacted: ['offer_made', 'declined', 'closed'],
+  offer_made: ['funded', 'declined', 'closed'],
+  funded: ['closed'],
+  declined: ['in_review'],
+  closed: ['in_review'],
+}
+const nextStates = status => TRANSITIONS[status] || []
+
+// ---- the scoring rules: each rule is points out of its group's 100 ----------
+// Three views of the same business, each 0 to 100:
+//   green     does the business use resources in a way a green offer could improve?
+//   access    is it left out of formal finance, in a country where that is common?
+//   readiness could it take on finance now (age, size, contact, a stated need)?
+const WEIGHTS = { green: 0.4, access: 0.3, readiness: 0.3 }
+const TIERS = { priority: 60, standard: 35 } // priority score at or above these
+const MIN_COMPLETENESS = 60 // below this, the record is flagged "needs info"
+const THRESHOLDS = { generatorShare: 50, outagesHigh: 10, outagesSome: 5, exclusionAccountShare: 75, thinFirmCredit: 25, yearsSome: 1, yearsEstablished: 3 }
+
+const RULES = [
+  { group: 'green', id: 'uses_generator', label: 'Runs a generator', points: 30 },
+  { group: 'green', id: 'generator_majority', label: 'Generator gives half or more of its power', points: 20 },
+  { group: 'green', id: 'outages', label: 'Frequent power cuts', points: 15, note: '15 points at 10 or more hours a week, 8 points at 5 or more' },
+  { group: 'green', id: 'buys_fuel', label: 'Spends on fuel every month', points: 15 },
+  { group: 'green', id: 'resource_sector', label: 'Farming or food processing', points: 10 },
+  { group: 'green', id: 'not_on_solar', label: 'Not already on solar', points: 10 },
+  { group: 'access', id: 'no_account', label: 'No account at a bank or on a phone', points: 40 },
+  { group: 'access', id: 'country_exclusion', label: 'Country where under 75 in 100 adults have an account', points: 20 },
+  { group: 'access', id: 'country_priority', label: 'Country on the priority list (confirmed adds a second step)', points: 20, note: '10 points if priority, 10 more if confirmed below what the model expects' },
+  { group: 'access', id: 'thin_firm_credit', label: 'Country where under 25 in 100 firms have a bank loan', points: 20 },
+  { group: 'readiness', id: 'years', label: 'Has been operating', points: 50, note: '25 points at 1 year or more, 50 at 3 years or more' },
+  { group: 'readiness', id: 'has_staff', label: 'Has at least one worker besides the owner', points: 15 },
+  { group: 'readiness', id: 'contactable', label: 'Can be reached', points: 10, note: '10 points with email and phone, 5 with one' },
+  { group: 'readiness', id: 'amount_stated', label: 'Has said how much it needs', points: 15 },
+  { group: 'readiness', id: 'need_stated', label: 'Has a stated need for finance', points: 10 },
+]
+const GROUP_MAX = { green: 100, access: 100, readiness: 100 }
+
+// ---- cleaning and validation -------------------------------------------------
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const text = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max)
+const isBlank = v => v === undefined || v === null || String(v).trim() === ''
+const toBool = v => v === true || ['yes', 'true', 'on', '1', 'y'].includes(String(v).toLowerCase())
+const toNum = v => (isBlank(v) ? null : Number(String(v).replace(/,/g, '')))
+
+// Checks a form submission. Returns { ok, errors: { field: message }, clean }.
+// `countries` is the list from context.json. Nothing here trusts the browser.
+function validate(input, countries) {
+  const f = input && typeof input === 'object' ? input : {}
+  const errors = {}
+  const clean = {}
+  const need = (field, msg) => { errors[field] = msg }
+
+  clean.business_name = text(f.business_name, 120)
+  if (clean.business_name.length < 2) need('business_name', 'Please tell us the name of the business.')
+  clean.contact_name = text(f.contact_name, 120)
+  if (clean.contact_name.length < 2) need('contact_name', 'Please tell us your name.')
+
+  const email = text(f.email, 254).toLowerCase()
+  const phone = text(f.phone, 40).replace(/[^\d+]/g, '')
+  clean.email = email || null
+  clean.phone = phone || null
+  if (email && !EMAIL.test(email)) need('email', 'That email does not look right.')
+  if (phone && !/^\+?\d{7,15}$/.test(phone)) need('phone', 'Phone numbers have 7 to 15 digits.')
+  if (!email && !phone) need('email', 'Please give an email or a phone number so we can reach you.')
+
+  const c = countries.find(x => x.iso3 === String(f.country_iso3 || '').toUpperCase())
+  if (!c) need('country_iso3', 'Please choose the country.')
+  clean.country_iso3 = c ? c.iso3 : null
+
+  clean.sector = String(f.sector || '')
+  if (!SECTORS[clean.sector]) need('sector', 'Please choose what the business does.')
+
+  const range = (field, label, min, max, { integer = false, required = false } = {}) => {
+    const n = toNum(f[field])
+    if (n === null) { if (required) need(field, `Please fill in ${label}.`); clean[field] = null; return }
+    if (!Number.isFinite(n) || n < min || n > max || (integer && !Number.isInteger(n))) { need(field, `${label[0].toUpperCase() + label.slice(1)} must be ${integer ? 'a whole number ' : 'a number '}from ${min} to ${max}.`); clean[field] = null; return }
+    clean[field] = integer ? n : Math.round(n * 10) / 10
+  }
+  range('employees', 'the number of people working there', 0, 500, { integer: true, required: true })
+  range('years_operating', 'how many years it has operated', 0, 80, { required: true })
+
+  if (isBlank(f.has_account)) need('has_account', 'Please say whether you have an account.')
+  clean.has_account = toBool(f.has_account)
+
+  const srcs = (Array.isArray(f.power_sources) ? f.power_sources : isBlank(f.power_sources) ? [] : [f.power_sources]).map(String)
+  clean.power_sources = [...new Set(srcs.filter(s => POWER[s]))]
+  if (!clean.power_sources.length) need('power_sources', 'Please choose at least one way the business gets power.')
+  if (clean.power_sources.includes('none') && clean.power_sources.length > 1) need('power_sources', '"No power" cannot go with other choices.')
+  const gen = clean.power_sources.includes('generator')
+
+  range('generator_share', 'the share of power from the generator', 0, 100, { integer: true })
+  if (!gen) clean.generator_share = null
+  range('outage_hours_week', 'hours without power in a week', 0, 168)
+  range('monthly_fuel_litres', 'litres of fuel a month', 0, 1000000)
+  range('monthly_energy_spend', 'monthly spend on fuel and power', 0, 1e12)
+  const cur = text(f.currency, 3).toUpperCase()
+  if (clean.monthly_energy_spend !== null || !isBlank(f.amount_requested)) {
+    if (!/^[A-Z]{3}$/.test(cur)) need('currency', 'Please give the currency as three letters, for example NGN.')
+  }
+  clean.currency = /^[A-Z]{3}$/.test(cur) ? cur : null
+
+  clean.finance_need = String(f.finance_need || '')
+  if (!NEEDS[clean.finance_need]) need('finance_need', 'Please choose what finance you would use.')
+  range('amount_requested', 'the amount you need', 0, 1e12)
+
+  if (!toBool(f.consent)) need('consent', 'We can only save your details if you agree.')
+  clean.consent = toBool(f.consent)
+
+  return { ok: Object.keys(errors).length === 0, errors, clean }
+}
+
+// ---- screening --------------------------------------------------------------
+const OFFERS = {
+  solar: 'Solar and battery loan to replace generator power',
+  backup: 'Loan for clean backup power and energy-saving machines',
+  farm: 'Credit for climate-smart inputs and water-saving tools, repaid at harvest',
+  equipment: 'Loan for energy-saving equipment',
+  account: 'Open an account first, then review green options',
+}
+
+// Turns a clean record plus its country's row into scores, a tier, an offer and the reasons.
+function screen(b, ctx) {
+  const T = THRESHOLDS
+  const gen = b.power_sources.includes('generator')
+  const solar = b.power_sources.includes('solar')
+  const buysFuel = (b.monthly_fuel_litres ?? 0) > 0 || (b.monthly_energy_spend ?? 0) > 0
+  const resource = b.sector === 'farming' || b.sector === 'food_processing'
+  const out = b.outage_hours_week ?? 0
+  const missing = []
+  if (gen && b.generator_share === null) missing.push('generator_share')
+  if (b.outage_hours_week === null) missing.push('outage_hours_week')
+  if (b.monthly_fuel_litres === null && b.monthly_energy_spend === null) missing.push('monthly_fuel_litres')
+  if (b.amount_requested === null) missing.push('amount_requested')
+  if (!b.phone) missing.push('phone')
+  const applicable = 4 + (gen ? 1 : 0) + 0 // outage, fuel or spend, amount, phone, (generator share)
+  const completeness = Math.round(((applicable - missing.length) / applicable) * 100)
+
+  const hit = {}
+  const pts = {}
+  const set = (id, points, note) => { pts[id] = points; hit[id] = { points, note } }
+  // green
+  set('uses_generator', gen ? 30 : 0, gen ? 'Reports a generator' : 'No generator reported')
+  set('generator_majority', gen && b.generator_share !== null && b.generator_share >= T.generatorShare ? 20 : 0,
+    !gen ? 'No generator' : b.generator_share === null ? 'Share of power from the generator not answered' : `Generator gives ${b.generator_share} in 100 of its power`)
+  set('outages', out >= T.outagesHigh ? 15 : out >= T.outagesSome ? 8 : 0,
+    b.outage_hours_week === null ? 'Power cuts not answered' : `${out} hours a week without power`)
+  set('buys_fuel', buysFuel ? 15 : 0, buysFuel ? 'Spends on fuel or power each month' : 'No monthly fuel spend reported')
+  set('resource_sector', resource ? 10 : 0, SECTORS[b.sector])
+  set('not_on_solar', solar ? 0 : 10, solar ? 'Already uses solar' : 'Not on solar yet')
+  // access
+  set('no_account', b.has_account ? 0 : 40, b.has_account ? 'Has an account' : 'No account')
+  set('country_exclusion', ctx.account !== null && ctx.account < T.exclusionAccountShare ? 20 : 0, `${Math.round(ctx.account)} in 100 adults in ${ctx.short} have an account`)
+  set('country_priority', (ctx.priority ? 10 : 0) + (ctx.confident_below ? 10 : 0), ctx.confident_below ? 'Confirmed priority country' : ctx.priority ? 'Priority watch-list country' : 'Not a priority country')
+  const loan = ctx.firm_loan
+  set('thin_firm_credit', loan !== null && loan !== undefined && loan < T.thinFirmCredit ? 20 : 0,
+    loan === null || loan === undefined ? 'No firm survey for this country' : `${Math.round(loan)} in 100 firms in ${ctx.short} have a bank loan (survey ${ctx.firm_survey_year})`)
+  // readiness
+  const yrs = b.years_operating
+  set('years', yrs >= T.yearsEstablished ? 50 : yrs >= T.yearsSome ? 25 : 0, `${yrs} years operating`)
+  set('has_staff', b.employees >= 1 ? 15 : 0, `${b.employees} people working`)
+  set('contactable', b.email && b.phone ? 10 : 5, b.email && b.phone ? 'Email and phone' : 'One way to reach them')
+  set('amount_stated', b.amount_requested !== null ? 15 : 0, b.amount_requested !== null ? 'Amount given' : 'Amount not given')
+  set('need_stated', b.finance_need !== 'none' ? 10 : 0, NEEDS[b.finance_need])
+
+  const explanation = RULES.map(r => ({ group: r.group, id: r.id, label: r.label, max: r.points, points: pts[r.id], note: hit[r.id].note }))
+  const total = g => explanation.filter(e => e.group === g).reduce((a, e) => a + e.points, 0)
+  const scores = { green: total('green'), access: total('access'), readiness: total('readiness') }
+  const priority = Math.round(WEIGHTS.green * scores.green + WEIGHTS.access * scores.access + WEIGHTS.readiness * scores.readiness)
+  const tier = priority >= TIERS.priority ? 'priority' : priority >= TIERS.standard ? 'standard' : 'low'
+
+  // offer matching: plain rules, first match wins
+  let offer, why
+  if (b.finance_need === 'energy_upgrade' || (gen && (b.generator_share >= T.generatorShare || out >= T.outagesHigh))) {
+    offer = OFFERS.solar; why = 'Runs on a generator or asks for cleaner power'
+  } else if (resource || b.finance_need === 'farm_inputs') {
+    offer = OFFERS.farm; why = 'Farming or food business, or asks for farm inputs'
+  } else if (gen) {
+    offer = OFFERS.backup; why = 'Uses a generator'
+  } else if (b.finance_need === 'equipment') {
+    offer = OFFERS.equipment; why = 'Asks for equipment'
+  } else {
+    offer = OFFERS.account; why = 'No clear resource-saving need yet'
+  }
+  const annual = b.monthly_energy_spend !== null ? Math.round(b.monthly_energy_spend * 12) : null
+  return {
+    rules_version: RULES_VERSION,
+    scores, priority_score: priority, tier,
+    needs_info: completeness < MIN_COMPLETENESS, completeness, missing,
+    offer, offer_why: why,
+    country_offer: ctx.firm_offer || ctx.household_offer || null,
+    country: { short: ctx.short, account: ctx.account, readiness_group: ctx.readiness_group, quadrant: ctx.quadrant, firm_group: ctx.firm_group },
+    baseline: {
+      monthly_fuel_litres: b.monthly_fuel_litres, annual_fuel_litres: b.monthly_fuel_litres !== null ? Math.round(b.monthly_fuel_litres * 12) : null,
+      annual_energy_spend: annual, currency: b.currency,
+    },
+    explanation,
+    note: 'Screening aid only. Not a credit decision: a lender must run its own checks.',
+  }
+}
+
+// One call from raw form data to a record ready to save. Returns { ok:false, errors } or { ok:true, record }.
+function process(input, countries) {
+  const v = validate(input, countries)
+  if (!v.ok) return { ok: false, errors: v.errors }
+  const ctx = countries.find(c => c.iso3 === v.clean.country_iso3)
+  const s = screen(v.clean, ctx)
+  return { ok: true, record: { ...v.clean, screening: s, green_score: s.scores.green, access_score: s.scores.access, readiness_score: s.scores.readiness,
+    priority_score: s.priority_score, tier: s.tier, needs_info: s.needs_info, completeness: s.completeness, offer: s.offer, rules_version: RULES_VERSION } }
+}
+
+const dedupeKey = b => `${(b.email || b.phone || '').toLowerCase()}|${b.business_name.toLowerCase()}`
+
+// ---- summaries for the admin overview ---------------------------------------
+function summarise(rows) {
+  const count = (key, f = r => r[key]) => { const m = {}; rows.forEach(r => { const k = f(r); if (k !== null && k !== undefined) m[k] = (m[k] || 0) + 1 }); return m }
+  const gen = rows.filter(r => (r.power_sources || []).includes('generator'))
+  const sumLitres = rows.reduce((a, r) => a + (Number(r.monthly_fuel_litres) || 0), 0)
+  const withFuel = rows.filter(r => r.monthly_fuel_litres !== null && r.monthly_fuel_litres !== undefined).length
+  const avg = k => rows.length ? Math.round(rows.reduce((a, r) => a + (Number(r[k]) || 0), 0) / rows.length) : 0
+  return {
+    total: rows.length,
+    by_status: count('status'), by_tier: count('tier'), by_country: count('country_iso3'), by_offer: count('offer'), by_sector: count('sector'),
+    with_generator: gen.length,
+    no_account: rows.filter(r => !r.has_account).length,
+    needs_info: rows.filter(r => r.needs_info).length,
+    priority: rows.filter(r => r.tier === 'priority').length,
+    baseline_monthly_litres: Math.round(sumLitres), baseline_reporting: withFuel,
+    avg_priority: avg('priority_score'), avg_completeness: avg('completeness'),
+    funded: rows.filter(r => r.status === 'funded').length,
+  }
+}
+
+// CSV for the admin export. Cells that start with = + - @ are prefixed so a spreadsheet will not run them.
+const COLS = ['reference', 'created_at', 'status', 'tier', 'priority_score', 'green_score', 'access_score', 'readiness_score', 'business_name', 'contact_name', 'email', 'phone', 'country_iso3', 'sector', 'employees', 'years_operating', 'has_account', 'power_sources', 'generator_share', 'outage_hours_week', 'monthly_fuel_litres', 'monthly_energy_spend', 'currency', 'finance_need', 'amount_requested', 'offer', 'completeness', 'needs_info', 'is_demo']
+function toCsv(rows) {
+  const cell = v => {
+    let s = Array.isArray(v) ? v.join('; ') : v === null || v === undefined ? '' : String(v)
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s
+  }
+  return [COLS.join(','), ...rows.map(r => COLS.map(c => cell(r[c])).join(','))].join('\n')
+}
+
+// Synthetic demo businesses. Every record is made up by a seeded random generator and labelled DEMO:
+// names start with "DEMO", emails use example.com (a reserved domain), and nothing here describes a real person or firm.
+// The numbers are invented inputs to show the pipeline working, not findings.
+
+function mulberry32(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+const DEMO_COUNTRIES = ['NGA', 'PAK', 'EGY', 'NER', 'MDG', 'KEN', 'BGD', 'IND', 'DZA', 'IDN', 'GHA', 'IRQ', 'BRA', 'TUR', 'ZAF', 'POL', 'THA', 'MYS', 'CHL', 'TZA']
+const CURRENCY = { NGA: 'NGN', PAK: 'PKR', EGY: 'EGP', NER: 'XOF', MDG: 'MGA', KEN: 'KES', BGD: 'BDT', IND: 'INR', DZA: 'DZD', IDN: 'IDR', GHA: 'GHS', IRQ: 'IQD', BRA: 'BRL', TUR: 'TRY', ZAF: 'ZAR', POL: 'PLN', THA: 'THB', MYS: 'MYR', CHL: 'CLP', TZA: 'TZS' }
+const KINDS = {
+  farming: ['Maize farm', 'Rice growers', 'Poultry farm', 'Vegetable growers'],
+  food_processing: ['Cassava mill', 'Fish smokehouse', 'Bakery', 'Oil press'],
+  retail_trade: ['Provisions shop', 'Phone and solar kiosk', 'Hardware store'],
+  manufacturing: ['Tailoring workshop', 'Block moulding', 'Furniture workshop'],
+  services: ['Cold room hire', 'Print shop', 'Salon'],
+  other: ['Cooperative'],
+}
+
+// n synthetic form submissions, the same every time for the same seed
+function demoInputs(n = 40, seed = 2026) {
+  const rnd = mulberry32(seed)
+  const pick = a => a[Math.floor(rnd() * a.length)]
+  const sectors = Object.keys(SECTORS)
+  const out = []
+  for (let i = 1; i <= n; i++) {
+    const sector = pick(sectors)
+    const iso = pick(DEMO_COUNTRIES)
+    const gen = rnd() < 0.5
+    const solar = rnd() < 0.22
+    const grid = rnd() < 0.7
+    const power = [...(grid ? ['grid'] : []), ...(gen ? ['generator'] : []), ...(solar ? ['solar'] : [])]
+    if (!power.length) power.push('none')
+    const fuel = gen ? Math.round(40 + rnd() * 420) : null
+    const full = rnd() < 0.7
+    out.push({
+      business_name: `DEMO ${pick(KINDS[sector])} ${String(i).padStart(2, '0')}`,
+      contact_name: `Demo Contact ${i}`,
+      email: `demo.contact.${i}@example.com`,
+      phone: rnd() < 0.6 ? `+000${String(1000000 + Math.floor(rnd() * 8999999))}` : '',
+      country_iso3: iso, sector,
+      employees: Math.floor(rnd() * 25),
+      years_operating: Math.round(rnd() * 120) / 10,
+      has_account: rnd() < 0.45,
+      power_sources: power,
+      generator_share: gen && full ? Math.round(20 + rnd() * 75) : '',
+      outage_hours_week: full ? Math.round(rnd() * 28) : '',
+      monthly_fuel_litres: full && fuel ? fuel : '',
+      monthly_energy_spend: full && fuel ? fuel * Math.round(500 + rnd() * 700) : '',
+      currency: CURRENCY[iso],
+      finance_need: pick(['energy_upgrade', 'farm_inputs', 'equipment', 'working_capital', 'working_capital', 'none']),
+      amount_requested: rnd() < 0.75 ? Math.round(1 + rnd() * 40) * 100000 : '',
+      consent: true,
+    })
+  }
+  return out
+}
+
+// The pilot calculation: what changed between the fuel use a business reported at registration (the baseline)
+// and what it reports after a resource-saving offer (the follow-up). All figures are per month.
+// One small pure function, used by the story page lab, the operations desk and the Worker, so they always agree.
+//
+// Carbon: litres of fuel saved times a published emission factor for diesel. About 2.68 kg of CO2 per litre is a commonly
+// cited figure; it must be cited from its source and confirmed for the fuel in use before any result is reported.
+// The estimate is only as good as the litres, which are reported by the business unless checked against a bill or meter.
+const EMISSION_KG_PER_LITRE = 2.68
+
+const num = v => (v === '' || v === null || v === undefined || Number.isNaN(Number(v)) ? null : Number(v))
+const round = (x, d = 0) => { const k = 10 ** d; return Math.round((x + Number.EPSILON) * k) / k }
+
+function pilotResult(base = {}, after = {}) {
+  const bf = num(base.fuel), af = num(after.fuel), bs = num(base.spend), as = num(after.spend), bo = num(base.outage), ao = num(after.outage)
+  const out = { complete: false, verified: !!after.verified, litres_saved: null, litres_pct: null, spend_saved: null, spend_pct: null, outage_change: null, co2_kg_month: null, co2_kg_year: null }
+  if (bf !== null && af !== null && bf >= 0 && af >= 0) {
+    out.complete = true
+    out.litres_saved = round(bf - af, 1)
+    out.litres_pct = bf > 0 ? round((bf - af) / bf * 100) : null
+    out.co2_kg_month = round((bf - af) * EMISSION_KG_PER_LITRE)
+    out.co2_kg_year = round((bf - af) * EMISSION_KG_PER_LITRE * 12)
+  }
+  if (bs !== null && as !== null && bs >= 0 && as >= 0) {
+    out.spend_saved = round(bs - as)
+    out.spend_pct = bs > 0 ? round((bs - as) / bs * 100) : null
+  }
+  if (bo !== null && ao !== null) out.outage_change = round(ao - bo, 1)
+  out.basis = out.verified ? 'Checked against a bill or meter' : 'Reported by the business, not checked'
+  return out
+}
+
+// ---- the follow-up a person in the operations desk records after an offer was taken up ----
+const clean = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim()
+function validateFollowup(input = {}) {
+  const errors = {}
+  const months = Number(input.months)
+  if (!Number.isInteger(months) || months < 1 || months > 60) errors.months = 'Months after the baseline must be a whole number from 1 to 60.'
+  const fuel = num(input.fuel)
+  if (fuel === null || fuel < 0 || fuel > 1e6) errors.fuel = 'Fuel used now, in litres a month, is required and cannot be negative.'
+  const spend = num(input.spend)
+  if (input.spend !== undefined && input.spend !== null && input.spend !== '' && (spend === null || spend < 0 || spend > 1e12)) errors.spend = 'Energy spend must be a number of zero or more.'
+  const outage = num(input.outage)
+  if (input.outage !== undefined && input.outage !== null && input.outage !== '' && (outage === null || outage < 0 || outage > 168)) errors.outage = 'Hours without power a week must be between 0 and 168.'
+  const note = clean(input.note).slice(0, 2000)
+  if (Object.keys(errors).length) return { ok: false, errors }
+  return { ok: true, value: { months, monthly_fuel_litres: fuel, monthly_energy_spend: spend, outage_hours_week: outage, adopted_offer: !!input.adopted, verified: !!input.verified, note: note || null } }
+}
+
+// Result of one follow-up against the baseline the business gave at registration
+function followupResult(business, f) {
+  return pilotResult({ fuel: business.monthly_fuel_litres, spend: business.monthly_energy_spend, outage: business.outage_hours_week },
+    { fuel: f.monthly_fuel_litres, spend: f.monthly_energy_spend, outage: f.outage_hours_week, verified: f.verified })
+}
+
+// Totals across the businesses that have been followed up (latest follow-up for each). Checked and reported figures are kept apart.
+function summarisePilot(businesses = [], followups = []) {
+  const by = new Map(businesses.map(b => [b.id, b]))
+  const latest = new Map()
+  for (const f of followups) {
+    const cur = latest.get(f.business_id)
+    if (by.has(f.business_id) && (!cur || String(f.created_at) > String(cur.created_at))) latest.set(f.business_id, f)
+  }
+  const s = { followed_up: 0, adopted: 0, checked: 0, litres_saved_month: 0, litres_saved_month_checked: 0, co2_kg_year: 0, co2_kg_year_checked: 0 }
+  for (const [id, f] of latest) {
+    const r = followupResult(by.get(id), f)
+    if (!r.complete) continue
+    s.followed_up++; if (f.adopted_offer) s.adopted++
+    s.litres_saved_month += r.litres_saved; s.co2_kg_year += r.co2_kg_year
+    if (f.verified) { s.checked++; s.litres_saved_month_checked += r.litres_saved; s.co2_kg_year_checked += r.co2_kg_year }
+  }
+  for (const k of ['litres_saved_month', 'litres_saved_month_checked']) s[k] = round(s[k], 1)
+  return s
+}
+
+return { CONSENT_VERSION, COUNTRIES, EMISSION_KG_PER_LITRE, GROUP_MAX, MIN_COMPLETENESS, NEEDS, POWER, RULES, RULES_VERSION, SECTORS, STATUSES, THRESHOLDS, TIERS, TRANSITIONS, WEIGHTS, dedupeKey, demoInputs, followupResult, nextStates, pilotResult, process, screen, summarise, summarisePilot, toCsv, validate, validateFollowup }
+})()
+const { validate, process, dedupeKey, summarise, toCsv, nextStates, demoInputs, COUNTRIES, SECTORS, NEEDS, POWER, STATUSES, RULES, WEIGHTS, TIERS, THRESHOLDS, RULES_VERSION, MIN_COMPLETENESS, CONSENT_VERSION, EMISSION_KG_PER_LITRE, pilotResult, validateFollowup, followupResult, summarisePilot } = RF
+
+</script>
+<script>
+(function () {
+  var CFG = /*RF_CONFIG*/ {}
+  var params = new URLSearchParams(location.search)
+  var $ = function (s, r) { return (r || document).querySelector(s) }
+  // Safe DOM builder: text only ever goes in as text, never as markup
+  function h(tag, attrs) {
+    var e = document.createElement(tag)
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === 'class') e.className = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] !== false && attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]) })
+    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c === null || c === undefined || c === false) continue; e.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c) }
+    return e
+  }
+  var nf = new Intl.NumberFormat('en')
+  var n0 = function (v) { return nf.format(Math.round(v)) }
+  var date = function (iso) { try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) } catch (e) { return '' } }
+  var dtime = function (iso) { try { return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) } catch (e) { return '' } }
+  var CSHORT = {}; COUNTRIES.forEach(function (c) { CSHORT[c.iso3] = c.short })
+  var STATUS_CHIP = { screened: 'chip', in_review: 'chip w', contacted: 'chip w', offer_made: 'chip o', funded: 'chip y', declined: 'chip', closed: 'chip' }
+  var TIER_LABEL = { priority: 'Priority', standard: 'Standard', low: 'Low' }
+  var TIER_CHIP = { priority: 'chip y', standard: 'chip w', low: 'chip' }
+  var statusChip = function (s) { return h('span', { class: STATUS_CHIP[s] || 'chip', text: STATUSES[s] || s }) }
+  var tierChip = function (t) { return h('span', { class: TIER_CHIP[t] || 'chip', text: TIER_LABEL[t] || t }) }
+
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true }, 3200) }
+
+  /* ---------------- data layers: the live server, and the in-browser demo ---------------- */
+  var API = null, MODE = null, USER = null
+  function rulesInfo() { return { version: RULES_VERSION, weights: WEIGHTS, tiers: TIERS, thresholds: THRESHOLDS, min_completeness: MIN_COMPLETENESS, rules: RULES } }
+
+  var Live = {
+    token: null,
+    call: function (path, opt) {
+      opt = opt || {}
+      var init = { method: opt.method || 'GET', headers: { authorization: 'Bearer ' + Live.token } }
+      if (opt.body) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(opt.body) }
+      return fetch(path, init).then(function (res) {
+        if (res.status === 401) { signOut('Your session ended. Please sign in again.'); throw new Error('signed out') }
+        if (opt.raw) return res
+        return res.json().catch(function () { return {} }).then(function (j) { if (!res.ok) { var e = new Error(j.error || 'Something went wrong'); e.setup = j.setup_needed; e.errors = j.errors; throw e } return j })
+      })
+    },
+    overview: function () { return Live.call('/api/rf/admin/overview') },
+    list: function () { return Live.call('/api/rf/admin/businesses') },
+    detail: function (id) { return Live.call('/api/rf/admin/business?id=' + encodeURIComponent(id)) },
+    status: function (id, status, note) { return Live.call('/api/rf/admin/status', { method: 'POST', body: { id: id, status: status, note: note } }) },
+    followup: function (id, f) { return Live.call('/api/rf/admin/followup', { method: 'POST', body: Object.assign({ id: id }, f) }) },
+    note: function (id, note) { return Live.call('/api/rf/admin/note', { method: 'POST', body: { id: id, note: note } }) },
+    rescreen: function (id) { return Live.call('/api/rf/admin/rescreen', { method: 'POST', body: id ? { id: id } : {} }) },
+    remove: function (id, reason) { return Live.call('/api/rf/admin/delete', { method: 'POST', body: { id: id, reason: reason } }) },
+    demo: function (action) { return Live.call('/api/rf/admin/demo', { method: 'POST', body: { action: action } }) },
+    exportCsv: function () { return Live.call('/api/rf/admin/export', { raw: true }).then(function (r) { return r.text() }) },
+  }
+
+  var Demo = (function () {
+    var KEY = 'rf-demo-state', ADDED = 'rf-demo-added'
+    var seedStatus = ['screened', 'screened', 'in_review', 'contacted', 'offer_made', 'funded', 'declined', 'screened', 'in_review', 'closed']
+    var path = { in_review: ['in_review'], contacted: ['in_review', 'contacted'], offer_made: ['in_review', 'contacted', 'offer_made'], funded: ['in_review', 'contacted', 'offer_made', 'funded'], declined: ['in_review', 'declined'], closed: ['closed'], screened: [] }
+    var rows = [], events = {}, saved = { status: {}, notes: {}, deleted: [], followups: {} }
+    function load() { var raw = null; try { raw = JSON.parse(localStorage.getItem(KEY)) } catch (e) {} saved = raw || { status: {}, notes: {}, deleted: [], followups: {} }; saved.followups = saved.followups || {}; saved.status = saved.status || {}; saved.notes = saved.notes || {}; saved.deleted = saved.deleted || [] }
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch (e) {} }
+    function mk(input, i, ref, source, when) {
+      var r = process(input, COUNTRIES); if (!r.ok) return null
+      var row = Object.assign({}, r.record, { id: ref.toLowerCase(), reference: ref, created_at: when, updated_at: when, is_demo: true, source: source, status: 'screened', consent_at: when, consent_version: CONSENT_VERSION })
+      return row
+    }
+    function build() {
+      rows = []; events = {}; load()
+      var base = Date.parse('2026-11-02T08:00:00Z')
+      demoInputs(40).forEach(function (inp, i) {
+        var when = new Date(base + i * 17 * 3600 * 1000).toISOString()
+        var row = mk(inp, i, 'RF-D' + String(1000 + i), 'demo', when); if (!row) return
+        var st = seedStatus[i % seedStatus.length]
+        var ev = [{ kind: 'registered', actor: 'registration form', created_at: when }, { kind: 'screened', actor: 'pipeline', to_status: 'screened', created_at: when, note: 'Rules ' + RULES_VERSION + ': priority ' + row.priority_score + ', ' + row.tier }]
+        var prev = 'screened'
+        path[st].forEach(function (s, k) { ev.push({ kind: 'status', actor: 'demo admin', from_status: prev, to_status: s, created_at: new Date(Date.parse(when) + (k + 1) * 26 * 3600 * 1000).toISOString() }); prev = s })
+        row.status = st; rows.push(row); events[row.id] = ev
+      })
+      var added = []; try { added = JSON.parse(localStorage.getItem(ADDED) || '[]') } catch (e) {}
+      added.forEach(function (a, i) {
+        var row = mk(a.input, i, 'RF-T' + String(1000 + i), 'form', a.at); if (!row) return
+        row.is_demo = true; rows.push(row)
+        events[row.id] = [{ kind: 'registered', actor: 'demo form (this browser)', created_at: a.at }, { kind: 'screened', actor: 'pipeline', to_status: 'screened', created_at: a.at, note: 'Rules ' + RULES_VERSION + ': priority ' + row.priority_score + ', ' + row.tier }]
+      })
+      rows = rows.filter(function (r) { return saved.deleted.indexOf(r.id) < 0 })
+      rows.forEach(function (r) {
+        if (saved.status[r.id]) { var s = saved.status[r.id]; s.forEach(function (m) { events[r.id].push(m) }); r.status = s.length ? s[s.length - 1].to_status : r.status }
+        ;(saved.notes[r.id] || []).forEach(function (m) { events[r.id].push(m) })
+        events[r.id].sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1 })
+      })
+      rows.sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1 })
+    }
+    function light(r) { var o = Object.assign({}, r); delete o.screening; return o }
+    function find(id) { return rows.filter(function (r) { return r.id === id })[0] }
+    build()
+    return {
+      overview: function () { var all = []; rows.forEach(function (r) { (saved.followups[r.id] || []).forEach(function (f) { all.push(f) }) }); return Promise.resolve({ summary: summarise(rows), pilot: summarisePilot(rows, all), rules: rulesInfo() }) },
+      list: function () { return Promise.resolve({ rows: rows.map(light), countries: COUNTRIES.map(function (c) { return { iso3: c.iso3, short: c.short } }) }) },
+      detail: function (id) { var r = find(id); if (!r) return Promise.reject(new Error('Not found')); return Promise.resolve({ business: r, events: events[id], followups: (saved.followups[id] || []).map(function (f) { return Object.assign({}, f, { result: followupResult(r, f) }) }), country: COUNTRIES.filter(function (c) { return c.iso3 === r.country_iso3 })[0] || null, next: nextStates(r.status) }) },
+      status: function (id, status, note) {
+        var r = find(id); if (!r) return Promise.reject(new Error('Not found'))
+        if (nextStates(r.status).indexOf(status) < 0) return Promise.reject(new Error('A business that is "' + STATUSES[r.status] + '" cannot move to "' + STATUSES[status] + '".'))
+        var m = { kind: 'status', actor: 'you (demo)', from_status: r.status, to_status: status, note: (note || '').trim().slice(0, 2000) || null, created_at: new Date().toISOString() }
+        saved.status[id] = (saved.status[id] || []).concat([m]); persist(); build(); return Promise.resolve({ ok: true })
+      },
+      followup: function (id, f) {
+        var r = find(id); if (!r) return Promise.reject(new Error('Not found'))
+        var v = validateFollowup(f); if (!v.ok) { var e = new Error('Check the highlighted answers.'); e.errors = v.errors; return Promise.reject(e) }
+        var rec = { id: 'f' + Date.now(), business_id: id, created_at: new Date().toISOString(), created_by: 'you (demo)', months_after: v.value.months, monthly_fuel_litres: v.value.monthly_fuel_litres, monthly_energy_spend: v.value.monthly_energy_spend, outage_hours_week: v.value.outage_hours_week, adopted_offer: v.value.adopted_offer, verified: v.value.verified, note: v.value.note }
+        saved.followups[id] = (saved.followups[id] || []).concat([rec])
+        var res = followupResult(r, rec)
+        saved.notes[id] = (saved.notes[id] || []).concat([{ kind: 'followup', actor: 'you (demo)', note: 'After ' + rec.months_after + ' month' + (rec.months_after === 1 ? '' : 's') + ': ' + rec.monthly_fuel_litres + ' litres of fuel a month (' + res.basis.toLowerCase() + ')', created_at: rec.created_at }])
+        persist(); build(); return Promise.resolve({ ok: true, followup: Object.assign({}, rec, { result: res }) })
+      },
+      note: function (id, note) { note = (note || '').trim().slice(0, 2000); if (!note) return Promise.reject(new Error('Write a note first.')); saved.notes[id] = (saved.notes[id] || []).concat([{ kind: 'note', actor: 'you (demo)', note: note, created_at: new Date().toISOString() }]); persist(); build(); return Promise.resolve({ ok: true }) },
+      rescreen: function () { return Promise.resolve({ ok: true, rescreened: rows.length }) },
+      remove: function (id) { saved.deleted.push(id); persist(); build(); return Promise.resolve({ ok: true }) },
+      reset: function () { try { localStorage.removeItem(KEY); localStorage.removeItem(ADDED) } catch (e) {} build() },
+      exportCsv: function () { return Promise.resolve(toCsv(rows)) },
+    }
+  })()
+
+  /* ---------------- sign-in and mode ---------------- */
+  function findSession() {
+    try {
+      var t = sessionStorage.getItem('rf-admin-token'), exp = Number(sessionStorage.getItem('rf-admin-exp') || 0)
+      if (t && exp > Date.now() / 1000 + 30) return { token: t, email: sessionStorage.getItem('rf-admin-email') || 'admin' }
+      // reuse the sign-in from thesomidee.com/admin if it is still valid
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i)
+        if (/^sb-.+-auth-token$/.test(k)) { var s = JSON.parse(localStorage.getItem(k)); if (s && s.access_token && s.expires_at > Date.now() / 1000 + 30) return { token: s.access_token, email: (s.user && s.user.email) || 'admin' } }
+      }
+    } catch (e) {}
+    return null
+  }
+  function signOut(msg) {
+    try { sessionStorage.removeItem('rf-admin-token'); sessionStorage.removeItem('rf-admin-exp'); sessionStorage.removeItem('rf-admin-email') } catch (e) {}
+    Live.token = null; showGate(msg)
+  }
+  $('#login').addEventListener('submit', function (e) {
+    e.preventDefault()
+    var email = $('#email').value.trim(), pw = $('#pw').value, err = $('#login-err'), btn = $('#login-btn')
+    err.textContent = ''
+    if (!CFG.url || !CFG.key) { err.textContent = 'Sign-in is not set up on this copy of the page.'; return }
+    if (!email || !pw) { err.textContent = 'Enter your email and password.'; return }
+    btn.disabled = true; btn.textContent = 'Signing in...'
+    fetch(CFG.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: CFG.key, 'content-type': 'application/json' }, body: JSON.stringify({ email: email, password: pw }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j } }) })
+      .then(function (r) {
+        btn.disabled = false; btn.textContent = 'Sign in'
+        if (!r.ok || !r.j.access_token) { err.textContent = 'That email and password did not work.'; return }
+        try { sessionStorage.setItem('rf-admin-token', r.j.access_token); sessionStorage.setItem('rf-admin-exp', String(Math.floor(Date.now() / 1000) + (r.j.expires_in || 3600))); sessionStorage.setItem('rf-admin-email', email) } catch (e) {}
+        $('#pw').value = ''; Live.token = r.j.access_token; start('live', email)
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Sign in'; err.textContent = 'Could not reach the sign-in service.' })
+  })
+  function showGate(msg) {
+    $('#gate').hidden = false; $('#app').hidden = true; $('#tabs').hidden = true; $('#who').textContent = ''
+    $('#login-err').textContent = msg || ''
+    document.title = 'Operations | GrinReach'
+  }
+
+  /* ---------------- shell ---------------- */
+  var VIEWS = [['overview', 'Overview'], ['businesses', 'Businesses'], ['how', 'How it works'], ['rules', 'Scoring rules']]
+  var view = 'overview', filters = { q: '', status: '', tier: '', country: '', needs: false, sort: 'new' }
+  function start(mode, email) {
+    MODE = mode; API = mode === 'demo' ? Demo : Live; USER = email
+    $('#gate').hidden = true; $('#app').hidden = false
+    var tabs = $('#tabs'); tabs.hidden = false; tabs.textContent = ''
+    VIEWS.forEach(function (v) { tabs.appendChild(h('button', { type: 'button', 'data-v': v[0], onclick: function () { go(v[0]) }, text: v[1] })) })
+    var who = $('#who'); who.textContent = ''
+    if (mode === 'demo') { who.appendChild(h('span', { class: 'chip y', text: 'Demo data' })); who.appendChild(h('a', { class: 'link', href: location.pathname, text: 'Sign in' })) }
+    else { who.appendChild(h('span', { class: 'chip', text: 'Live' })); who.appendChild(h('span', { class: 'muted', text: email })); who.appendChild(h('button', { class: 'link', type: 'button', text: 'Sign out', onclick: function () { signOut() } })) }
+    var v = (location.hash || '').replace('#', ''); go(VIEWS.some(function (x) { return x[0] === v }) ? v : 'overview')
+  }
+  function go(v) {
+    view = v; try { history.replaceState(null, '', (MODE === 'demo' ? '?demo=1' : location.pathname) + '#' + v) } catch (e) {}
+    Array.prototype.forEach.call($('#tabs').children, function (b) { if (b.getAttribute('data-v') === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current') })
+    var app = $('#app'); app.textContent = ''
+    var page = h('div', { class: 'page' }); app.appendChild(page)
+    var render = { overview: vOverview, businesses: vBusinesses, how: vHow, rules: vRules }[v]
+    document.title = VIEWS.filter(function (x) { return x[0] === v })[0][1] + ' | Operations | GrinReach'
+    render(page)
+    window.scrollTo(0, 0)
+  }
+  function fail(page, e) {
+    page.textContent = ''
+    var box = h('div', { class: 'glass card' }, h('h2', { text: e.setup ? 'The database is not set up yet' : 'Something went wrong' }), h('p', { class: 'lead', text: e.message || 'Please try again.' }))
+    if (e.setup) box.appendChild(h('p', { class: 'muted', text: 'Run Backend/Source/supabase-grinreach.sql in the Supabase SQL editor, then reload this page. Until then the demo shows how everything works.' }))
+    box.appendChild(h('a', { class: 'btn', href: '?demo=1', text: 'Open the demo' }))
+    page.appendChild(box)
+  }
+
+  /* ---------------- views ---------------- */
+  function bars(entries, label) {
+    var max = Math.max.apply(null, entries.map(function (e) { return e[1] }).concat([1]))
+    var host = h('div', { style: 'display:flex;flex-direction:column;gap:10px' })
+    if (!entries.length) host.appendChild(h('p', { class: 'muted', text: 'Nothing yet.' }))
+    entries.forEach(function (e, i) { var b = h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.max(3, e[1] / max * 100) + '%;animation-delay:' + (i * 60) + 'ms' })); host.appendChild(h('div', { class: 'brow' }, h('span', { class: 'l', title: label ? label(e[0]) : e[0], text: label ? label(e[0]) : e[0] }), b, h('span', { class: 'n', text: e[1] }))) })
+    return host
+  }
+  var sorted = function (obj) { return Object.keys(obj).map(function (k) { return [k, obj[k]] }).sort(function (a, b) { return b[1] - a[1] }) }
+
+  function vOverview(page) {
+    page.appendChild(h('h1', { text: 'Overview' }))
+    if (MODE === 'demo') page.appendChild(h('div', { class: 'banner' }, h('b', { text: 'Demo. ' }), 'These businesses are made up. Register one yourself on the ', h('a', { href: '/grinreach/register/?demo=1', text: 'demo form' }), ' and it appears here, scored by the same code the server runs.'))
+    API.overview().then(function (o) {
+      var s = o.summary
+      if (MODE === 'live' && o.demo_count) page.appendChild(h('p', { class: 'muted', text: 'Totals leave out ' + o.demo_count + ' demo record' + (o.demo_count === 1 ? '' : 's') + '. They still show in the Businesses list with a Demo label.' }))
+      var tile = function (k, v, u, y) { return h('div', { class: 'tile glass' }, h('span', { class: 'k', text: k }), h('span', { class: 'v' + (y ? ' y' : ''), text: v }), u ? h('span', { class: 'u', text: u }) : null) }
+      page.appendChild(h('div', { class: 'tiles' },
+        tile('Registered', n0(s.total), 'businesses', true),
+        tile('Priority tier', n0(s.priority), s.total ? Math.round(s.priority / s.total * 100) + ' in 100' : ''),
+        tile('Run generators', n0(s.with_generator), s.total ? Math.round(s.with_generator / s.total * 100) + ' in 100' : ''),
+        tile('No account', n0(s.no_account), 'at a bank or on a phone'),
+        tile('Fuel baseline', n0(s.baseline_monthly_litres), 'litres a month, from ' + s.baseline_reporting + ' reporting'),
+        tile('Need more info', n0(s.needs_info), 'answers missing')))
+      var order = ['screened', 'in_review', 'contacted', 'offer_made', 'funded']
+      var pipe = h('div', { class: 'pipe' })
+      order.forEach(function (k) { pipe.appendChild(h('div', { class: 'st' }, h('b', { text: s.by_status[k] || 0 }), h('span', { text: STATUSES[k] }))) })
+      pipe.appendChild(h('div', { class: 'st' }, h('b', { text: (s.by_status.declined || 0) + (s.by_status.closed || 0) }), h('span', { text: 'Declined or closed' })))
+      page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: 'Where businesses are in the process' }), pipe))
+      var pl = o.pilot || { followed_up: 0 }
+      var pcard = h('div', { class: 'card glass' }, h('h2', { text: 'Pilot results so far' }))
+      if (!pl.followed_up) pcard.appendChild(h('p', { class: 'muted', text: 'No follow-ups recorded yet. Open a business and use "Pilot follow-up" to record its fuel use some months after an offer was taken up. It is compared with the baseline it gave at registration.' }))
+      else {
+        pcard.appendChild(h('div', { class: 'pipe' },
+          h('div', { class: 'st' }, h('b', { text: n0(pl.followed_up) }), h('span', { text: 'businesses followed up' })),
+          h('div', { class: 'st' }, h('b', { text: n0(pl.litres_saved_month) }), h('span', { text: 'litres saved a month' })),
+          h('div', { class: 'st' }, h('b', { text: n0(pl.co2_kg_year) }), h('span', { text: 'kg CO2 a year, estimated' })),
+          h('div', { class: 'st' }, h('b', { text: n0(pl.checked) }), h('span', { text: 'checked against a bill or meter' }))))
+        pcard.appendChild(h('p', { class: 'muted', text: 'Only ' + n0(pl.litres_saved_month_checked) + ' of the litres saved were checked against a bill or meter. The rest are reported by the business. Carbon assumes diesel at about ' + EMISSION_KG_PER_LITRE + ' kg of CO2 per litre; cite and confirm that factor before reporting it.' }))
+      }
+      page.appendChild(pcard)
+      page.appendChild(h('div', { class: 'grid2' },
+        h('div', { class: 'card glass' }, h('h2', { text: 'Recommended offers' }), bars(sorted(s.by_offer))),
+        h('div', { class: 'card glass' }, h('h2', { text: 'By tier' }), bars(['priority', 'standard', 'low'].map(function (t) { return [t, s.by_tier[t] || 0] }), function (t) { return TIER_LABEL[t] }), h('p', { class: 'muted', text: 'Average priority score ' + s.avg_priority + ' out of 100. Average completeness ' + s.avg_completeness + ' out of 100.' })),
+        h('div', { class: 'card glass' }, h('h2', { text: 'Top countries' }), bars(sorted(s.by_country).slice(0, 8), function (k) { return CSHORT[k] || k })),
+        h('div', { class: 'card glass' }, h('h2', { text: 'Sectors' }), bars(sorted(s.by_sector), function (k) { return SECTORS[k] || k }))))
+      page.appendChild(h('p', { class: 'muted', text: 'These counts are the baseline a pilot needs: businesses reached, green offers matched, and fuel use before any change. Scores are screening aids, not credit decisions.' }))
+    }).catch(function (e) { fail(page, e) })
+  }
+
+  var cache = []
+  function vBusinesses(page) {
+    page.appendChild(h('h1', { text: 'Businesses' }))
+    var list = h('div', { class: 'list', id: 'blist' })
+    var count = h('p', { class: 'muted', id: 'bcount', 'aria-live': 'polite' })
+    var sel = function (id, label, opts, key) {
+      var s = h('select', { id: id }); opts.forEach(function (o) { s.appendChild(h('option', { value: o[0], text: o[1] })) }); s.value = filters[key]
+      s.addEventListener('change', function () { filters[key] = s.value; draw() })
+      return h('div', { class: 'field' }, h('label', { for: id, text: label }), s)
+    }
+    var q = h('input', { id: 'bq', type: 'search', placeholder: 'Name, reference or email', value: filters.q }); q.addEventListener('input', function () { filters.q = q.value; draw() })
+    var tools = h('div', { class: 'toolbar' },
+      h('div', { class: 'field grow' }, h('label', { for: 'bq', text: 'Search' }), q),
+      sel('fs', 'Status', [['', 'Any status']].concat(Object.keys(STATUSES).map(function (k) { return [k, STATUSES[k]] })), 'status'),
+      sel('ft', 'Tier', [['', 'Any tier'], ['priority', 'Priority'], ['standard', 'Standard'], ['low', 'Low']], 'tier'),
+      sel('fc', 'Country', [['', 'Any country']].concat(COUNTRIES.map(function (c) { return [c.iso3, c.short] }).sort(function (a, b) { return a[1].localeCompare(b[1]) })), 'country'),
+      sel('fo', 'Sort by', [['new', 'Newest first'], ['priority', 'Highest priority'], ['name', 'Name']], 'sort'))
+    var needs = h('label', { class: 'muted', style: 'display:flex;gap:8px;align-items:center' }, h('input', { type: 'checkbox', id: 'fn', onchange: function (e) { filters.needs = e.target.checked; draw() } }), 'Only show records that need more info')
+    needs.querySelector('input').checked = filters.needs
+    var actions = h('div', { class: 'acts' })
+    actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Export CSV', onclick: exportCsv }))
+    if (MODE === 'live') {
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Re-screen all', onclick: function () { if (confirm('Run today\'s scoring rules again over every record?')) rescreenAll().then(function (n) { toast('Re-screened ' + n + ' records'); load() }).catch(function (e) { toast(e.message) }) } }))
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Load demo data', onclick: function () { API.demo('load').then(function (r) { toast('Added ' + r.added + ' demo businesses'); load() }).catch(function (e) { toast(e.message) }) } }))
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Clear demo data', onclick: function () { if (confirm('Remove all demo businesses? Real ones are not touched.')) API.demo('clear').then(function (r) { toast('Removed ' + r.removed + ' demo businesses'); load() }).catch(function (e) { toast(e.message) }) } }))
+    } else {
+      actions.appendChild(h('button', { class: 'btn small', type: 'button', text: 'Reset the demo', onclick: function () { if (confirm('Forget your changes and your test businesses?')) { Demo.reset(); load() } } }))
+      actions.appendChild(h('a', { class: 'btn small', href: '/grinreach/register/?demo=1', text: 'Register a test business' }))
+    }
+    page.appendChild(h('div', { class: 'card glass' }, tools, h('div', { style: 'display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center' }, needs, actions)))
+    page.appendChild(count)
+    page.appendChild(h('div', { class: 'rowitem listhead', 'aria-hidden': 'true' }, h('span', { text: 'Business' }), h('span', { class: 'c2', text: 'Country' }), h('span', { class: 'c3', text: 'Tier and score' }), h('span', { class: 'c4', text: 'Recommended offer' }), h('span', { class: 'c5', text: 'Status' }), h('span', { class: 'c6', text: 'Registered' })))
+    page.appendChild(list)
+    function load() { API.list().then(function (r) { cache = r.rows; draw() }).catch(function (e) { fail(page, e) }) }
+    function draw() {
+      var rows = cache.filter(function (r) {
+        if (filters.status && r.status !== filters.status) return false
+        if (filters.tier && r.tier !== filters.tier) return false
+        if (filters.country && r.country_iso3 !== filters.country) return false
+        if (filters.needs && !r.needs_info) return false
+        var q = filters.q.trim().toLowerCase()
+        return !q || [r.business_name, r.reference, r.email, r.contact_name].some(function (x) { return String(x || '').toLowerCase().indexOf(q) >= 0 })
+      })
+      rows.sort(function (a, b) { return filters.sort === 'priority' ? b.priority_score - a.priority_score : filters.sort === 'name' ? a.business_name.localeCompare(b.business_name) : a.created_at < b.created_at ? 1 : -1 })
+      count.textContent = rows.length + ' of ' + cache.length + ' businesses'
+      list.textContent = ''
+      if (!rows.length) { list.appendChild(h('div', { class: 'empty glass', text: cache.length ? 'No business matches those filters.' : (MODE === 'live' ? 'No businesses yet. When someone registers, they appear here. You can also load demo data.' : 'No businesses.') })); return }
+      rows.slice(0, 300).forEach(function (r) {
+        var b = h('button', { type: 'button', class: 'rowitem', onclick: function () { openDrawer(r.id, b) }, 'aria-label': r.business_name + ', ' + (TIER_LABEL[r.tier] || '') + ' tier, ' + STATUSES[r.status] },
+          h('span', { class: 'nm' }, r.business_name, r.is_demo && MODE === 'live' ? h('small', { class: 'chip', text: 'Demo' }) : null, h('small', { text: r.reference + ' · ' + (SECTORS[r.sector] || '') })),
+          h('span', { class: 'c2', text: CSHORT[r.country_iso3] || r.country_iso3 }),
+          h('span', { class: 'c3' }, tierChip(r.tier), ' ', h('b', { text: r.priority_score }), r.needs_info ? h('small', { text: 'Needs info' }) : null),
+          h('span', { class: 'of c4', text: r.offer || '' }),
+          h('span', { class: 'c5' }, statusChip(r.status)),
+          h('span', { class: 'muted c6', text: date(r.created_at) }))
+        list.appendChild(b)
+      })
+      if (rows.length > 300) list.appendChild(h('p', { class: 'muted', text: 'Showing the first 300. Use the filters to narrow the list.' }))
+    }
+    load()
+    page._reload = load; vBusinesses.reload = load
+  }
+  // Re-screen all: the server does a batch at a time and says where to carry on
+  function rescreenAll() {
+    var total = 0
+    function step(after) {
+      return Live.call('/api/rf/admin/rescreen', { method: 'POST', body: { after: after } }).then(function (r) {
+        total += r.rescreened
+        if (r.next_after !== null && r.next_after !== undefined) { toast('Re-screened ' + total + ' so far'); return step(r.next_after) }
+        return total
+      })
+    }
+    return MODE === 'live' ? step(0) : API.rescreen().then(function (r) { return r.rescreened })
+  }
+  function exportCsv() {
+    API.exportCsv().then(function (csv) {
+      var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+      var a = h('a', { href: url, download: 'GrinReach Businesses.csv' }); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url) }, 2000)
+    }).catch(function (e) { toast(e.message) })
+  }
+
+  /* ---------------- the business panel ---------------- */
+  var lastFocus = null
+  function closeDrawer() { $('#drawer').hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus() }
+  $('#drawer').addEventListener('click', function (e) { if (e.target === $('#drawer')) closeDrawer() })
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#drawer').hidden) closeDrawer() })
+  function openDrawer(id, from) {
+    lastFocus = from || document.activeElement
+    var sheet = $('#sheet'); sheet.textContent = ''; sheet.appendChild(h('p', { class: 'muted', text: 'Loading...' }))
+    $('#drawer').hidden = false; document.body.style.overflow = 'hidden'
+    API.detail(id).then(function (d) { drawSheet(d) }).catch(function (e) { sheet.textContent = ''; sheet.appendChild(h('p', { class: 'err', text: e.message })); sheet.appendChild(h('button', { class: 'btn', type: 'button', text: 'Close', onclick: closeDrawer })) })
+  }
+  function refresh(id) { API.detail(id).then(drawSheet); if (vBusinesses.reload) vBusinesses.reload() }
+  function followupBlock(b, list) {
+    var box = h('div', {}, h('h3', { text: 'Pilot follow-up' }), h('p', { class: 'muted', text: 'The same questions, asked again some months after the business took up an offer. Compared with the baseline above.' }))
+    list.forEach(function (f) {
+      var r = f.result || {}, parts = []
+      parts.push('After ' + f.months_after + ' month' + (f.months_after === 1 ? '' : 's') + ': ' + n0(f.monthly_fuel_litres) + ' litres a month')
+      if (r.complete) parts.push((r.litres_saved >= 0 ? n0(r.litres_saved) + ' litres saved' : n0(-r.litres_saved) + ' litres more') + (r.litres_pct !== null ? ' (' + n0(Math.abs(r.litres_pct)) + '%)' : '') + ', about ' + n0(Math.abs(r.co2_kg_year)) + ' kg CO2 a year ' + (r.co2_kg_year >= 0 ? 'less' : 'more'))
+      if (r.spend_saved !== null && r.spend_saved !== undefined) parts.push('spend ' + (r.spend_saved >= 0 ? n0(r.spend_saved) + ' less' : n0(-r.spend_saved) + ' more') + ' a month')
+      box.appendChild(h('div', { class: 'inner', style: 'padding:12px 14px;margin-top:8px;display:flex;flex-direction:column;gap:6px' },
+        h('span', { text: parts.join('. ') + '.' }),
+        h('span', { class: 'chip ' + (f.verified ? 'y' : ''), style: 'align-self:flex-start', text: f.verified ? 'Checked against a bill or meter' : 'Reported, not checked' }),
+        f.note ? h('span', { class: 'muted', text: f.note }) : null,
+        h('small', { class: 'muted', text: dtime(f.created_at) + ' · ' + f.created_by })))
+    })
+    var fld = function (id, label, attrs, hint) { return h('div', { class: 'field' }, h('label', { for: id, text: label }), h('input', Object.assign({ id: id, type: 'number', min: '0', step: 'any', inputmode: 'decimal' }, attrs)), hint ? h('span', { class: 'hint', text: hint }) : null, h('span', { class: 'err', id: id + '-err', 'aria-live': 'polite' })) }
+    var form = h('form', { style: 'display:grid;gap:10px;margin-top:12px', novalidate: 'novalidate' },
+      h('p', { style: 'font-weight:700', text: 'Record a follow-up' }),
+      fld('fu-months', 'Months after the baseline', { max: '60', step: '1' }),
+      fld('fu-fuel', 'Fuel used now, litres a month', {}, b.monthly_fuel_litres !== null && b.monthly_fuel_litres !== undefined ? 'Baseline: ' + n0(b.monthly_fuel_litres) + ' litres a month' : 'No baseline was reported'),
+      fld('fu-spend', 'Energy spend now, a month (optional)', {}, b.monthly_energy_spend !== null && b.monthly_energy_spend !== undefined ? 'Baseline: ' + n0(b.monthly_energy_spend) + ' ' + (b.currency || '') : null),
+      fld('fu-outage', 'Hours without power a week, now (optional)', { max: '168' }),
+      h('label', { style: 'display:flex;gap:8px;align-items:center' }, h('input', { id: 'fu-adopted', type: 'checkbox' }), 'They took up the offer'),
+      h('label', { style: 'display:flex;gap:8px;align-items:center' }, h('input', { id: 'fu-verified', type: 'checkbox' }), 'Checked against a bill or meter reading'),
+      h('div', { class: 'field' }, h('label', { for: 'fu-note', text: 'Note (optional)' }), h('textarea', { id: 'fu-note', rows: 2, maxlength: 2000 })),
+      h('button', { class: 'btn small primary', type: 'submit', text: 'Save follow-up', style: 'align-self:flex-start' }))
+    form.addEventListener('submit', function (e) {
+      e.preventDefault()
+      form.querySelectorAll('.err').forEach(function (x) { x.textContent = '' })
+      var g = function (id) { return form.querySelector('#' + id) }
+      API.followup(b.id, { months: g('fu-months').value, fuel: g('fu-fuel').value, spend: g('fu-spend').value, outage: g('fu-outage').value, adopted: g('fu-adopted').checked, verified: g('fu-verified').checked, note: g('fu-note').value })
+        .then(function () { toast('Follow-up saved'); refresh(b.id) })
+        .catch(function (err) {
+          var m = { months: 'fu-months', fuel: 'fu-fuel', spend: 'fu-spend', outage: 'fu-outage' }, shown = false
+          Object.keys(err.errors || {}).forEach(function (k) { var x = g(m[k] + '-err'); if (x) { x.textContent = err.errors[k]; shown = true } })
+          if (!shown) toast(err.message)
+        })
+    })
+    box.appendChild(form)
+    return box
+  }
+  function drawSheet(d) {
+    var b = d.business, s = b.screening || {}, sheet = $('#sheet'); sheet.textContent = ''
+    var close = h('button', { class: 'btn small', type: 'button', text: 'Close', onclick: closeDrawer })
+    sheet.appendChild(h('div', { style: 'display:flex;justify-content:space-between;gap:12px;align-items:flex-start' },
+      h('div', {}, h('h2', { id: 'dr-title', tabindex: '-1', text: b.business_name }), h('p', { class: 'muted', text: b.reference + (b.is_demo ? ' · demo record' : '') + ' · registered ' + date(b.created_at) }), h('div', { style: 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap' }, statusChip(b.status), tierChip(b.tier), b.needs_info ? h('span', { class: 'chip o', text: 'Needs info' }) : null)), close))
+    var meter = function (label, v) { return h('div', { class: 'meter' }, h('span', { text: label }), h('div', { class: 'bar' }, h('i', { style: 'width:' + Math.max(2, v) + '%' })), h('b', { text: v })) }
+    sheet.appendChild(h('div', {}, h('h3', { text: 'Score, out of 100' }), h('div', { class: 'meters' }, h('span', { class: 'big', text: b.priority_score }), h('div', { style: 'display:flex;flex-direction:column;gap:8px' }, meter('Green fit', b.green_score), meter('Access need', b.access_score), meter('Readiness', b.readiness_score))),
+      h('p', { class: 'muted', style: 'margin-top:8px', text: 'Priority = 0.4 green + 0.3 access + 0.3 readiness. Starting rules, not a credit score. ' + (s.note || '') })))
+    sheet.appendChild(h('div', { class: 'inner', style: 'padding:16px;display:flex;flex-direction:column;gap:6px' }, h('h3', { text: 'Recommended offer' }), h('p', { style: 'font-weight: 700;font-size:18px', text: b.offer }), h('p', { class: 'muted', text: s.offer_why || '' }), s.country_offer ? h('p', { class: 'muted', text: 'Country default for ' + (s.country && s.country.short || '') + ': ' + s.country_offer }) : null))
+    var bl = s.baseline || {}
+    sheet.appendChild(h('div', {}, h('h3', { text: 'Baseline they reported' }), h('dl', {},
+      h('dt', { text: 'Fuel a month' }), h('dd', { text: bl.monthly_fuel_litres !== null && bl.monthly_fuel_litres !== undefined ? n0(bl.monthly_fuel_litres) + ' litres (' + n0(bl.annual_fuel_litres) + ' a year)' : 'Not reported' }),
+      h('dt', { text: 'Spend a year' }), h('dd', { text: bl.annual_energy_spend !== null && bl.annual_energy_spend !== undefined ? n0(bl.annual_energy_spend) + ' ' + (bl.currency || '') : 'Not reported' }),
+      h('dt', { text: 'Completeness' }), h('dd', { text: b.completeness + ' out of 100' + ((s.missing || []).length ? '. Missing: ' + s.missing.join(', ').replace(/_/g, ' ') : '') }))))
+    sheet.appendChild(followupBlock(b, d.followups || []))
+    // why
+    var why = h('div', {}, h('h3', { text: 'Why this score' }))
+    var groups = { green: 'Green fit', access: 'Access need', readiness: 'Readiness' }
+    Object.keys(groups).forEach(function (g) {
+      why.appendChild(h('p', { style: 'font-weight:700;margin-top:10px', text: groups[g] + ': ' + b[g + '_score'] + ' of 100' }))
+      ;(s.explanation || []).filter(function (e) { return e.group === g }).forEach(function (e) { why.appendChild(h('div', { class: 'crit' }, h('span', { text: e.label }), h('span', { class: 'pt' + (e.points ? ' hit' : ''), text: (e.points ? '+' : '') + e.points + ' of ' + e.max }), h('small', { text: e.note || '' }))) })
+    })
+    sheet.appendChild(why)
+    // answers
+    var a = [['Contact', b.contact_name], ['Email', b.email || 'None'], ['Phone', b.phone || 'None'], ['Country', CSHORT[b.country_iso3] || b.country_iso3], ['Sector', SECTORS[b.sector]], ['People working', b.employees], ['Years operating', b.years_operating],
+      ['Has an account', b.has_account ? 'Yes' : 'No'], ['Power', (b.power_sources || []).map(function (p) { return POWER[p] }).join(', ')], ['Share from generator', b.generator_share === null || b.generator_share === undefined ? 'Not given' : b.generator_share + ' in 100'],
+      ['Hours without power a week', b.outage_hours_week === null || b.outage_hours_week === undefined ? 'Not given' : b.outage_hours_week], ['Finance wanted for', NEEDS[b.finance_need]], ['Amount', b.amount_requested === null || b.amount_requested === undefined ? 'Not given' : n0(b.amount_requested) + ' ' + (b.currency || '')], ['Consent', 'Given ' + date(b.consent_at)]]
+    var dl = h('dl'); a.forEach(function (r) { dl.appendChild(h('dt', { text: r[0] })); dl.appendChild(h('dd', { text: String(r[1]) })) })
+    sheet.appendChild(h('div', {}, h('h3', { text: 'What they told us' }), dl))
+    if (d.country) sheet.appendChild(h('div', {}, h('h3', { text: 'Country context from our data' }), h('dl', {},
+      h('dt', { text: 'Adults with an account' }), h('dd', { text: Math.round(d.country.account) + ' in 100' }), h('dt', { text: 'Priority list' }), h('dd', { text: d.country.confident_below ? 'Confirmed priority' : d.country.priority ? 'Watch list' : 'No' }),
+      h('dt', { text: 'Firms with a bank loan' }), h('dd', { text: d.country.firm_loan === null ? 'No firm survey' : Math.round(d.country.firm_loan) + ' in 100 (survey ' + d.country.firm_survey_year + ')' }), h('dt', { text: 'Firms with a generator' }), h('dd', { text: d.country.firm_generator === null ? 'No firm survey' : Math.round(d.country.firm_generator) + ' in 100' }),
+      h('dt', { text: 'Firm power and credit group' }), h('dd', { text: d.country.firm_group || 'None' }))))
+    // actions
+    var note = h('textarea', { id: 'dr-note', rows: 2, maxlength: 2000, placeholder: 'Write a note for the record' })
+    var acts = h('div', { class: 'acts' })
+    ;(d.next || []).forEach(function (st) { acts.appendChild(h('button', { class: 'btn small' + (st === 'declined' ? ' danger' : ''), type: 'button', text: 'Move to ' + STATUSES[st], onclick: function () { API.status(b.id, st, note.value).then(function () { toast('Moved to ' + STATUSES[st]); refresh(b.id) }).catch(function (e) { toast(e.message) }) } })) })
+    if (!(d.next || []).length) acts.appendChild(h('span', { class: 'muted', text: 'No further stages.' }))
+    sheet.appendChild(h('div', {}, h('h3', { text: 'Move it along' }), h('div', { class: 'field' }, h('label', { for: 'dr-note', text: 'Note (optional for a move)' }), note), h('div', { style: 'display:flex;flex-direction:column;gap:10px;margin-top:10px' }, acts,
+      h('div', { class: 'acts' }, h('button', { class: 'btn small', type: 'button', text: 'Add note only', onclick: function () { API.note(b.id, note.value).then(function () { toast('Note added'); refresh(b.id) }).catch(function (e) { toast(e.message) }) } }),
+        MODE === 'live' ? h('button', { class: 'btn small', type: 'button', text: 'Re-screen', onclick: function () { API.rescreen(b.id).then(function () { toast('Re-screened'); refresh(b.id) }).catch(function (e) { toast(e.message) }) } }) : null))))
+    var tl = h('ul', { class: 'tl' })
+    ;(d.events || []).forEach(function (e) {
+      var t = e.kind === 'status' ? 'Moved from ' + STATUSES[e.from_status] + ' to ' + STATUSES[e.to_status] : e.kind === 'note' ? 'Note' : e.kind === 'registered' ? 'Registered' : e.kind === 'screened' ? 'Screened' : e.kind === 'followup' ? 'Pilot follow-up' : e.kind === 'rescreened' ? 'Re-screened' : e.kind
+      tl.appendChild(h('li', {}, h('b', { text: t }), e.note ? h('span', { text: ': ' + e.note }) : null, h('small', { text: dtime(e.created_at) + ' · ' + e.actor })))
+    })
+    sheet.appendChild(h('div', {}, h('h3', { text: 'History' }), tl))
+    sheet.appendChild(h('div', { style: 'border-top:1px solid var(--line);padding-top:16px' }, h('h3', { text: 'Delete this record' }), h('p', { class: 'muted', text: 'If the business asks for its details to be removed. A note that it happened stays, with no personal details.' }),
+      h('button', { class: 'btn small danger', type: 'button', style: 'margin-top:8px', text: 'Delete this business', onclick: function () { if (confirm('Delete ' + b.business_name + ' for good?')) API.remove(b.id, 'Removed by admin').then(function () { toast('Deleted'); closeDrawer(); if (vBusinesses.reload) vBusinesses.reload() }).catch(function (e) { toast(e.message) }) } })))
+    $('#dr-title').focus()
+  }
+
+  /* ---------------- how it works, and the rules ---------------- */
+  function vHow(page) {
+    page.appendChild(h('h1', { text: 'How a business moves through the system' }))
+    page.appendChild(h('p', { class: 'lead', text: 'This is the path every registration takes. The same checks run on the real server and in this demo.' }))
+    var steps = [
+      ['Register', 'The owner, or a field officer on their behalf, fills in a short form: what the business does, how it gets power, what finance would help. They must agree to us saving it. No ID numbers and no bank details are ever asked for.'],
+      ['Check', 'The server checks every answer: required fields, sensible ranges, a real country, a valid way to contact them. It rejects spam (a hidden field bots fill in, a size limit, a rate brake) and the same business registering twice.'],
+      ['Enrich', 'The country is matched to our tables: how many adults have an account, whether it is on the priority list, how many firms there run generators and have bank loans (World Bank surveys).'],
+      ['Screen', 'Three scores out of 100: green fit (does it burn fuel a green offer could replace?), access need (is it left out of finance?) and readiness (could it take finance now?). They combine into a priority tier. Every point is explained.'],
+      ['Match', 'Plain rules pick a first green offer: solar and battery loans for generator users, climate-smart input credit for farms, and so on. It is a first idea, not an approval.'],
+      ['Save', 'The record and its scores are saved in locked-down database tables. Only the server can read or write them. Every step is written to a history, so nothing happens without a trace.'],
+      ['Review', 'A person opens the record, sees why it scored as it did, adds notes and moves it through the stages: in review, contacted, offer made, funded, or declined. Only the allowed next stages are offered.'],
+      ['Measure', 'The totals become the baseline a pilot needs: businesses reached, offers matched, fuel use before any change. One click exports it all. A business can ask to be deleted, and it is.'],
+    ]
+    var flow = h('div', { class: 'flow' }); steps.forEach(function (s) { flow.appendChild(h('div', { class: 'st' }, h('b', { text: s[0] }), h('p', { text: s[1] }))) })
+    page.appendChild(flow)
+    page.appendChild(h('div', { class: 'grid2' },
+      h('div', { class: 'card glass' }, h('h2', { text: 'What is stored' }), h('p', { class: 'lead', style: 'font-size:16px', text: 'Business name, contact name, email or phone, country, sector, staff, years operating, whether it has an account, power sources, generator share, power cuts, fuel litres and spend, finance wanted and amount, consent with its date and wording version, the scores with their reasons, and a history of everything done to the record.' })),
+      h('div', { class: 'card glass' }, h('h2', { text: 'Limits, said plainly' }),
+        h('ul', { style: 'margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink2)' },
+          h('li', { text: 'Scores are a screening aid. They are not a credit score and not validated against repayment.' }),
+          h('li', { text: 'Weights are starting rules by the author. A pilot should tune them.' }),
+          h('li', { text: 'Fuel figures are self-reported. A pilot should check them against bills.' }),
+          h('li', { text: 'Country figures come from surveys, some a few years old.' }),
+          h('li', { text: 'A lender must still run its own identity and credit checks.' })))))
+  }
+  function vRules(page) {
+    page.appendChild(h('h1', { text: 'Scoring rules' }))
+    API.overview().then(function (o) {
+      var R = o.rules
+      page.appendChild(h('div', { class: 'banner' }, h('b', { text: 'Version ' + R.version + '. ' }), 'These are starting rules set by the author, not validated against repayment. They are listed here exactly as the pipeline runs them.'))
+      page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: 'How the three scores combine' }),
+        h('p', { class: 'lead', style: 'font-size:18px', text: 'Priority = ' + R.weights.green + ' x green fit + ' + R.weights.access + ' x access need + ' + R.weights.readiness + ' x readiness. Priority tier from ' + R.tiers.priority + ', standard from ' + R.tiers.standard + ', otherwise low. A record is flagged "needs info" when under ' + R.min_completeness + ' in 100 of the useful optional answers are filled in.' })))
+      var groups = { green: ['Green fit', 'Does the business use resources in a way a green offer could improve?'], access: ['Access need', 'Is the business left out of formal finance, in a country where that is common?'], readiness: ['Readiness', 'Could it take on finance now?'] }
+      Object.keys(groups).forEach(function (g) {
+        var t = h('table', {}, h('thead', {}, h('tr', {}, h('th', { text: 'Rule' }), h('th', { class: 'n', text: 'Points' }), h('th', { text: 'Detail' }))), h('tbody'))
+        R.rules.filter(function (r) { return r.group === g }).forEach(function (r) { t.lastChild.appendChild(h('tr', {}, h('td', { text: r.label }), h('td', { class: 'n', text: r.points }), h('td', { class: 'muted', text: r.note || '' }))) })
+        page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: groups[g][0] + ' (100 points)' }), h('p', { class: 'muted', text: groups[g][1] }), h('div', { class: 'twrap' }, t)))
+      })
+      var th = R.thresholds
+      page.appendChild(h('div', { class: 'card glass' }, h('h2', { text: 'Thresholds used' }), h('dl', {},
+        h('dt', { text: 'Generator share counted as "half or more"' }), h('dd', { text: th.generatorShare + ' in 100' }), h('dt', { text: 'Frequent power cuts' }), h('dd', { text: th.outagesHigh + ' hours a week or more (' + th.outagesSome + ' for partial points)' }),
+        h('dt', { text: 'Country with low account ownership' }), h('dd', { text: 'Under ' + th.exclusionAccountShare + ' in 100 adults' }), h('dt', { text: 'Country with thin firm credit' }), h('dd', { text: 'Under ' + th.thinFirmCredit + ' in 100 firms with a bank loan' }),
+        h('dt', { text: 'Operating long enough' }), h('dd', { text: th.yearsSome + ' year for some points, ' + th.yearsEstablished + ' years for full' }))))
+    }).catch(function (e) { fail(page, e) })
+  }
+
+  /* ---------------- start ---------------- */
+  if (params.get('demo') === '1') start('demo')
+  else { var ses = findSession(); if (ses) { Live.token = ses.token; start('live', ses.email) } else showGate() }
+})()
+</script>
+</body>
+</html>

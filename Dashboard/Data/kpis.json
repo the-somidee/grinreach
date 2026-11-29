@@ -1,0 +1,36 @@
+{
+ "rows": [
+  {
+   "economies": 141,
+   "adults_bn": 5.77,
+   "account_pct": 78.0,
+   "unbanked_bn": 1.27,
+   "widest_gap_dimension": "Education",
+   "widest_gap_pts": 18.8,
+   "gender_gap_pts": 4.6,
+   "model_error_pts": 8.8,
+   "unseen_error_pts": 11.4,
+   "unseen_r2": 0.68,
+   "priority_countries": 12,
+   "priority_unbanked_m": 484.0,
+   "confident_countries": 5,
+   "confident_unbanked_m": 204.0,
+   "range_pts": 25.9,
+   "coverage_pct": 96.0,
+   "history_rows": 1677,
+   "history_model_error": 6.58,
+   "last_value_error": 7.21,
+   "structural_same_rows_error": 8.84
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Scope",
+   "value": "141 economies with adult population figures in 2024"
+  }
+ ]
+}

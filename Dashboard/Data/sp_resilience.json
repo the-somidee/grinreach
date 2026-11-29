@@ -1,0 +1,24 @@
+{
+ "rows": [
+  {
+   "measure": "Adults hit by severe weather who could not come up with emergency money within 30 days",
+   "with_account_pct": 4.0,
+   "without_account_pct": 8.2,
+   "odds_ratio": 0.54,
+   "low": 0.46,
+   "high": 0.64,
+   "adults": 22297,
+   "economies": 96
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (2024). Aggregated results only."
+  },
+  {
+   "label": "Method",
+   "value": "Weighted logistic regression of 'could not come up with emergency money in 30 days' on having an account, among adults who experienced severe weather in the past three years, controlling for gender, age, schooling, household income, workforce status, rural or urban and country. An odds ratio below 1 means an account goes with a lower chance. 95% range from 100 bootstrap resamples. An association, not a cause."
+  }
+ ]
+}

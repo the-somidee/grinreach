@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "income_group": "Low income",
+   "account_pct": 46.4,
+   "unbanked_m": 160.0,
+   "economies": 16,
+   "farm_payment": 29.9,
+   "business_borrowing": 21.2,
+   "utility_payment": 24.7
+  },
+  {
+   "income_group": "Lower middle income",
+   "account_pct": 70.4,
+   "unbanked_m": 712.0,
+   "economies": 40,
+   "farm_payment": 14.4,
+   "business_borrowing": 9.9,
+   "utility_payment": 44.4
+  },
+  {
+   "income_group": "Upper middle income",
+   "account_pct": 83.0,
+   "unbanked_m": 345.0,
+   "economies": 37,
+   "farm_payment": 7.0,
+   "business_borrowing": 5.4,
+   "utility_payment": 55.7
+  },
+  {
+   "income_group": "High income",
+   "account_pct": 94.9,
+   "unbanked_m": 53.0,
+   "economies": 48,
+   "farm_payment": 4.8,
+   "business_borrowing": 4.2,
+   "utility_payment": 65.3
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Measure",
+   "value": "Account ownership is the adult-population-weighted share. Unbanked adults = adult population x (1 - account share). Activity shares are country medians."
+  }
+ ]
+}

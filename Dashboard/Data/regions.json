@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "region": "South Asia",
+   "account_pct": 77.6,
+   "unbanked_m": 313.0
+  },
+  {
+   "region": "East Asia & Pacific",
+   "account_pct": 81.9,
+   "unbanked_m": 299.0
+  },
+  {
+   "region": "Sub-Saharan Africa",
+   "account_pct": 58.2,
+   "unbanked_m": 273.0
+  },
+  {
+   "region": "Latin America & Caribbean",
+   "account_pct": 69.7,
+   "unbanked_m": 139.0
+  },
+  {
+   "region": "Middle East & North Africa",
+   "account_pct": 52.9,
+   "unbanked_m": 125.0
+  },
+  {
+   "region": "Europe & Central Asia",
+   "account_pct": 77.8,
+   "unbanked_m": 67.0
+  },
+  {
+   "region": "High income",
+   "account_pct": 94.9,
+   "unbanked_m": 53.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Measure",
+   "value": "Unbanked adults in millions = adult population x (1 - account share), economies with population data only."
+  }
+ ]
+}

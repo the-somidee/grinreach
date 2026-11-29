@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "feature": "Country income per person",
+   "auc_drop": 0.109
+  },
+  {
+   "feature": "Schooling",
+   "auc_drop": 0.055
+  },
+  {
+   "feature": "In the workforce",
+   "auc_drop": 0.023
+  },
+  {
+   "feature": "World region",
+   "auc_drop": 0.016
+  },
+  {
+   "feature": "Country electricity access",
+   "auc_drop": 0.012
+  },
+  {
+   "feature": "Household income",
+   "auc_drop": 0.011
+  },
+  {
+   "feature": "Age",
+   "auc_drop": 0.007
+  },
+  {
+   "feature": "Country internet use",
+   "auc_drop": 0.006
+  },
+  {
+   "feature": "Gender",
+   "auc_drop": 0.002
+  },
+  {
+   "feature": "Rural or urban",
+   "auc_drop": 0.002
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 person-level survey (144,090 adults in 140 economies, 2024). Aggregated results only."
+  },
+  {
+   "label": "Measure",
+   "value": "Drop in AUC when the feature is scrambled, on economies held out of training. Shows what the model relies on, not what causes exclusion."
+  }
+ ]
+}

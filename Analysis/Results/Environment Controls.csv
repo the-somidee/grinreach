@@ -1,0 +1,5 @@
+model,effect,low,high,unit,countries,clear
+Pressure score only,-3.35,-4.93,-1.8,points of account ownership per +10 on the pressure score,141,Yes
+"Pressure score, controlling for income per person and internet use",-1.0,-2.16,0.21,points of account ownership per +10 on the pressure score,141,No clear effect
+Change 2017 to 2024: CO2 per person growth only,1.73,0.92,2.41,points of account growth per +10% CO2 per person,136,Yes
+"Change 2017 to 2024: CO2 per person growth, controlling for income and internet growth",1.15,0.39,1.99,points of account growth per +10% CO2 per person,136,Yes

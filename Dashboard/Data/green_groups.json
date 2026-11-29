@@ -1,0 +1,34 @@
+{
+ "rows": [
+  {
+   "group": "Clean power finance first",
+   "countries": 16,
+   "unbanked_m": 264.0,
+   "examples": "Pakistan, Nigeria, Congo, Dem. Rep., Iraq"
+  },
+  {
+   "group": "Upgrade power with existing lenders",
+   "countries": 6,
+   "unbanked_m": 102.0,
+   "examples": "Bangladesh, Niger, Nepal, Mali"
+  },
+  {
+   "group": "Open credit, keep it efficient",
+   "countries": 23,
+   "unbanked_m": 282.0,
+   "examples": "India, Egypt, Morocco, Tanzania"
+  },
+  {
+   "group": "Efficiency and scale",
+   "countries": 65,
+   "unbanked_m": 564.0,
+   "examples": "China, Indonesia, Mexico, Philippines"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Countries",
+   "value": "Countries with both Findex 2025 and Enterprise Surveys generator and loan data."
+  }
+ ]
+}

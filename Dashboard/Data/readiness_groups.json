@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "group": "Build the rails first",
+   "countries": 52,
+   "unbanked_m": 701,
+   "examples": "Pakistan, Indonesia, Bangladesh, Nigeria"
+  },
+  {
+   "group": "Deepen use",
+   "countries": 57,
+   "unbanked_m": 236,
+   "examples": "China, Russia, Turkiye, United States"
+  },
+  {
+   "group": "Launch now",
+   "countries": 22,
+   "unbanked_m": 168,
+   "examples": "Egypt, Viet Nam, Algeria, Iraq"
+  },
+  {
+   "group": "Maintain",
+   "countries": 8,
+   "unbanked_m": 163,
+   "examples": "India, Brazil, South Africa, Ghana"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (2024 survey) and World Bank indicators (nearest year within 2 years)"
+  },
+  {
+   "label": "Split",
+   "value": "Account ownership under 75% is high exclusion. Readiness of 50 or more is high readiness."
+  }
+ ]
+}

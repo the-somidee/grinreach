@@ -1,0 +1,42 @@
+{
+ "rows": [
+  {
+   "driver": "Income per person",
+   "error_increase_pts": 3.9
+  },
+  {
+   "driver": "CO2 per person (stands in for development)",
+   "error_increase_pts": 2.83
+  },
+  {
+   "driver": "Group (gender, age, education...)",
+   "error_increase_pts": 2.26
+  },
+  {
+   "driver": "World region",
+   "error_increase_pts": 1.8
+  },
+  {
+   "driver": "Internet use",
+   "error_increase_pts": 1.17
+  },
+  {
+   "driver": "Air pollution (PM2.5)",
+   "error_increase_pts": 0.93
+  },
+  {
+   "driver": "Farmland share",
+   "error_increase_pts": 0.85
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (World Bank), survey year 2024, country-level data; World Bank indicators for model features"
+  },
+  {
+   "label": "Measure",
+   "value": "Increase in average error, in points, when the feature is scrambled (permutation importance, 2024 test set). Shows what the model relies on, not what causes inclusion."
+  }
+ ]
+}

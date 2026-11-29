@@ -1,0 +1,38 @@
+{
+  "name": "GrinReach account ownership model",
+  "predicts": "share of adults (%) with an account at a bank, other financial institution or mobile money provider",
+  "model": "scikit-learn HistGradientBoostingRegressor (max_depth 4, learning_rate 0.06, 300 iterations, random_state 0) after one-hot encoding of the category columns",
+  "trained_on": "8311 country and group rows, Global Findex survey years [2011, 2014, 2017, 2021, 2024], 174 economies",
+  "numeric_inputs": [
+    "year",
+    "co2_per_capita",
+    "pm25",
+    "farmland_pct",
+    "electricity_access",
+    "renewable_share",
+    "gdp_per_capita_ppp",
+    "urban_pct",
+    "internet_users",
+    "literacy"
+  ],
+  "category_inputs": [
+    "segment",
+    "income_group",
+    "region"
+  ],
+  "input_notes": "gdp_per_capita_ppp must be the natural log of GDP per person (PPP). segment is group + ': ' + group2 as in Data/Clean/Analysis Table.csv. Missing numeric values are allowed.",
+  "tested_accuracy_from_Model.py": [
+    {
+      "test": "Time split: train to 2021, test 2024",
+      "mean_abs_error_pts": 8.832,
+      "r2": 0.737
+    },
+    {
+      "test": "Unseen countries (5-fold)",
+      "mean_abs_error_pts": 11.426,
+      "r2": 0.683
+    }
+  ],
+  "limits": "Country and group level, not individuals. 90% prediction range about plus or minus 26 points. Structural features only, so it shows where access lags what is typical, not why.",
+  "scikit_learn_version": "1.9.1"
+}

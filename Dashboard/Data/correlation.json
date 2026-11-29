@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "group": "All economies",
+   "economies": 134,
+   "spearman": -0.43,
+   "p_value": 0.0
+  },
+  {
+   "group": "High income",
+   "economies": 46,
+   "spearman": -0.59,
+   "p_value": 0.0
+  },
+  {
+   "group": "Low income",
+   "economies": 16,
+   "spearman": 0.33,
+   "p_value": 0.215
+  },
+  {
+   "group": "Lower middle income",
+   "economies": 39,
+   "spearman": -0.02,
+   "p_value": 0.909
+  },
+  {
+   "group": "Upper middle income",
+   "economies": 33,
+   "spearman": 0.07,
+   "p_value": 0.701
+  }
+ ],
+ "meta": [
+  {
+   "label": "Source",
+   "value": "Global Findex 2025 (2024 survey) and World Bank indicators (nearest year within 2 years)"
+  },
+  {
+   "label": "Measure",
+   "value": "Spearman rank correlation between the pressure score and account ownership, 2024, economies with both measures."
+  }
+ ]
+}

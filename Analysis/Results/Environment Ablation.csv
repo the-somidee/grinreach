@@ -1,0 +1,7 @@
+target,features,error_2024_pts,error_unseen_countries_pts,rows
+Has an account,Without environmental indicators,10.49,12.2,8311
+Has an account,With environmental indicators,8.84,11.44,8311
+Made or received a digital payment,Without environmental indicators,12.48,12.31,5996
+Made or received a digital payment,With environmental indicators,11.24,11.85,5996
+Borrowed from a formal institution or mobile money,Without environmental indicators,6.82,8.5,4860
+Borrowed from a formal institution or mobile money,With environmental indicators,6.01,8.28,4860
