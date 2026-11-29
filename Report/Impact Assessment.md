@@ -1,7 +1,7 @@
 # GrinReach: Impact Assessment
 
 **Finance track, 10Alytics Global Data Hackathon 2026 | SDG 12: Responsible Consumption and Production**
-Prepared by the GrinReach team: Somidee (lead developer), Ibrahim and Lui | 28 November 2026 | Live tool: https://grinreach.thesomidee.com/hackathonoverview
+Prepared by the GrinReach team: Oluwasomidotun, Ibrahim and Lui | 28 November 2026 | Live tool: https://grinreach.thesomidee.com/hackathonoverview
 
 ---
 
