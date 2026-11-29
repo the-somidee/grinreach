@@ -50,6 +50,11 @@ for name, folder in [("register.html", "register"), ("admin.html", "admin"), ("s
 for f in pathlib.Path("Backend/Pages/img").glob("*.jpg"):
     shutil.copy2(f, site / "public/grinreach/img" / f.name)
 
+# 2a-2. The welcome video and its poster
+(site / "public/grinreach/media").mkdir(parents=True, exist_ok=True)
+for f in pathlib.Path("Backend/Pages/media").glob("*"):
+    shutil.copy2(f, site / "public/grinreach/media" / f.name)
+
 # 2a. Icons and the link-preview card
 for name in ["favicon.svg", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png", "share-card.png"]:
     shutil.copy2(pathlib.Path("Dashboard/Site/Favicon") / name, site / "public/grinreach" / name)

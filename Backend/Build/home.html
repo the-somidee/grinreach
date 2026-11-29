@@ -154,6 +154,12 @@ details p { padding: 0 20px 18px; color: var(--ink2); font-size: 16px; max-width
 .facts li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--glass2); font-size: 16px; }
 .facts b { color: var(--a1); }
 .video { margin-top: 24px; border-radius: 24px; border: 1px dashed var(--edge); background: linear-gradient(135deg, rgba(63,226,138,.12), rgba(255,255,255,.03)); aspect-ratio: 16 / 9; display: grid; place-items: center; text-align: center; padding: 24px; }
+.video.ready { border: 1px solid var(--edge); border-style: solid; padding: 0; overflow: hidden; background: #000; display: block; }
+.video video { width: 100%; height: 100%; display: block; border-radius: 24px; background: #000; }
+.transcript { margin-top: 14px; border: 1px solid var(--edge); border-radius: 16px; background: var(--glass2); padding: 4px 18px; }
+.transcript summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+.transcript p { color: var(--ink2); font-size: 16px; line-height: 1.5; margin: 0 0 12px; max-width: 60ch; }
+.transcript .note { font-size: 14px; color: var(--ink3); }
 .video .in2 { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 30em; }
 .video .play { width: 72px; height: 72px; border-radius: 50%; background: var(--glass2); border: 1px solid var(--edge); display: grid; place-items: center; }
 .video .play svg { width: 28px; height: 28px; fill: var(--a1); }
@@ -288,14 +294,23 @@ details p { padding: 0 20px 18px; color: var(--ink2); font-size: 16px; max-width
 <section id="video">
   <p class="eyebrow">Welcome</p>
   <h2 class="sec">Meet GrinReach in one minute</h2>
-  <div class="video" id="welcome-video">
-    <div class="in2">
-      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      <h3>A short welcome video is on its way</h3>
-      <p>It will show what GrinReach is, who it helps, and how to register.</p>
-      <span class="chip">Coming soon</span>
-    </div>
+  <div class="video ready" id="welcome-video">
+    <video controls preload="metadata" playsinline poster="/grinreach/media/welcome-poster.jpg" aria-label="GrinReach welcome video, 57 seconds">
+      <source src="/grinreach/media/welcome.mp4" type="video/mp4">
+      Your browser cannot play this video. The same words are in the transcript below.
+    </video>
   </div>
+  <details class="transcript">
+    <summary>Read the transcript</summary>
+    <p>Do you run a small business that uses power? A farm, a food business, a shop, a workshop.</p>
+    <p>When the grid goes off, you switch on the generator. And the fuel adds up.</p>
+    <p>GrinReach helps you find finance and energy savings that fit your business.</p>
+    <p>It takes three short steps. First, tell us about your business: how you get power, what you spend on fuel, and what finance would help. Second, your answers are checked with clear written rules, and matched with an offer, like solar and battery finance. Third, a real person reviews your match and gets in touch, to tell you the next step.</p>
+    <p>We ask for your consent first. We never ask for ID numbers or bank details. And you can ask us to delete your details at any time.</p>
+    <p>We cannot promise a loan or a grant. But you will know what fits.</p>
+    <p>Pilot sign-ups are not open yet, but you can try the demo form today. GrinReach. Finance and energy savings that fit your business.</p>
+    <p class="note">The example in the video, a food seller in Nigeria, is an illustration and not a real customer.</p>
+  </details>
 </section>
 
 <section class="ask">

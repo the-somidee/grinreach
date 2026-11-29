@@ -89,7 +89,7 @@
   .pt { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .pt h2 { font-size: 14px; font-weight: 600; color: var(--ink2); }
   .pt .by { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); }
-  .pt .pn { font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; color: var(--ink); }
+  .pt .pn { font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
   .pt .pnote { font-size: 14px; color: var(--ink2); }
   .pt.kpi { gap: 4px; justify-content: space-between; }
   .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; } .c8 { grid-column: span 8; }
@@ -103,6 +103,51 @@
   .plegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   .pt svg { display: block; width: 100%; height: auto; }
   .pt svg.donut { max-width: 220px; margin: 0 auto; }
+
+  /* Summary motion: tiles rise in, bars grow, columns rise, the donut sweeps, numbers count up. Off for reduced motion. */
+  .pt { transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .pt:hover { border-color: rgba(63,226,138,.38); transform: translateY(-2px); box-shadow: 0 10px 30px -14px rgba(63,226,138,.35); }
+  .pfilter button { transition: background .25s ease, color .25s ease, transform .15s ease, border-color .25s ease; }
+  .pfilter button:hover { transform: translateY(-1px); } .pfilter button:active { transform: scale(.96); }
+  button.pbar { transition: background .2s ease; } .pbar .fl { transition: filter .2s ease; } .pbar:hover .fl { filter: brightness(1.15); }
+  @media (prefers-reduced-motion: no-preference) {
+    .app:not(.still) .pt.enter { animation: ptIn .65s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+    .app:not(.still) .pbar .fl { transform-origin: left center; animation: barGrow .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--j, 0) * 70ms + 180ms); }
+    .app:not(.still) .colbar { transform-box: fill-box; transform-origin: center bottom; animation: colGrow .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--j, 0) * 60ms + 200ms); }
+    .app:not(.still) .collab { animation: fadeUp .6s ease both; animation-delay: .75s; }
+    .app:not(.still) .donut circle { animation: seg 1s cubic-bezier(.3,.7,.2,1) both; animation-delay: calc(var(--j, 0) * 90ms + 150ms); }
+    .app:not(.still) .donut text { animation: fadeUp .7s ease both; animation-delay: .5s; }
+    .app:not(.still) .plegend { animation: fadeUp .6s ease both; animation-delay: .5s; }
+    .app:not(.still) .view:not([hidden]) { animation: viewIn .45s cubic-bezier(.2,.8,.2,1) both; }
+  }
+  @keyframes ptIn { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+  @keyframes barGrow { from { transform: scaleX(0); } }
+  @keyframes colGrow { from { transform: scaleY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes seg { from { stroke-dasharray: 0 var(--circ); } }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } }
+
+  /* Comfortable rhythm: headings and numbers get breathing room, body text a relaxed line height */
+  .pt { padding: 18px 20px; gap: 8px; }
+  .pt h2 { line-height: 1.35; letter-spacing: -.005em; }
+  .pt .by { line-height: 1.35; margin-top: -2px; }
+  .pt .pn { line-height: 1.2; margin-top: 2px; }
+  .pt .pnote { line-height: 1.5; }
+  .pt.kpi { gap: 8px; justify-content: flex-start; }
+  .pt.kpi .pnote { margin-top: auto; padding-top: 4px; }
+  .pt .pnote.tip2 { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+  .pbar { padding: 5px 0; }
+  .plegend { line-height: 1.5; gap: 6px 16px; margin-top: 6px; }
+  .pt > div { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  h2 { line-height: 1.2; } h3 { line-height: 1.35; }
+  .card h2, .half h2, .tile h2, .method h2 { line-height: 1.2; margin-bottom: 8px; }
+  .card p, .half p, .tile p, .method p, .pillar p, .lookup-out p { line-height: 1.5; }
+  .card h2 + p, .half h2 + p, .half .big + p, .card h3 + p { margin-top: 6px; }
+  .tile .l, .tile .s, .bub-l, .slist > div { line-height: 1.5; }
+  .big { line-height: 1.2; }
+  .pcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; margin-top: 12px; }
+  .pcol { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (max-width: 900px) { .pcols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 1000px) { .c2 { grid-column: span 4; } .c3, .c4 { grid-column: span 6; } .c8 { grid-column: span 12; } }
   @media (max-width: 640px) { .c2 { grid-column: span 6; } .c3, .c4, .c6 { grid-column: span 12; } }
 
@@ -113,8 +158,8 @@
   h1, h2, h3, .brand, .tile .v, .cc .big, .bub-c b, .vh { font-family: var(--font-head); }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  h1 { font-size: clamp(32px, 7vw, 64px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; margin-top: 10px; }
-  h2 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
+  h1 { font-size: clamp(32px, 7vw, 64px); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; margin-top: 10px; }
+  h2 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
   h3 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
   .lead { font-size: clamp(18px, 2.4vw, 24px); line-height: 1.5; color: var(--ink2); max-width: 36em; margin-top: 16px; }
   b { font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -126,7 +171,7 @@
 
   .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; padding: clamp(22px, 4vw, 44px); align-items: center; margin-top: 8px; }
   .hero-vis { padding: 22px; }
-  .picto-cap { font-size: 18px; font-weight: 600; line-height: 1.4; margin-top: 14px; text-align: center; }
+  .picto-cap { font-size: 18px; font-weight: 600; line-height: 1.35; margin-top: 14px; text-align: center; }
   .person { transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) { .person { animation: pop .45s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: calc(var(--i) * 9ms); } }
   @keyframes pop { from { opacity: 0; transform: scale(.3); } }
@@ -147,7 +192,7 @@
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; }
   .tile { padding: 22px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .tile .k { font-size: 16px; color: var(--ink2); font-weight: 600; }
-  .tile .v { font-size: clamp(48px, 6vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tile .v { font-size: clamp(48px, 6vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .tile .v small { font-size: 24px; font-weight: 700; color: var(--ink2); letter-spacing: 0; margin-left: 4px; }
   .tile .u { font-size: 14px; color: var(--ink3); }
   .tile.miss .v { color: var(--miss); }
@@ -156,7 +201,7 @@
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
   .card { padding: clamp(18px, 3vw, 28px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .card .cap { color: var(--ink2); font-size: 16px; max-width: 46em; }
-  .card .foot { color: var(--ink3); font-size: 14px; line-height: 1.45; }
+  .card .foot { color: var(--ink3); font-size: 14px; line-height: 1.5; }
   .ch { width: 100%; min-height: 80px; position: relative; }
   .ch svg { display: block; max-width: 100%; }
   .bar { transform-box: fill-box; transform-origin: left center; }
@@ -166,7 +211,7 @@
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink2); font-weight: 600; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
   .axis-t { font-size: 12px; fill: var(--ink3); }
-  .tip { position: absolute; z-index: 5; pointer-events: none; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.4; max-width: 240px; background: var(--glass2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); }
+  .tip { position: absolute; z-index: 5; pointer-events: none; padding: 9px 12px; border-radius: 14px; font-size: 14px; line-height: 1.35; max-width: 240px; background: var(--glass2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); }
 
   .lookup { padding: clamp(18px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; margin-top: 18px; align-items: center; }
   .lookup label { font-weight: 700; font-size: 18px; display: block; margin-bottom: 10px; }
@@ -217,7 +262,7 @@
   .link { border: 0; background: none; color: var(--a1); font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; padding: 6px; }
   .tour-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 4vw, 44px); align-items: center; min-height: 340px; }
   .tour-text { display: flex; flex-direction: column; gap: 14px; }
-  .tour-text .big { font-size: clamp(18px, 2.6vw, 24px); line-height: 1.45; font-weight: 500; }
+  .tour-text .big { font-size: clamp(18px, 2.6vw, 24px); line-height: 1.5; font-weight: 500; }
   .tour-text .more { font-size: 16px; color: var(--ink2); padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--line); }
   .tour-vis { min-width: 0; padding: 18px; border-radius: 22px; }
   .tour-vis .stats { display: grid; gap: 12px; }
@@ -232,7 +277,7 @@
   .acts button[aria-current="step"] .n { background: rgba(11,23,16,.18); }
   .acts button.done .n { background: var(--a1); color: var(--onaccent); }
   .act-body { min-height: 440px; align-items: start; }
-  .act-body h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -.03em; margin: 0; }
+  .act-body h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; letter-spacing: -.03em; margin: 0; }
   .act-kicker { font-size: 12px; letter-spacing: .08em; font-weight: 700; color: var(--a1); text-transform: uppercase; }
   .tog { display: flex; gap: 8px; flex-wrap: wrap; }
   .tog button { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); font-weight: 700; font-size: 16px; cursor: pointer; }
@@ -244,7 +289,7 @@
   .src + .src { margin-top: 10px; }
   .src > button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 18px; background: none; border: 0; color: var(--ink); text-align: left; font-size: 16px; font-weight: 700; cursor: pointer; }
   .src > button span { font-weight: 400; color: var(--ink2); font-size: 14px; }
-  .src > button i { font-style: normal; color: var(--a1); font-size: 24px; line-height: 1; }
+  .src > button i { font-style: normal; color: var(--a1); font-size: 24px; line-height: 1.1; }
   .src .more { padding: 0 18px 16px; display: grid; gap: 6px; color: var(--ink2); font-size: 14px; }
   .src .more b { color: var(--ink); }
   .src .more a { color: var(--a1); overflow-wrap: anywhere; }
@@ -287,10 +332,10 @@
   }
   .quick .tour-body { min-height: 400px; }
   @media (max-width: 760px) { .quick .tour-body { min-height: 0; } }
-  .quick h2 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.12; letter-spacing: -.025em; margin: 0; }
+  .quick h2 { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -.025em; margin: 0; }
   .quick .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .quick .bignum { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 8px 4px; }
-  .quick .bignum b { font-size: clamp(48px, 9vw, 64px); line-height: 1; letter-spacing: -.03em; color: var(--miss); }
+  .quick .bignum b { font-size: clamp(48px, 9vw, 64px); line-height: 1.1; letter-spacing: -.03em; color: var(--miss); }
   .quick .bignum span { font-size: 18px; color: var(--ink2); }
   .quick-end { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   @media (max-width: 760px) { .quick .cards { grid-template-columns: 1fr; } .quick .dots { display: none; } .quick .tour-nav { justify-content: space-between; } .quick .tour-nav .btn { min-width: 120px; } .quick .tour-nav { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 3; background: rgba(11,23,16,.94); border: 1px solid var(--line); border-radius: 999px; padding: 8px; margin: 0 -6px; } }
@@ -299,11 +344,11 @@
   .dots button { width: 12px; height: 12px; padding: 6px; box-sizing: content-box; background-clip: content-box; border-radius: 50%; border: 0; background-color: var(--mute); }
   .dots button[aria-current="step"] { background-color: var(--a1); width: 28px; border-radius: 12px; }
   html { scrollbar-gutter: stable; }
-  .view-head h1, h1#st-title { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.12; letter-spacing: -.025em; margin-top: 0; }
+  .view-head h1, h1#st-title { font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -.025em; margin-top: 0; }
   .share { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; color: var(--ink2); font-weight: 600; font-size: 14px; margin: 16px 0 0 12px; }
   .share:hover { color: var(--ink); }
   .steplist { display: flex; flex-direction: column; gap: 10px; }
-  .method h2.mh { font-size: 24px; line-height: 1.3; letter-spacing: -.01em; }
+  .method h2.mh { font-size: 24px; line-height: 1.35; letter-spacing: -.01em; }
   .method { padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 10px; }
   .method ul { margin: 0; padding-left: 20px; color: var(--ink2); display: flex; flex-direction: column; gap: 8px; }
   .method li { max-width: 60em; }
@@ -335,7 +380,7 @@
   .intro-card { padding: clamp(20px, 4vw, 44px); display: flex; flex-direction: column; gap: 22px; }
   .intro-body { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 4vw, 48px); align-items: center; align-content: start; min-height: 300px; }
   .intro-text { display: flex; flex-direction: column; gap: 14px; }
-  .intro-text h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; }
+  .intro-text h2 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; }
   .intro-text h2 em { font-style: normal; color: var(--a1); }
   .intro-text p { font-size: clamp(18px, 2.3vw, 24px); line-height: 1.5; color: var(--ink2); }
   .intro-text p b { color: var(--ink); }
@@ -345,8 +390,8 @@
   .ilist > div { display: flex; gap: 14px; align-items: flex-start; padding: 11px 15px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); }
   .ilist .n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--a1); color: var(--onaccent); font-weight: 700; font-size: 18px; }
   .ilist .n.off { background: var(--glass2); color: var(--ink); border: 1px solid var(--line); }
-  .ilist b { display: block; font-size: 18px; line-height: 1.3; }
-  .ilist span { color: var(--ink2); font-size: 16px; line-height: 1.4; }
+  .ilist b { display: block; font-size: 18px; line-height: 1.35; }
+  .ilist span { color: var(--ink2); font-size: 16px; line-height: 1.35; }
   .ilist svg { width: 22px; height: 22px; }
   .intro-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .intro .picto-cap { font-size: 18px; }
@@ -387,12 +432,12 @@
   .bub-c { border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 32% 28%, #d8ffe9 0, var(--miss) 38%, #14935f 100%); color: var(--onaccent); box-shadow: 0 10px 30px rgba(63,226,138,.18); cursor: default; }
   .bub-c.hi { background: radial-gradient(circle at 32% 28%, #ffffff 0, var(--have) 45%, #b9b5a7 100%); box-shadow: none; }
   .bub-c b { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-  .bub-l { font-size: 14px; font-weight: 600; color: var(--ink2); line-height: 1.3; }
+  .bub-l { font-size: 14px; font-weight: 600; color: var(--ink2); line-height: 1.35; }
   .sbar { display: flex; gap: 2px; height: 46px; border-radius: 12px; overflow: hidden; }
   .sseg { min-width: 4px; display: flex; align-items: center; padding: 0 10px; color: var(--onaccent); font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; transform-origin: left center; }
   .sseg:first-child { border-radius: 12px 0 0 12px; } .sseg:last-child { border-radius: 0 12px 12px 0; }
   .slist { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px 18px; margin-top: 12px; }
-  .slist > div { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink2); line-height: 1.4; }
+  .slist > div { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink2); line-height: 1.35; }
   .slist i { flex: none; width: 14px; height: 14px; border-radius: 4px; margin-top: 3px; }
   .slist b { color: var(--ink); display: block; font-size: 16px; }
   .waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 320px; }
@@ -427,10 +472,36 @@
   .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
   .pillar { padding: 20px 20px 22px; border-radius: 22px; background: var(--glass2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
   .pillar .pk { font-size: 12px; letter-spacing: .08em; font-weight: 700; color: var(--ink3); text-transform: uppercase; }
-  .pillar .pb { font-family: var(--font-head); font-size: 48px; font-weight: 700; letter-spacing: -.03em; color: var(--miss); line-height: 1.05; }
+  .pillar .pb { font-family: var(--font-head); font-size: 48px; font-weight: 700; letter-spacing: -.03em; color: var(--miss); line-height: 1.1; }
   .pillar .pb small { font-size: 16px; font-weight: 700; color: var(--ink2); letter-spacing: 0; margin-left: 6px; }
   .pillar p { font-size: 16px; color: var(--ink2); line-height: 1.5; }
   .pillar .offer { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Type and space system (tokens) ----------
+     Sizes: 12 14 16 18 24 32 48 64.  Line heights: 1.1 numbers, 1.2 headings, 1.35 labels, 1.5 text.
+     Space: 4 8 12 16 24 32.  Numbers use tabular lining figures so columns line up.
+     Boxes hug their content instead of stretching to the tallest neighbour. */
+  :root { --lh-num: 1.1; --lh-head: 1.2; --lh-ui: 1.35; --lh-text: 1.5; --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; }
+  .pn, .tile .v, .big, .pbar b, .bignum b, .cc .big, .pillar .pb, td, th, .mini { font-variant-numeric: tabular-nums lining-nums; }
+  .pt .pn { font-size: 32px; line-height: var(--lh-num); } @media (max-width: 640px) { .pt .pn { font-size: 24px; } }
+  .pgrid { align-items: start; }
+  .pt.kpi { align-self: stretch; }
+  .pt.kpi.c2 h2 { min-height: calc(2 * 1.35em); }
+  .pt.kpi .pnote { margin-top: 0; padding-top: 0; }
+  .pt .pnote.tip2 { margin-top: var(--s2); padding-top: var(--s3); }
+  .pt > div { flex: none; gap: 0; }
+  .pt .plegend { margin-top: var(--s3); }
+  .grid2, .trio, .cards, .recs, .tiles { align-items: start; }
+  .card .cap, .card > p, .method p, .lookup-out p { max-width: 68ch; }
+  .ch + p, .ch + .cap, .ch + .foot, .card .ch + * { margin-top: var(--s3); }
+  .card h2 + .cap, .card h2 + p { margin-top: calc(-1 * var(--s1)); }
+  .card .foot { margin-top: var(--s1); }
+  h1, h2, h3 { text-wrap: balance; } p, li { text-wrap: pretty; }
+  table { margin-block: var(--s2); }
+  th { padding: 12px 14px; line-height: var(--lh-ui); white-space: normal; vertical-align: bottom; }
+  td { padding: 12px 14px; line-height: var(--lh-ui); }
+  th:first-child, td:first-child { min-width: 11em; text-align: left; }
+  td small, td .sub { display: block; }
 </style>
 
 </head>
@@ -567,7 +638,7 @@
     <section class="view" id="v-dashboard" hidden>
       <div class="view-head">
         <h1>The big picture</h1>
-        <p><span class="sm">The whole picture on one screen. Tap an income group to filter. Want it explained step by step? Choose Simple.</span><span class="s">One idea at a time. Tap Next. Want every number? Use the Detailed switch at the top.</span><span class="d">Global Findex 2025, survey year 2024, <b data-n="kpis.economies" data-f="n0"></b> economies with population figures. Switch back to Simple for the short version.</span></p>
+        <p><span class="sm">Everything on one page: big numbers first, then pictures. Tap a group (poor to rich places) to look closer. Want it one step at a time? Choose Simple.</span><span class="s">One idea at a time. Tap Next. Want every number? Use the Detailed switch at the top.</span><span class="d">Global Findex 2025, survey year 2024, <b data-n="kpis.economies" data-f="n0"></b> economies with population figures. Switch back to Simple for the short version.</span></p>
       </div>
       <div class="pbi" id="summary" aria-label="Summary dashboard"></div>
       <div class="tour quick glass s" id="quick">
@@ -1783,12 +1854,22 @@ function summarisePilot(businesses = [], followups = []) {
   var PB = { green: '#3fe28a', teal: '#2dd4c4', char: '#c9d4ce', coral: '#ff7a6b', amber: '#ffc94d', sky: '#7cc4ff', grey: '#7e8a84', dim: 'rgba(255,255,255,.16)' };
   var SUMF = 'All';
   function pbTile(span, title, by) { var d = el('div', 'pt c' + span), b = el('div'); d.append(el('h2', '', title)); if (by) d.append(el('p', 'by', by)); d.append(b); return { box: d, body: b }; }
-  function pbKpi(span, title, value, note) { var d = el('div', 'pt kpi c' + span); d.append(el('h2', '', title), el('p', 'pn', value)); if (note) d.append(el('p', 'pnote', note)); return d; }
+  var PREV = {}, SUMLAST = null, ENTER = true;
+  var NUMRE = /\d[\d,]*\.?\d*/;
+  function pbCount(node, text, from) {
+    var m = NUMRE.exec(text); if (!m || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var num = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, comma = m[0].indexOf(',') >= 0, pre = text.slice(0, m.index), post = text.slice(m.index + m[0].length), t0 = null, dur = 800;
+    function fmt(v) { var s = v.toFixed(dec); if (comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return pre + s + post; }
+    function step(ts) { if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); node.textContent = fmt(from + (num - from) * e); if (k < 1 && node.isConnected) requestAnimationFrame(step); else node.textContent = text; }
+    node.textContent = fmt(from); requestAnimationFrame(step);
+  }
+  function pbKpi(span, title, value, note) { value = String(value); var d = el('div', 'pt kpi c' + span); var pn = el('p', 'pn', value); d.append(el('h2', '', title), pn);
+    var mm = NUMRE.exec(value); if (mm) { var prev = ENTER ? 0 : (PREV[title] || 0); PREV[title] = parseFloat(mm[0].replace(/,/g, '')); setTimeout(function () { pbCount(pn, value, prev); }, ENTER ? 250 : 0); } if (note) d.append(el('p', 'pnote', note)); return d; }
   function pbBars(host, rows, o) {
     o = o || {}; var max = o.max || Math.max.apply(null, rows.map(function (r) { return r.value; })) || 1;
-    rows.forEach(function (r) {
+    rows.forEach(function (r, ri) {
       var line = el(o.onclick ? 'button' : 'div', 'pbar'); if (o.onclick) { line.type = 'button'; line.setAttribute('aria-pressed', String(!!r.on)); line.addEventListener('click', function () { o.onclick(r); }); }
-      var tr = el('span', 'tr'), fl = el('span', 'fl'); fl.style.width = Math.max(2, r.value / max * 100) + '%'; fl.style.background = r.color || PB.teal; tr.append(fl);
+      var tr = el('span', 'tr'), fl = el('span', 'fl'); fl.style.width = Math.max(2, r.value / max * 100) + '%'; fl.style.setProperty('--j', ri); fl.style.background = r.color || PB.teal; tr.append(fl);
       var lab = el('span', '', r.label); line.title = r.label + ': ' + (o.fmt ? o.fmt(r.value) : r.value);
       line.append(lab, tr, el('b', '', o.fmt ? o.fmt(r.value) : String(r.value))); host.append(line);
     });
@@ -1804,8 +1885,8 @@ function summarisePilot(businesses = [], followups = []) {
       var x0 = m.l + gw * i + (gw - bw * series.length) / 2, dimmed = o.dim && o.dim(i);
       series.forEach(function (s, j) {
         var v = s.values[i], h = (H - m.t - m.b) * v / max, x = x0 + bw * j, y = H - m.b - h;
-        var rect = S('rect', { x: x, y: y, width: bw - 2, height: Math.max(1, h), rx: 2, fill: s.color, opacity: dimmed ? .35 : 1 }); rect.append(S('title', {}, document.createTextNode(c + ', ' + s.name + ': ' + (o.fmt ? o.fmt(v) : v)))); svg.append(rect);
-        svg.append(T(o.fmt ? o.fmt(v) : String(v), { x: x + (bw - 2) / 2, y: y - 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#bdb9aa' }));
+        var rect = S('rect', { x: x, y: y, width: bw - 2, height: Math.max(1, h), rx: 2, fill: s.color, opacity: dimmed ? .35 : 1, class: 'colbar', style: '--j:' + (i * series.length + j) }); rect.append(S('title', {}, document.createTextNode(c + ', ' + s.name + ': ' + (o.fmt ? o.fmt(v) : v)))); svg.append(rect);
+        svg.append(T(o.fmt ? o.fmt(v) : String(v), { x: x + (bw - 2) / 2, y: y - 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#bdb9aa', class: 'collab' }));
       });
       svg.append(T(c, { x: m.l + gw * i + gw / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: '#bdb9aa' }));
     });
@@ -1814,7 +1895,7 @@ function summarisePilot(businesses = [], followups = []) {
   function pbDonut(host, rows, fmt) {
     var tot = rows.reduce(function (a, r) { return a + r.value; }, 0), R = 62, sw = 26, circ = 2 * Math.PI * R, off = 0;
     var svg = S('svg', { viewBox: '0 0 200 160', class: 'donut', role: 'img', 'aria-label': 'Donut chart of ' + rows.map(function (r) { return r.label + ' ' + fmt(r.value); }).join(', ') });
-    rows.forEach(function (r) { var len = r.value / tot * circ, c = S('circle', { cx: 100, cy: 80, r: R, fill: 'none', stroke: r.color, 'stroke-width': sw, 'stroke-dasharray': len + ' ' + (circ - len), 'stroke-dashoffset': -off, transform: 'rotate(-90 100 80)' }); c.append(S('title', {}, document.createTextNode(r.label + ': ' + fmt(r.value)))); svg.append(c); off += len; });
+    rows.forEach(function (r, ri) { var len = r.value / tot * circ, c = S('circle', { style: '--circ:' + circ + ';--j:' + ri, cx: 100, cy: 80, r: R, fill: 'none', stroke: r.color, 'stroke-width': sw, 'stroke-dasharray': len + ' ' + (circ - len), 'stroke-dashoffset': -off, transform: 'rotate(-90 100 80)' }); c.append(S('title', {}, document.createTextNode(r.label + ': ' + fmt(r.value)))); svg.append(c); off += len; });
     svg.append(T(fmt(tot), { x: 100, y: 86, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600, fill: '#f6f4ea' }));
     host.append(svg); pbLegend(host, rows.map(function (r) { return [r.label + ' ' + fmt(r.value), r.color]; }));
   }
@@ -1826,53 +1907,66 @@ function summarisePilot(businesses = [], followups = []) {
     var fr = el('div', 'pfilter'); fr.append(el('b', '', 'Income group:'));
     ['All'].concat(INC).forEach(function (n) { var b = el('button', '', n === 'All' ? 'All' : n.replace(' income', '')); b.type = 'button'; b.setAttribute('aria-pressed', String(SUMF === n)); b.addEventListener('click', function () { SUMF = n; drawSummary(); }); fr.append(b); });
     root.append(fr);
+    ENTER = SUMLAST === null || SUMLAST === SUMF; SUMLAST = SUMF;
     var g = el('div', 'pgrid'); root.append(g);
     // KPI row
     var inGrp = grp ? C.filter(function (c) { return c.income_group === grp.income_group; }) : C, pri = inGrp.filter(function (c) { return c.priority; });
-    g.append(pbKpi(2, 'Adults with no account', grp ? F.n0(grp.unbanked_m) + 'M' : F.n2(K.unbanked_bn) + ' bn', grp ? grp.income_group : 'adults, in ' + K.economies + ' economies'));
-    g.append(pbKpi(2, 'Share with an account', F.n0(grp ? grp.account_pct : K.account_pct) + '%', 'of adults'));
-    g.append(pbKpi(2, 'Priority countries', String(pri.length), pri.filter(function (c) { return c.confident_below; }).length + ' clearly confirmed'));
-    g.append(pbKpi(2, 'Model miss on 2024', F.n1(K.model_error_pts) + ' pts', 'a lazy guess: ' + F.n1(D.models.filter(function (m) { return m.model === 'Average for the group'; })[0].error_pts)));
-    g.append(pbKpi(2, 'Found by calling 20%', F.n1(L20.reached_pct) + '%', 'of people with no account'));
-    g.append(pbKpi(2, 'Firms with a generator', F.n0(grInc('Low income').firm_generator) + '%', 'of firms in low income countries'));
+    g.append(pbKpi(2, 'People with no money account', grp ? F.n0(grp.unbanked_m) + 'M' : F.n2(K.unbanked_bn) + ' bn', grp ? grp.income_group : 'grown-ups, in ' + K.economies + ' countries'));
+    g.append(pbKpi(2, 'Have a money account', F.n0(grp ? grp.account_pct : K.account_pct), 'out of every 100 grown-ups have one'));
+    g.append(pbKpi(2, 'Places to help first', String(pri.length), pri.filter(function (c) { return c.confident_below; }).length + ' we are very sure about'));
+    g.append(pbKpi(2, 'Our guess is wrong by', F.n1(K.model_error_pts) + ' pts', 'a lazy guess: ' + F.n1(D.models.filter(function (m) { return m.model === 'Average for the group'; })[0].error_pts) + '. Smaller is better.'));
+    g.append(pbKpi(2, 'Phone 1 in 5 people and find', F.n0(L20.reached_pct), 'out of every 100 who need an account'));
+    g.append(pbKpi(2, 'Shops with their own power machine', F.n0(grInc('Low income').firm_generator), 'out of every 100, in the poorest countries'));
+    // three stacked columns: each tile sits under the one above with the same gap
+    var cols = el('div', 'pcols'), colA = el('div', 'pcol'), colB = el('div', 'pcol'), colC = el('div', 'pcol'); cols.append(colA, colB, colC); root.append(cols);
     // row 2
-    var a = pbTile(4, 'Account ownership', 'by income group, click to filter');
+    var a = pbTile(4, 'Who has an account?', 'out of 100 people. Tap a bar to look closer');
     pbBars(a.body, D.income_groups.map(function (r) { return { label: r.income_group.replace(' income', ''), value: r.account_pct, key: r.income_group, on: SUMF === r.income_group, color: SUMF === 'All' || SUMF === r.income_group ? PB.green : PB.dim }; }), { max: 100, fmt: function (v) { return F.n0(v) + '%'; }, onclick: function (r) { setF(r.key); } });
-    g.append(a.box);
-    var b = pbTile(4, 'Adults with no account', 'by region, millions');
+    var hi = D.income_groups[D.income_groups.length - 1], lo0 = D.income_groups[0];
+    a.body.append(el('p', 'pnote tip2', 'In the richest places ' + F.n0(Math.max.apply(null, D.income_groups.map(function (r) { return r.account_pct; }))) + ' in 100 have one. In the poorest, only ' + F.n0(Math.min.apply(null, D.income_groups.map(function (r) { return r.account_pct; }))) + '.'));
+    colA.append(a.box);
+    var b = pbTile(4, 'Where are they?', 'people with no account, in millions');
     var rc = [PB.green, PB.teal, PB.char, PB.coral, PB.amber, PB.sky, PB.grey];
     pbDonut(b.body, D.regions.map(function (r, i) { return { label: r.region.replace(' & ', ' and '), value: r.unbanked_m, color: rc[i % rc.length] }; }), function (v) { return F.n0(v); });
-    g.append(b.box);
-    var c = pbTile(4, 'Who is left out', 'gap in accounts, points out of 100');
+    colB.append(b.box);
+    var c = pbTile(4, 'Who gets left out?', 'how many fewer have an account');
     pbBars(c.body, D.gaps.map(function (r) { return { label: r.dimension, value: r.gap_all, color: PB.coral }; }), { fmt: function (v) { return F.n0(v); } });
-    g.append(c.box);
+    var topGap = D.gaps.slice().sort(function (x, y) { return y.gap_all - x.gap_all; })[0];
+    c.body.append(el('p', 'pnote tip2', 'The biggest gap is by ' + topGap.dimension.toLowerCase() + ': ' + F.n0(topGap.gap_all) + ' fewer in every 100 people.'));
+    colA.append(c.box);
     // row 3
-    var d = pbTile(4, 'Calling the right people', 'share of people with no account found');
-    pbCols(d.body, D.person_lift.map(function (r) { return F.n0(r.contacted_pct) + '% called'; }), [{ name: 'Phoning at random', color: PB.grey, values: D.person_lift.map(function (r) { return +r.contacted_pct; }) }, { name: 'Phoning our list', color: PB.green, values: D.person_lift.map(function (r) { return +r.reached_pct; }) }], { max: 100, fmt: function (v) { return F.n0(v) + '%'; }, aria: 'Column chart: share found by phoning at random against phoning the model list' });
-    g.append(d.box);
-    var e = pbTile(4, 'Most people with no account', SUMF === 'All' ? 'top countries, millions' : SUMF + ', millions');
+    var d = pbTile(4, 'Who should we phone first?', 'how many people who need help we find');
+    pbCols(d.body, D.person_lift.map(function (r) { return F.n0(r.contacted_pct) + '% called'; }), [{ name: 'Phoning anyone', color: PB.grey, values: D.person_lift.map(function (r) { return +r.contacted_pct; }) }, { name: 'Phoning our list', color: PB.green, values: D.person_lift.map(function (r) { return +r.reached_pct; }) }], { max: 100, fmt: function (v) { return F.n0(v) + '%'; }, aria: 'Column chart: share found by phoning at random against phoning the model list' });
+    d.body.append(el('p', 'pnote tip2', 'Phone the people on our list and we find ' + F.n0(L20.reached_pct) + ' in 100 who need help. Phoning anyone finds only 20.'));
+    colA.append(d.box);
+    var e = pbTile(4, 'Biggest places to help', SUMF === 'All' ? 'people with no account, in millions' : SUMF + ', in millions');
     var top = inGrp.slice().sort(function (x, y) { return y.unbanked_m - x.unbanked_m; }).slice(0, 8);
     pbBars(e.body, top.map(function (r) { return { label: short(r.country), value: r.unbanked_m, color: r.confident_below ? PB.green : r.priority ? PB.amber : PB.grey }; }), { fmt: function (v) { return F.n0(v); } });
-    pbLegend(e.body, [['Confirmed priority', PB.green], ['Watch list', PB.amber], ['Other', PB.grey]]);
-    g.append(e.box);
-    var f = pbTile(4, 'Firms: generators and loans', 'in 100 firms, by income group');
-    pbCols(f.body, D.green_income.map(function (r) { return r.income_group.replace(' income', '').replace('Lower middle', 'Lower mid').replace('Upper middle', 'Upper mid'); }), [{ name: 'Own a generator', color: PB.coral, values: D.green_income.map(function (r) { return Math.round(r.firm_generator); }) }, { name: 'Have a bank loan', color: PB.teal, values: D.green_income.map(function (r) { return Math.round(r.firm_loan); }) }], { max: 100, dim: function (i) { return SUMF !== 'All' && D.green_income[i].income_group !== SUMF; }, aria: 'Column chart: firms with a generator and firms with a bank loan by income group' });
-    g.append(f.box);
+    pbLegend(e.body, [['Very sure', PB.green], ['Maybe', PB.amber], ['Others', PB.grey]]);
+    colB.append(e.box);
+    var f = pbTile(4, 'Shops: power machines and loans', 'out of 100 shops');
+    pbCols(f.body, D.green_income.map(function (r) { return r.income_group.replace(' income', '').replace('Lower middle', 'Lower mid').replace('Upper middle', 'Upper mid'); }), [{ name: 'Own power machine', color: PB.coral, values: D.green_income.map(function (r) { return Math.round(r.firm_generator); }) }, { name: 'Have a loan', color: PB.teal, values: D.green_income.map(function (r) { return Math.round(r.firm_loan); }) }], { max: 100, dim: function (i) { return SUMF !== 'All' && D.green_income[i].income_group !== SUMF; }, aria: 'Column chart: firms with a generator and firms with a bank loan by income group' });
+    f.body.append(el('p', 'pnote tip2', 'In the poorest countries ' + F.n0(grInc('Low income').firm_generator) + ' in 100 shops make their own power, and only ' + F.n0(grInc('Low income').firm_loan) + ' have a loan.'));
+    colC.append(f.box);
     // row 4
-    var h2 = pbTile(4, 'Firms that track emissions', 'in 100 firms, by income group');
-    pbCols(h2.body, D.green_income.map(function (r) { return r.income_group.replace(' income', '').replace('Lower middle', 'Lower mid').replace('Upper middle', 'Upper mid'); }), [{ name: 'Monitor own CO2', color: PB.char, values: D.green_income.map(function (r) { return Math.round(r.co2_monitor); }) }, { name: 'Energy management', color: PB.green, values: D.green_income.map(function (r) { return Math.round(r.energy_mgmt); }) }], { max: 100, dim: function (i) { return SUMF !== 'All' && D.green_income[i].income_group !== SUMF; }, aria: 'Column chart: firms monitoring their own CO2 and firms adopting energy management by income group' });
-    g.append(h2.box);
-    var i2 = pbTile(4, 'Green finance groups', 'millions with no account');
+    var h2 = pbTile(4, 'Do shops watch their pollution?', 'out of 100 shops');
+    pbCols(h2.body, D.green_income.map(function (r) { return r.income_group.replace(' income', '').replace('Lower middle', 'Lower mid').replace('Upper middle', 'Upper mid'); }), [{ name: 'Watch pollution', color: PB.char, values: D.green_income.map(function (r) { return Math.round(r.co2_monitor); }) }, { name: 'Plan energy use', color: PB.green, values: D.green_income.map(function (r) { return Math.round(r.energy_mgmt); }) }], { max: 100, dim: function (i) { return SUMF !== 'All' && D.green_income[i].income_group !== SUMF; }, aria: 'Column chart: firms monitoring their own CO2 and firms adopting energy management by income group' });
+    h2.body.append(el('p', 'pnote tip2', 'In the poorest countries only ' + F.n0(grInc('Low income').co2_monitor) + ' in 100 shops watch their pollution.'));
+    colC.append(h2.box);
+    var i2 = pbTile(4, 'What help fits who?', 'people with no account, in millions');
     var gcol = { 'Clean power finance first': PB.coral, 'Open credit, keep it efficient': PB.teal, 'Upgrade power with existing lenders': PB.amber, 'Efficiency and scale': PB.grey };
     pbBars(i2.body, D.green_groups.map(function (r) { return { label: r.group, value: r.unbanked_m, color: gcol[r.group] || PB.grey }; }), { fmt: function (v) { return F.n0(v); } });
-    g.append(i2.box);
+    i2.body.append(el('p', 'pnote tip2', 'Each group gets a different first offer, from clean power loans to energy-saving upgrades.'));
+    colB.append(i2.box);
     var j = pbTile(4, 'Model scoreboard', 'points wrong on 2024, smaller is better');
     pbBars(j.body, D.models.map(function (r) { return { label: r.model.replace('Gradient boosting, tuned', 'Boosting, tuned').replace('Ensemble of three', 'Average of three').replace('Average for the group', 'Lazy guess'), value: r.error_pts, color: r.model === 'Gradient boosting' ? PB.green : r.model === 'Average for the group' ? PB.coral : PB.grey }; }), { fmt: function (v) { return F.n1(v); } });
-    g.append(j.box);
+    j.body.append(el('p', 'pnote tip2', 'A smaller number is a better guess. Our chosen model misses 2024 by ' + F.n1(K.model_error_pts) + ' points; a lazy guess by ' + F.n1(D.models.filter(function (m) { return m.model === 'Average for the group'; })[0].error_pts) + '.'));
+    
     // row 5
-    g.append(pbKpi(4, 'Farm sellers using a phone, no account', F.n1(SQ[2].adults_m) + ' million', 'an easy first group for green credit'));
-    g.append(pbKpi(4, 'Hit by severe weather, no account', F.n0(scv('Of those, adults with no account')) + ' million', 'in the past three years'));
-    g.append(pbKpi(4, 'Firms in poor countries with a loan', F.n0(grInc('Low income').firm_loan) + ' in 100', 'against ' + F.n0(grInc('High income').firm_loan) + ' in 100 in high income countries'));
+    colA.append(pbKpi(4, 'Farmers with a phone but no account', F.n1(SQ[2].adults_m) + ' million', 'a good first group for green loans'));
+    colC.append(pbKpi(4, 'Hit by storms or floods, no account', F.n0(scv('Of those, adults with no account')) + ' million', 'in the last 3 years'));
+    colC.append(pbKpi(4, 'Shops in poor countries with a loan', F.n0(grInc('Low income').firm_loan) + ' in 100', 'rich countries: ' + F.n0(grInc('High income').firm_loan) + ' in 100'));
+    if (ENTER) $$('.pt', root).forEach(function (n, i) { n.classList.add('enter'); n.style.setProperty('--i', i); });
     root.append(el('p', 'pnote', 'Sources: World Bank Global Findex 2025, World Bank Open Data and Enterprise Surveys. Country figures are survey-based; what the green offers would save is not measured yet.'));
     root.lastChild.style.marginTop = '10px'; root.lastChild.style.color = 'var(--ink3)'; root.lastChild.style.fontSize = '12px';
   }

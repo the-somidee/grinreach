@@ -3,7 +3,7 @@
 **Find the people finance forgot.** A tool and analysis for impact investors and the fintechs they fund, built for the 10Alytics Global Data Hackathon 2026 (Finance track, SDG 12: Responsible Consumption and Production).
 
 - **Live tool:** https://grinreach.thesomidee.com/hackathonoverview (a five-act story, then the dashboard and method). Platform page: https://grinreach.thesomidee.com/home
-- **Team:** Team 208. Oluwasomidotun, Ibrahim and Lui
+- **Team:** Team 208. Oluwasomidotun Olukehinde, Ibrahim Yusuf and Luis Njogu W.
 - **Question it answers:** where is capital and outreach best spent to widen access to formal finance, while rewarding resource-smart practice and watching emissions?
 
 ## What it found
